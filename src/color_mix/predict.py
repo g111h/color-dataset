@@ -1,0 +1,94 @@
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from .features import PigmentFeatureEncoder, StandardScaler
+from .model import SymmetricMixNet
+
+
+def build_single_batch(
+    encoder: PigmentFeatureEncoder,
+    color_a: str,
+    color_b: str,
+    lab_a: list[float] | None,
+    lab_b: list[float] | None,
+    spectrum_a: list[float] | None = None,
+    spectrum_b: list[float] | None = None,
+) -> dict[str, torch.Tensor]:
+    feat_a = encoder.encode_one(
+        color_a,
+        np.asarray(lab_a, dtype=np.float32) if lab_a else None,
+        np.asarray(spectrum_a, dtype=np.float32) if spectrum_a else None,
+    )
+    feat_b = encoder.encode_one(
+        color_b,
+        np.asarray(lab_b, dtype=np.float32) if lab_b else None,
+        np.asarray(spectrum_b, dtype=np.float32) if spectrum_b else None,
+    )
+    numeric = np.stack([[feat_a["numeric"], feat_b["numeric"]]], axis=0)
+    return {"numeric": torch.tensor(numeric, dtype=torch.float32)}
+
+
+@torch.no_grad()
+def predict_lab(
+    checkpoint_path: str | Path,
+    color_a: str,
+    color_b: str,
+    lab_a: list[float] | None = None,
+    lab_b: list[float] | None = None,
+    spectrum_a: list[float] | None = None,
+    spectrum_b: list[float] | None = None,
+    device: str = "",
+) -> np.ndarray:
+    ckpt = torch.load(checkpoint_path, map_location="cpu")
+    encoder = PigmentFeatureEncoder.from_dict(ckpt["encoder"])
+    target_scaler = StandardScaler.from_dict(ckpt["target_scaler"])
+    config = ckpt["model_config"]
+    model = SymmetricMixNet(**config)
+    model.load_state_dict(ckpt["model_state"])
+
+    dev = torch.device(device if device else ("cuda" if torch.cuda.is_available() else "cpu"))
+    model.to(dev).eval()
+    batch = build_single_batch(encoder, color_a, color_b, lab_a, lab_b, spectrum_a, spectrum_b)
+    batch = {key: value.to(dev) for key, value in batch.items()}
+    pred_norm = model(batch).cpu().numpy()
+    return target_scaler.inverse_transform(pred_norm)[0]
+
+
+def build_arg_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Predict Lab for a 1:1 pigment mixture.")
+    parser.add_argument("--checkpoint", required=True)
+    parser.add_argument("--lab-csv", default="data/Lab总表.csv", help="Kept for CLI compatibility; checkpoint stores Lab metadata.")
+    parser.add_argument("--rules-csv", default="data/编号规则.csv", help="Kept for CLI compatibility; checkpoint stores rule metadata.")
+    parser.add_argument("--color-a", required=True)
+    parser.add_argument("--color-b", required=True)
+    parser.add_argument("--lab-a", nargs=3, type=float, default=None)
+    parser.add_argument("--lab-b", nargs=3, type=float, default=None)
+    parser.add_argument("--spectrum-a", nargs="+", type=float, default=None, help="Optional reflectance vector matching checkpoint wavelengths.")
+    parser.add_argument("--spectrum-b", nargs="+", type=float, default=None, help="Optional reflectance vector matching checkpoint wavelengths.")
+    parser.add_argument("--device", default="")
+    return parser
+
+
+def main() -> None:
+    args = build_arg_parser().parse_args()
+    pred = predict_lab(
+        checkpoint_path=args.checkpoint,
+        color_a=args.color_a,
+        color_b=args.color_b,
+        lab_a=args.lab_a,
+        lab_b=args.lab_b,
+        spectrum_a=args.spectrum_a,
+        spectrum_b=args.spectrum_b,
+        device=args.device,
+    )
+    print(json.dumps({"color_a": args.color_a, "color_b": args.color_b, "predicted_Lab": pred.tolist()}, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
