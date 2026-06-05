@@ -3,6 +3,8 @@ import numpy as np
 import colour
 from colour.models import RGB_Colourspace
 
+# 1111
+
 # 1. 文件路径
 input_file  = r"E:\桌面\颜料数据集\数据集——频谱计算器电子表格\数据集_精准集成总表_带颜色预览.xlsx"
 output_file = r"E:\桌面\颜料数据集\数据集——总览\色差分析_不同色彩空间的重建误差ΔEab.xlsx"
