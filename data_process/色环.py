@@ -1,26 +1,61 @@
+# -*- coding: utf-8 -*-
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon
-from matplotlib.path import Path
 import matplotlib.colors as mcolors
 import colour
 import colour.plotting as cplt
 from colour.models import RGB_Colourspace
 from scipy.spatial import ConvexHull
+from pathlib import Path
 
-# 配置中文字体
+# ================= 0. 配置 Matplotlib 中文字体 =================
 plt.rcParams['font.sans-serif'] = ['SimHei', 'Microsoft YaHei', 'Arial Unicode MS']
 plt.rcParams['axes.unicode_minus'] = False
 
-# 1. 文件路径
-input_file = r"E:\桌面\颜料数据集\数据集——频谱计算器电子表格\数据集_精准集成总表_带颜色预览.xlsx"
-output_dir = r"E:\桌面\颜料数据集\数据集——总览"
-output_file_ab  = output_dir + r"\ab分布散点图.svg"
-output_file_cie = output_dir + r"\CIE 1931色度图.svg"
-output_file_wheel = output_dir + r"\色轮分布图.svg"
+# ================= 1. 严格路径定位框架 =================
+# 脚本位于 data_process，所以上一级就是项目根目录
+CURRENT_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = CURRENT_DIR.parent
 
-# 2. 手动构建 Bruce RGB
+# 严格指向数据读取与图片输出目录，绝不新建 output 文件夹
+DATA_DIR = PROJECT_ROOT / 'data'
+OUTPUT_DIR = PROJECT_ROOT / 'data_image'
+
+# 确保目标文件夹存在（防止克隆仓库后缺少空文件夹）
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+# 定义输出图片绝对路径
+output_file_ab    = OUTPUT_DIR / "ab分布散点图.svg"
+output_file_cie   = OUTPUT_DIR / "CIE 1931色度图.svg"
+output_file_wheel = OUTPUT_DIR / "色轮分布图.svg"
+
+print(f"📂 项目根目录: {PROJECT_ROOT}")
+print(f"📥 数据读取: {DATA_DIR}")
+print(f"📤 图片输出: {OUTPUT_DIR}")
+
+# ================= 1.5 万能 CSV 读取器 =================
+def load_dataset(directory, keyword):
+    for ext in ["*.csv", "*.xlsx", "*.xls"]:
+        for file_path in directory.glob(ext):
+            if keyword in file_path.name:
+                print(f"📄 成功匹配数据文件: {file_path.name}")
+                if file_path.suffix == '.csv':
+                    for enc in ['utf-8-sig', 'gbk', 'utf-8']:
+                        try:
+                            df = pd.read_csv(file_path, encoding=enc)
+                            df.columns = df.columns.str.strip() # 深度清洗表头空格
+                            return df
+                        except UnicodeDecodeError:
+                            continue
+                else:
+                    df = pd.read_excel(file_path)
+                    df.columns = df.columns.str.strip()
+                    return df
+    raise FileNotFoundError(f"❌ 致命错误：在 '{directory.name}' 未找到包含 '{keyword}' 的数据表！")
+
+# ================= 2. 手动构建 Bruce RGB =================
 def build_bruce_rgb():
     xr, yr = 0.6400, 0.3300
     xg, yg = 0.2800, 0.6500
@@ -55,7 +90,7 @@ def build_bruce_rgb():
 
 BRUCE_RGB = build_bruce_rgb()
 
-# 3. 色彩空间映射
+# ================= 3. 色彩空间映射 =================
 def get_colourspace(name):
     spaces = colour.RGB_COLOURSPACES
     name_lower = name.lower()
@@ -74,16 +109,19 @@ def get_colourspace(name):
     print(f"⚠️ 未识别的空间: '{name}'，回退到 sRGB")
     return spaces['sRGB']
 
-# 4. 读取数据
-print("=" * 60)
+# ================= 4. 读取数据 =================
+print("\n" + "=" * 60)
 print(" CIE 色度空间可视化系统（三图生成）")
 print("=" * 60)
 print("\n正在读取总表数据...")
-df = pd.read_excel(input_file)
+
+# 接入万能读取器
+df = load_dataset(DATA_DIR, "数据集_精准集成总表")
+
 df['WorkingSpace'] = df['WorkingSpace'].astype(str).str.strip()
 print(f"✅ 成功读取 {len(df)} 行数据")
 
-# 5. 归一化 RGB 并逆向重构 L*a*b*
+# ================= 5. 归一化 RGB 并逆向重构 L*a*b* =================
 df['R_norm'] = df['R(Red)']   / 255.0
 df['G_norm'] = df['G(Green)'] / 255.0
 df['B_norm'] = df['B(Blue)']  / 255.0
@@ -108,7 +146,7 @@ for ws_name in workspaces:
 
 print(f"\n✅ 逆向重构完成，共 {len(df)} 个数据点")
 
-# 6. 提取数据
+# ================= 6. 提取数据 =================
 a_vals   = df['a_重构'].values
 b_vals   = df['b_重构'].values
 x_coords = df['x_重构'].values
@@ -123,7 +161,7 @@ H_rad = np.deg2rad(H_ab)
 rgb_colors = df[['R(Red)', 'G(Green)', 'B(Blue)']].values / 255.0
 rgb_colors = np.clip(rgb_colors, 0, 1)
 
-# 7. 计算色域边界和覆盖率
+# ================= 7. 计算色域边界和覆盖率 =================
 print("\n正在计算色域覆盖率...")
 
 sRGB = colour.RGB_COLOURSPACES['sRGB']
@@ -169,14 +207,12 @@ rgb_sampled     = rgb_colors[sampled_indices]
 print("\n正在绘制 a*b* 分布散点图...")
 fig1, ax1 = plt.subplots(figsize=(12, 11), dpi=150)
 
-# sRGB 色域边界
 sRGB_polygon_ab = Polygon(
     sRGB_boundary_ab, fill=False,
     edgecolor='gray', linewidth=1.5, linestyle='--', alpha=0.6,
     label='sRGB 标准色域', zorder=1)
 ax1.add_patch(sRGB_polygon_ab)
 
-# 数据集色域填充
 dataset_polygon_ab = Polygon(
     dataset_boundary_ab, fill=True,
     facecolor='lightblue', alpha=0.15,
@@ -184,12 +220,10 @@ dataset_polygon_ab = Polygon(
     label='数据集色域边界', zorder=2)
 ax1.add_patch(dataset_polygon_ab)
 
-# 密度热力图
 hexbin1 = ax1.hexbin(
     a_vals, b_vals, gridsize=35, cmap='YlOrRd',
     alpha=0.4, edgecolors='none', linewidths=0.2, mincnt=1, zorder=3)
 
-# 采样显示真实颜色散点
 a_sampled = a_vals[sampled_indices]
 b_sampled = b_vals[sampled_indices]
 ax1.scatter(
@@ -197,7 +231,6 @@ ax1.scatter(
     s=12, alpha=0.75, edgecolors='white', linewidths=0.2, zorder=4,
     label=f'颜料样本 (采样显示 {len(sampled_indices)}/{len(df)})')
 
-# 标注 sRGB 关键色
 Lab_corners_sRGB = colour.XYZ_to_Lab(
     colour.RGB_to_XYZ(
         np.array([[1,0,0],[0,1,0],[0,0,1],[1,1,0],[1,0,1],[0,1,1]]),
@@ -236,20 +269,19 @@ fig1.text(0.5, 0.015, info_text1, ha='center', fontsize=10, fontweight='bold',
 
 plt.tight_layout(rect=[0, 0.04, 1, 1])
 fig1.savefig(output_file_ab, format='svg', bbox_inches='tight')
-print(f"✅ a*b* 分布散点图保存成功: {output_file_ab}")
+print(f"✅ a*b* 分布散点图保存成功: {output_file_ab.name}")
 
 # =============================================================================
-# 图2: CIE 1931 色度图（改为 sRGB 色域）
+# 图2: CIE 1931 色度图
 # =============================================================================
 print("\n正在绘制 CIE 1931 色度图...")
 fig2, ax2 = cplt.plot_RGB_colourspaces_in_chromaticity_diagram_CIE1931(
-    colourspaces=['sRGB'],          # ← 修改点：Adobe RGB → sRGB
+    colourspaces=['sRGB'],
     show_whitepoints=True,
     title='',
     standalone=False,
     figsize=(12, 11))
 
-# 绘制数据集色域边界
 dataset_polygon_xy = Polygon(
     dataset_boundary_xy, fill=True,
     facecolor='lightblue', alpha=0.15,
@@ -257,7 +289,6 @@ dataset_polygon_xy = Polygon(
     label='数据集色域边界', zorder=2)
 ax2.add_patch(dataset_polygon_xy)
 
-# 绘制散点（采样显示）
 x_sampled = x_coords[sampled_indices]
 y_sampled = y_coords[sampled_indices]
 ax2.scatter(
@@ -265,7 +296,7 @@ ax2.scatter(
     s=12, alpha=0.75, edgecolors='white', linewidths=0.2, zorder=4,
     label=f'颜料样本 (采样显示 {len(sampled_indices)}/{len(df)})')
 
-ax2.set_title('颜料数据集在 CIE 1931 色度图的分布 (sRGB, D65, 2°)',  # ← 修改点
+ax2.set_title('颜料数据集在 CIE 1931 色度图的分布 (sRGB, D65, 2°)',
               fontsize=14, fontweight='bold', pad=20)
 ax2.legend(loc='upper right', fontsize=10, framealpha=0.95)
 
@@ -280,22 +311,21 @@ fig2.text(0.5, 0.015, info_text2, ha='center', fontsize=10, fontweight='bold',
 
 plt.tight_layout(rect=[0, 0.04, 1, 1])
 fig2.savefig(output_file_cie, format='svg', bbox_inches='tight')
-print(f"✅ CIE 1931 色度图保存成功: {output_file_cie}")
+print(f"✅ CIE 1931 色度图保存成功: {output_file_cie.name}")
 
 # =============================================================================
-# 图3: 色相覆盖分析图（双子图：直方图 + 色相带）
+# 图3: 色相覆盖分析图
 # =============================================================================
 print("\n正在绘制色相覆盖分析图...")
 fig3 = plt.figure(figsize=(18, 7), dpi=150)
 gs = fig3.add_gridspec(1, 2, width_ratios=[1.3, 1], wspace=0.22)
 
-# --------------- 子图 3-1: 色相分布直方图 ---------------
+# --------------- 子图 3-1 ---------------
 ax3_1 = fig3.add_subplot(gs[0, 0])
 
 hue_bins   = np.arange(0, 361, 10)
 hue_counts, _ = np.histogram(H_ab, bins=hue_bins)
 
-# 为每个柱生成对应色相的代表色（L*=60, C*=55）
 bar_colors = []
 for i in range(len(hue_bins) - 1):
     mid_hue  = (hue_bins[i] + hue_bins[i + 1]) / 2.0
@@ -313,7 +343,6 @@ ax3_1.bar(
     color=bar_colors, edgecolor='white', linewidth=1.2,
     alpha=0.92, align='edge')
 
-# 色相区域底色标注
 hue_regions = [
     (0,   30,  '红',   'red'),
     (30,  90,  '橙-黄', 'orange'),
@@ -344,10 +373,9 @@ ax3_1.set_xlim(0, 360)
 ax3_1.set_xticks(np.arange(0, 361, 30))
 ax3_1.grid(axis='y', alpha=0.3, linestyle='--', linewidth=0.8)
 
-# --------------- 子图 3-2: 色相带状图 ---------------
+# --------------- 子图 3-2 ---------------
 ax3_2 = fig3.add_subplot(gs[0, 1])
 
-# 按色相排序，取每1度区间内彩度中位数对应的颜色
 n_segments = 360
 segment_rgb = np.zeros((n_segments, 3))
 
@@ -355,13 +383,11 @@ for seg in range(n_segments):
     h_lo, h_hi = seg, seg + 1
     mask_seg   = (H_ab >= h_lo) & (H_ab < h_hi)
     if mask_seg.sum() > 0:
-        # 取彩度中位数附近的样本颜色
         C_seg   = C_ab[mask_seg]
         rgb_seg = rgb_colors[mask_seg]
         med_idx = np.argsort(C_seg)[len(C_seg) // 2]
         segment_rgb[seg] = rgb_seg[med_idx]
     else:
-        # 该度数无样本则用理论色
         a_fill = 55.0 * np.cos(np.deg2rad(seg + 0.5))
         b_fill = 55.0 * np.sin(np.deg2rad(seg + 0.5))
         xyz_f  = colour.Lab_to_XYZ(
@@ -370,18 +396,15 @@ for seg in range(n_segments):
             xyz_f, sRGB.whitepoint, sRGB.whitepoint, sRGB.matrix_XYZ_to_RGB)
         segment_rgb[seg] = np.clip(sRGB.cctf_encoding(np.clip(rgb_f, 0, 1)), 0, 1)
 
-# 绘制色带（imshow 更高效）
 band_height = 12
 band_img = np.tile(segment_rgb[np.newaxis, :, :], (band_height, 1, 1))
 ax3_2.imshow(band_img, aspect='auto', origin='upper',
              extent=[0, 360, 0, band_height])
 
-# 叠加渐变高度条（用散点在色带上方展示彩度密度）
 hue_bin_centers = np.arange(0.5, 360, 1)
 density_counts, _ = np.histogram(H_ab, bins=np.arange(0, 361, 1))
 density_norm      = density_counts / density_counts.max()
 
-# 在色带下方绘制密度折线
 ax3_2_twin = ax3_2.twinx()
 ax3_2_twin.fill_between(
     hue_bin_centers, 0, density_norm,
@@ -421,8 +444,8 @@ fig3.text(
 
 plt.tight_layout(rect=[0, 0.06, 1, 1])
 fig3.savefig(output_file_wheel, format='svg', bbox_inches='tight')
-print(f"✅ 色相覆盖分析图保存成功: {output_file_wheel}")
+print(f"✅ 色相覆盖分析图保存成功: {output_file_wheel.name}")
 
 print("\n" + "=" * 60)
-print(" 全部图表生成完毕")
+print(" 🎉 全部图表生成完毕，成功存入 data_image 文件夹！")
 print("=" * 60)

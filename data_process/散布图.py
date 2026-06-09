@@ -1,29 +1,62 @@
+# -*- coding: utf-8 -*-
+"""
+颜料数据集 - 总体色彩分布降维散布图 (PCA & t-SNE)
+结构适配版：读取 data/ 中的 CSV，严格输出到 data_image/ 目录
+"""
 import os
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.manifold import TSNE
 from sklearn.decomposition import PCA
+from pathlib import Path
 
 # ================= 0. 配置 Matplotlib 中文字体 =================
-# 确保生成的图中正常显示中文
 plt.rcParams['font.sans-serif'] = ['Microsoft YaHei', 'SimHei', 'Arial Unicode MS']
 plt.rcParams['axes.unicode_minus'] = False  # 正常显示负号
 
-# ================= 1. 定义路径 =================
-# 输入的精准集成总表路径
-excel_path = r"E:\桌面\颜料数据集\数据集——频谱计算器电子表格\数据集_精准集成总表_带颜色预览.xlsx"
-# 输出目录
-output_dir = r"E:\桌面\颜料数据集\数据集——总览"
-# 输出图片的文件名
-output_file_pca = os.path.join(output_dir, "总览散布图PCA.svg")
-output_file_tsne = os.path.join(output_dir, "总览散布图t-SNE.svg")
+# ================= 1. 严格路径定位 =================
+# 脚本位于 data_process，所以上一级就是项目根目录
+CURRENT_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = CURRENT_DIR.parent
 
-print(">>> 正在检查并创建输出文件夹...")
-os.makedirs(output_dir, exist_ok=True)
+# 严格按照规范定义数据输入与图片输出文件夹
+DATA_DIR = PROJECT_ROOT / 'data'
+OUTPUT_DIR = PROJECT_ROOT / 'data_image'
+
+# 确保输出目录存在
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+output_file_pca  = OUTPUT_DIR / "总览散布图PCA.svg"
+output_file_tsne = OUTPUT_DIR / "总览散布图t-SNE.svg"
+
+print(f"📂 项目根目录: {PROJECT_ROOT}")
+print(f"📥 数据读取目录: {DATA_DIR}")
+print(f"📤 图片输出目录: {OUTPUT_DIR}")
+
+# ================= 1.5 万能 CSV 读取器 =================
+def load_dataset(directory, keyword):
+    for ext in ["*.csv", "*.xlsx", "*.xls"]:
+        for file_path in directory.glob(ext):
+            if keyword in file_path.name:
+                print(f"📄 成功匹配数据文件: {file_path.name}")
+                if file_path.suffix == '.csv':
+                    for enc in ['utf-8-sig', 'gbk', 'utf-8']:
+                        try:
+                            df = pd.read_csv(file_path, encoding=enc)
+                            df.columns = df.columns.str.strip() # 深度清洗表头空格
+                            return df
+                        except UnicodeDecodeError:
+                            continue
+                else:
+                    df = pd.read_excel(file_path)
+                    df.columns = df.columns.str.strip()
+                    return df
+    raise FileNotFoundError(f"❌ 致命错误：在 '{directory.name}' 未找到包含 '{keyword}' 的表！")
 
 # ================= 2. 读取数据 =================
-print(f">>> 正在读取总表数据 (约17280行)，请稍候...\n{excel_path}")
-df = pd.read_excel(excel_path)
+print("\n" + "=" * 50)
+print(">>> 正在读取总表数据，请稍候...")
+df = load_dataset(DATA_DIR, "数据集_精准集成总表")
 
 # 定义要提取的 RGB 列名
 rgb_cols = ["R(Red)", "G(Green)", "B(Blue)"]
@@ -58,7 +91,7 @@ plt.tight_layout()
 # 保存 PCA SVG图
 fig_pca.savefig(output_file_pca, format='svg', dpi=300)
 plt.close(fig_pca)
-print(f"✨ PCA图已保存至: {output_file_pca}")
+print(f"✨ PCA图已保存至: {output_file_pca.name}")
 
 
 # ================= 4. 运行 t-SNE 降维并绘图 =================
@@ -86,7 +119,7 @@ plt.tight_layout()
 # 保存 t-SNE SVG图
 fig_tsne.savefig(output_file_tsne, format='svg', dpi=300)
 plt.close(fig_tsne)
-print(f"✨ t-SNE图已保存至: {output_file_tsne}")
+print(f"✨ t-SNE图已保存至: {output_file_tsne.name}")
 
 print("\n" + "="*50)
-print("🎉 所有操作完成，已成功生成两张矢量散布图！")
+print(f"🎉 所有操作完成，已成功生成两张矢量散布图至 {OUTPUT_DIR.name} 目录！")
