@@ -3,6 +3,7 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon
+from matplotlib.path import Path as MplPath
 import matplotlib.colors as mcolors
 import colour
 import colour.plotting as cplt
@@ -29,7 +30,8 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 # 定义输出图片绝对路径
 output_file_ab    = OUTPUT_DIR / "ab分布散点图.svg"
 output_file_cie   = OUTPUT_DIR / "CIE 1931色度图.svg"
-output_file_wheel = OUTPUT_DIR / "色轮分布图.svg"
+output_file_wheel_measured = OUTPUT_DIR / "色轮分布图_实测版.svg"
+output_file_wheel_filled   = OUTPUT_DIR / "色轮分布图_补色版.svg"
 
 print(f"📂 项目根目录: {PROJECT_ROOT}")
 print(f"📥 数据读取: {DATA_DIR}")
@@ -151,6 +153,7 @@ a_vals   = df['a_重构'].values
 b_vals   = df['b_重构'].values
 x_coords = df['x_重构'].values
 y_coords = df['y_重构'].values
+L_vals   = df['L_重构'].values
 
 # 提取 CIELCH 数据
 C_ab = df['C(ab)'].values
@@ -180,6 +183,7 @@ sRGB_hull_ab = ConvexHull(sRGB_Lab[:, 1:])
 
 dataset_boundary_ab = ab_samples[dataset_hull_ab.vertices]
 sRGB_boundary_ab    = sRGB_Lab[:, 1:][sRGB_hull_ab.vertices]
+dataset_ab_path = MplPath(dataset_boundary_ab)
 
 # 7.2 xy 色度空间覆盖率
 xy_samples = np.column_stack([x_coords, y_coords])
@@ -314,137 +318,278 @@ fig2.savefig(output_file_cie, format='svg', bbox_inches='tight')
 print(f"✅ CIE 1931 色度图保存成功: {output_file_cie.name}")
 
 # =============================================================================
-# 图3: 色相覆盖分析图
+# 图3: 色相覆盖分析图（实测版 + 补色版）
 # =============================================================================
 print("\n正在绘制色相覆盖分析图...")
-fig3 = plt.figure(figsize=(18, 7), dpi=150)
-gs = fig3.add_gridspec(1, 2, width_ratios=[1.3, 1], wspace=0.22)
 
-# --------------- 子图 3-1 ---------------
-ax3_1 = fig3.add_subplot(gs[0, 0])
+def draw_hue_coverage_figure(fill_within_hull: bool, output_path: Path):
+    fig3 = plt.figure(figsize=(22, 7), dpi=150)
+    gs = fig3.add_gridspec(1, 3, width_ratios=[1.25, 1.05, 1.0], wspace=0.22)
 
-hue_bins   = np.arange(0, 361, 10)
-hue_counts, _ = np.histogram(H_ab, bins=hue_bins)
+    # --------------- 子图 3-1 ---------------
+    ax3_1 = fig3.add_subplot(gs[0, 0])
 
-bar_colors = []
-for i in range(len(hue_bins) - 1):
-    mid_hue  = (hue_bins[i] + hue_bins[i + 1]) / 2.0
-    a_rep    = 55.0 * np.cos(np.deg2rad(mid_hue))
-    b_rep    = 55.0 * np.sin(np.deg2rad(mid_hue))
-    lab_rep  = np.array([60.0, a_rep, b_rep])
-    xyz_rep  = colour.Lab_to_XYZ(lab_rep, illuminant=sRGB.whitepoint)
-    rgb_lin  = colour.XYZ_to_RGB(
-        xyz_rep, sRGB.whitepoint, sRGB.whitepoint, sRGB.matrix_XYZ_to_RGB)
-    rgb_enc  = np.clip(sRGB.cctf_encoding(np.clip(rgb_lin, 0, 1)), 0, 1)
-    bar_colors.append(rgb_enc)
+    hue_bins   = np.arange(0, 361, 10)
+    hue_counts, _ = np.histogram(H_ab, bins=hue_bins)
 
-ax3_1.bar(
-    hue_bins[:-1], hue_counts, width=9,
-    color=bar_colors, edgecolor='white', linewidth=1.2,
-    alpha=0.92, align='edge')
+    bar_colors = []
+    for i in range(len(hue_bins) - 1):
+        mid_hue  = (hue_bins[i] + hue_bins[i + 1]) / 2.0
+        a_rep    = 55.0 * np.cos(np.deg2rad(mid_hue))
+        b_rep    = 55.0 * np.sin(np.deg2rad(mid_hue))
+        lab_rep  = np.array([60.0, a_rep, b_rep])
+        xyz_rep  = colour.Lab_to_XYZ(lab_rep, illuminant=sRGB.whitepoint)
+        rgb_lin  = colour.XYZ_to_RGB(
+            xyz_rep, sRGB.whitepoint, sRGB.whitepoint, sRGB.matrix_XYZ_to_RGB)
+        rgb_enc  = np.clip(sRGB.cctf_encoding(np.clip(rgb_lin, 0, 1)), 0, 1)
+        bar_colors.append(rgb_enc)
 
-hue_regions = [
-    (0,   30,  '红',   'red'),
-    (30,  90,  '橙-黄', 'orange'),
-    (90,  150, '黄-绿', 'yellowgreen'),
-    (150, 210, '绿-青', 'mediumseagreen'),
-    (210, 270, '青-蓝', 'deepskyblue'),
-    (270, 330, '蓝-紫', 'mediumpurple'),
-    (330, 360, '紫-红', 'hotpink'),
-]
+    ax3_1.bar(
+        hue_bins[:-1], hue_counts, width=9,
+        color=bar_colors, edgecolor='white', linewidth=1.2,
+        alpha=0.92, align='edge')
 
-y_max = hue_counts.max() * 1.15
-ax3_1.set_ylim(0, y_max)
+    hue_regions = [
+        (0,   30,  '红',   'red'),
+        (30,  90,  '橙-黄', 'orange'),
+        (90,  150, '黄-绿', 'yellowgreen'),
+        (150, 210, '绿-青', 'mediumseagreen'),
+        (210, 270, '青-蓝', 'deepskyblue'),
+        (270, 330, '蓝-紫', 'mediumpurple'),
+        (330, 360, '紫-红', 'hotpink'),
+    ]
 
-for h_start, h_end, label, color in hue_regions:
-    ax3_1.axvspan(h_start, h_end, alpha=0.07, color=color, zorder=0)
-    ax3_1.text(
-        (h_start + h_end) / 2, y_max * 0.97, label,
-        ha='center', va='top', fontsize=8.5, fontweight='bold',
-        bbox=dict(boxstyle='round,pad=0.25', facecolor='white',
-                  alpha=0.75, edgecolor=color, linewidth=1.2))
+    y_max = hue_counts.max() * 1.15
+    ax3_1.set_ylim(0, y_max)
 
-ax3_1.set_xlabel('色相角 H°', fontsize=13, fontweight='bold')
-ax3_1.set_ylabel('样本数量', fontsize=13, fontweight='bold')
-ax3_1.set_title(
-    '颜料数据集色相分布直方图\n（17280个数据点全色相覆盖验证）',
-    fontsize=14, fontweight='bold', pad=15)
-ax3_1.set_xlim(0, 360)
-ax3_1.set_xticks(np.arange(0, 361, 30))
-ax3_1.grid(axis='y', alpha=0.3, linestyle='--', linewidth=0.8)
+    for h_start, h_end, label, color in hue_regions:
+        ax3_1.axvspan(h_start, h_end, alpha=0.07, color=color, zorder=0)
+        ax3_1.text(
+            (h_start + h_end) / 2, y_max * 0.97, label,
+            ha='center', va='top', fontsize=8.5, fontweight='bold',
+            bbox=dict(boxstyle='round,pad=0.25', facecolor='white',
+                      alpha=0.75, edgecolor=color, linewidth=1.2))
 
-# --------------- 子图 3-2 ---------------
-ax3_2 = fig3.add_subplot(gs[0, 1])
+    ax3_1.set_xlabel('色相角 H°', fontsize=13, fontweight='bold')
+    ax3_1.set_ylabel('样本数量', fontsize=13, fontweight='bold')
+    ax3_1.set_title(
+        '颜料数据集色相分布直方图\n（17280个数据点全色相覆盖验证）',
+        fontsize=14, fontweight='bold', pad=15)
+    ax3_1.set_xlim(0, 360)
+    ax3_1.set_xticks(np.arange(0, 361, 30))
+    ax3_1.grid(axis='y', alpha=0.3, linestyle='--', linewidth=0.8)
 
-n_segments = 360
-segment_rgb = np.zeros((n_segments, 3))
+    # --------------- 子图 3-2：24面板 10×6 体素格子类孟塞尔图 ---------------
+    df_tree = df[['Label', 'Sampling', 'L', 'C(ab)', 'H(ab)']].drop_duplicates(
+        subset=['Label', 'Sampling']
+    ).copy()
+    L_tree = df_tree['L'].values
+    C_tree = df_tree['C(ab)'].values
+    H_tree = df_tree['H(ab)'].values
 
-for seg in range(n_segments):
-    h_lo, h_hi = seg, seg + 1
-    mask_seg   = (H_ab >= h_lo) & (H_ab < h_hi)
-    if mask_seg.sum() > 0:
-        C_seg   = C_ab[mask_seg]
-        rgb_seg = rgb_colors[mask_seg]
-        med_idx = np.argsort(C_seg)[len(C_seg) // 2]
-        segment_rgb[seg] = rgb_seg[med_idx]
-    else:
-        a_fill = 55.0 * np.cos(np.deg2rad(seg + 0.5))
-        b_fill = 55.0 * np.sin(np.deg2rad(seg + 0.5))
-        xyz_f  = colour.Lab_to_XYZ(
-            np.array([60.0, a_fill, b_fill]), illuminant=sRGB.whitepoint)
-        rgb_f  = colour.XYZ_to_RGB(
-            xyz_f, sRGB.whitepoint, sRGB.whitepoint, sRGB.matrix_XYZ_to_RGB)
-        segment_rgb[seg] = np.clip(sRGB.cctf_encoding(np.clip(rgb_f, 0, 1)), 0, 1)
+    hue_edges_24 = np.linspace(0, 360, 25)
+    L_edges = np.linspace(0, 100, 11)
+    c_upper = max(40, int(np.ceil(np.percentile(C_tree, 99) / 10.0) * 10))
+    C_edges = np.linspace(0, c_upper, 7)
+    empty_color = np.array([0.95, 0.95, 0.95])
 
-band_height = 12
-band_img = np.tile(segment_rgb[np.newaxis, :, :], (band_height, 1, 1))
-ax3_2.imshow(band_img, aspect='auto', origin='upper',
-             extent=[0, 360, 0, band_height])
+    def build_hue_rgb_grid(h_idx):
+        h_lo = hue_edges_24[h_idx]
+        h_hi = hue_edges_24[h_idx + 1]
+        h_center = 0.5 * (h_lo + h_hi)
+        hue_mask = (H_tree >= h_lo) & (H_tree < h_hi)
 
-hue_bin_centers = np.arange(0.5, 360, 1)
-density_counts, _ = np.histogram(H_ab, bins=np.arange(0, 361, 1))
-density_norm      = density_counts / density_counts.max()
+        counts_grid, _, _ = np.histogram2d(
+            L_tree[hue_mask], C_tree[hue_mask], bins=[L_edges, C_edges]
+        )
 
-ax3_2_twin = ax3_2.twinx()
-ax3_2_twin.fill_between(
-    hue_bin_centers, 0, density_norm,
-    color='white', alpha=0.55, linewidth=0)
-ax3_2_twin.plot(
-    hue_bin_centers, density_norm,
-    color='white', linewidth=1.2, alpha=0.85)
-ax3_2_twin.set_ylim(0, 3.5)
-ax3_2_twin.set_yticks([])
+        n_l = len(L_edges) - 1
+        n_c = len(C_edges) - 1
+        rgb_grid = np.tile(empty_color, (n_l, n_c, 1))
+        fill_mask = np.zeros((n_l, n_c), dtype=bool)
 
-ax3_2.set_xlim(0, 360)
-ax3_2.set_ylim(0, band_height)
-ax3_2.set_xticks(np.arange(0, 361, 30))
-ax3_2.set_xticklabels([f'{v}°' for v in range(0, 361, 30)], fontsize=9)
-ax3_2.set_yticks([])
-ax3_2.set_xlabel('色相角 H°', fontsize=13, fontweight='bold')
-ax3_2.set_title(
-    '数据集实测色相连续带\n（每度区间取彩度中位数样本）',
-    fontsize=14, fontweight='bold', pad=15)
+        c_cap_idx = np.full(n_l, -1.0)
+        for li in range(n_l):
+            occupied_ci = np.where(counts_grid[li, :] > 0)[0]
+            if occupied_ci.size > 0:
+                c_cap_idx[li] = float(occupied_ci.max())
 
-for spine in ax3_2.spines.values():
-    spine.set_edgecolor('#555555')
-    spine.set_linewidth(1.5)
+        valid_l_rows = np.where(c_cap_idx >= 0)[0]
+        if fill_within_hull and valid_l_rows.size > 0:
+            if valid_l_rows.size >= 2:
+                c_cap_idx = np.interp(np.arange(n_l), valid_l_rows, c_cap_idx[valid_l_rows])
+            else:
+                c_cap_idx[:] = c_cap_idx[valid_l_rows[0]]
 
-# --------------- 底部统计信息 ---------------
-hue_int_coverage = (density_counts > 0).sum()
-info_text3 = (
-    f'色相整数覆盖: {hue_int_coverage}/360度 ({hue_int_coverage/360*100:.1f}%)  |  '
-    f'色相范围: {H_ab.min():.1f}° ~ {H_ab.max():.1f}°  |  '
-    f'彩度范围: {C_ab.min():.1f} ~ {C_ab.max():.1f}\n'
-    f'数据点总数: {len(df):,}  (960样本 × 3采样间距 × 6色彩空间)')
-fig3.text(
-    0.5, 0.018, info_text3,
-    ha='center', fontsize=10, fontweight='bold',
-    bbox=dict(boxstyle='round,pad=0.8', facecolor='lightyellow',
-              alpha=0.8, edgecolor='gray', linewidth=1))
+            kernel = np.array([1.0, 2.0, 1.0], dtype=float)
+            kernel /= kernel.sum()
+            c_cap_idx = np.convolve(np.pad(c_cap_idx, (1, 1), mode='edge'),
+                                    kernel, mode='valid')
 
-plt.tight_layout(rect=[0, 0.06, 1, 1])
-fig3.savefig(output_file_wheel, format='svg', bbox_inches='tight')
-print(f"✅ 色相覆盖分析图保存成功: {output_file_wheel.name}")
+        l_fill_min = valid_l_rows.min() if valid_l_rows.size > 0 else n_l
+        l_fill_max = valid_l_rows.max() if valid_l_rows.size > 0 else -1
+
+        for li in range(n_l):
+            for ci in range(n_c):
+                l_center = 0.5 * (L_edges[li] + L_edges[li + 1])
+                c_center = 0.5 * (C_edges[ci] + C_edges[ci + 1])
+                a_center = c_center * np.cos(np.deg2rad(h_center))
+                b_center = c_center * np.sin(np.deg2rad(h_center))
+                count = counts_grid[li, ci]
+
+                should_fill = count > 0
+                if fill_within_hull and count <= 0:
+                    in_hull = dataset_ab_path.contains_point((a_center, b_center))
+                    in_l_span = (li >= max(0, l_fill_min - 1)) and (li <= min(n_l - 1, l_fill_max + 1))
+                    in_c_cap = c_cap_idx[li] >= 0 and ci <= int(np.floor(c_cap_idx[li]))
+                    should_fill = in_hull and in_l_span and in_c_cap
+
+                if not should_fill:
+                    continue
+
+                xyz_center = colour.Lab_to_XYZ(
+                    np.array([l_center, a_center, b_center]), illuminant=sRGB.whitepoint
+                )
+                rgb_lin_center = colour.XYZ_to_RGB(
+                    xyz_center, sRGB.whitepoint, sRGB.whitepoint, sRGB.matrix_XYZ_to_RGB
+                )
+                rgb_base = np.clip(sRGB.cctf_encoding(np.clip(rgb_lin_center, 0, 1)), 0, 1)
+
+                if fill_within_hull and count <= 0:
+                    rgb_grid[li, ci] = 0.75 * rgb_base + 0.25 * empty_color
+                else:
+                    rgb_grid[li, ci] = rgb_base
+                fill_mask[li, ci] = True
+
+        return rgb_grid, fill_mask, h_lo, h_hi
+
+    # 中间：6x4矩阵平铺的24个子图
+    middle_gs = gs[0, 1].subgridspec(
+        5, 6, height_ratios=[0.24, 1, 1, 1, 1], hspace=0.23, wspace=0.18
+    )
+    ax3_2_title = fig3.add_subplot(middle_gs[0, :])
+    ax3_2_title.set_axis_off()
+    panel_title = '24色相 × 10×6体素格子（类孟塞尔色彩树）- 补色版' if fill_within_hull \
+        else '24色相 × 10×6体素格子（类孟塞尔色彩树）- 实测版'
+    ax3_2_title.text(0.5, 0.72, panel_title, ha='center', va='center',
+                     fontsize=11, fontweight='bold')
+    ax3_2_title.text(0.5, 0.24, f'去重样本: {len(df_tree):,}（960×3），每面板15°色相区间',
+                     ha='center', va='center', fontsize=8.8)
+
+    grids_for_3d = []
+    n_l = len(L_edges) - 1
+    n_c = len(C_edges) - 1
+
+    for h_idx in range(24):
+        row = 1 + h_idx // 6
+        col = h_idx % 6
+        panel_ax = fig3.add_subplot(middle_gs[row, col])
+        rgb_grid, fill_mask, h_lo, h_hi = build_hue_rgb_grid(h_idx)
+        grids_for_3d.append((rgb_grid, fill_mask, h_lo, h_hi))
+
+        panel_ax.imshow(rgb_grid, origin='lower', interpolation='nearest', aspect='auto')
+        panel_ax.set_xlim(-0.5, n_c - 0.5)
+        panel_ax.set_ylim(-0.5, n_l - 0.5)
+        panel_ax.set_title(f'{int(h_lo)}°-{int(h_hi)}°', fontsize=6.2, pad=1.4)
+
+        panel_ax.set_xticks(np.arange(-0.5, n_c, 1), minor=True)
+        panel_ax.set_yticks(np.arange(-0.5, n_l, 1), minor=True)
+        panel_ax.grid(which='minor', color='white', linewidth=0.75)
+        panel_ax.tick_params(which='minor', bottom=False, left=False)
+
+        if col == 0:
+            panel_ax.set_yticks([0, 4, 9])
+            panel_ax.set_yticklabels(['L低', 'L中', 'L高'], fontsize=5.7)
+        else:
+            panel_ax.set_yticks([])
+        if row == 4:
+            panel_ax.set_xticks([0, 2.5, 5])
+            panel_ax.set_xticklabels(['C低', 'C中', 'C高'], fontsize=5.7)
+        else:
+            panel_ax.set_xticks([])
+
+        for spine in panel_ax.spines.values():
+            spine.set_edgecolor('#8A8A8A')
+            spine.set_linewidth(0.5)
+
+    # 右侧：3D柱坐标体素树（中心灰阶轴 + 24×10×6 体素）
+    ax3_3 = fig3.add_subplot(gs[0, 2], projection='3d')
+    dtheta = np.deg2rad(15.0)
+    dr = C_edges[1] - C_edges[0]
+    dL = L_edges[1] - L_edges[0]
+
+    # 先绘制中央灰阶轴（从黑到白）
+    trunk_w = max(0.7, dr * 0.18)
+    for li in range(n_l):
+        l_lo = L_edges[li]
+        l_center = 0.5 * (L_edges[li] + L_edges[li + 1])
+        g = np.clip(l_center / 100.0, 0, 1)
+        ax3_3.bar3d(
+            -trunk_w / 2, -trunk_w / 2, l_lo,
+            trunk_w, trunk_w, dL,
+            color=(g, g, g, 0.98), edgecolor=(1, 1, 1, 0.75), linewidth=0.25, shade=False
+        )
+
+    # 再绘制颜色体素：Hue->角度, Chroma->半径, L*->高度
+    for rgb_grid, fill_mask, h_lo, h_hi in grids_for_3d:
+        theta = np.deg2rad(0.5 * (h_lo + h_hi))
+        for li in range(n_l):
+            l_lo = L_edges[li]
+            for ci in range(n_c):
+                if not fill_mask[li, ci]:
+                    continue
+
+                r_center = 0.5 * (C_edges[ci] + C_edges[ci + 1])
+                x_center = r_center * np.cos(theta)
+                y_center = r_center * np.sin(theta)
+
+                # 近似将“径向厚度 + 切向厚度”合并为XY平面局部体素边长。
+                tangential = max(0.8, r_center * dtheta)
+                voxel_xy = max(0.9, min(dr * 0.95, tangential * 0.9 + dr * 0.35))
+
+                ax3_3.bar3d(
+                    x_center - voxel_xy / 2, y_center - voxel_xy / 2, l_lo,
+                    voxel_xy, voxel_xy, dL,
+                    color=(*rgb_grid[li, ci], 0.97),
+                    edgecolor=(1, 1, 1, 0.65),
+                    linewidth=0.22,
+                    shade=False
+                )
+
+    ax3_3.set_title('柱坐标体素色彩树示意', fontsize=10, pad=8)
+    ax3_3.view_init(elev=21, azim=-55)
+    ax3_3.set_axis_off()
+    lim = c_upper * 1.02
+    ax3_3.set_xlim(-lim, lim)
+    ax3_3.set_ylim(-lim, lim)
+    ax3_3.set_zlim(0, 100)
+    ax3_3.set_box_aspect((1, 1, 1.5))
+
+    note = f'每面板固定 10×6 格；补色需同时满足a*b*凸包与L→C包络约束；纵向 L* (0~100)，横向 C(ab) (0~{c_upper})' \
+        if fill_within_hull else \
+        f'每面板固定 10×6 格；仅显示实测占据格；纵向 L* (0~100)，横向 C(ab) (0~{c_upper})'
+    fig3.text(0.66, 0.075, note, ha='center', va='center', fontsize=8.1, color='#444444')
+
+    density_counts, _ = np.histogram(H_ab, bins=np.arange(0, 361, 1))
+    hue_int_coverage = (density_counts > 0).sum()
+    info_text3 = (
+        f'色相整数覆盖: {hue_int_coverage}/360度 ({hue_int_coverage/360*100:.1f}%)  |  '
+        f'色相范围: {H_ab.min():.1f}° ~ {H_ab.max():.1f}°  |  '
+        f'彩度范围: {C_ab.min():.1f} ~ {C_ab.max():.1f}\n'
+        f'数据点总数: {len(df):,}  (960样本 × 3采样间距 × 6色彩空间)')
+    fig3.text(
+        0.5, 0.018, info_text3,
+        ha='center', fontsize=10, fontweight='bold',
+        bbox=dict(boxstyle='round,pad=0.8', facecolor='lightyellow',
+                  alpha=0.8, edgecolor='gray', linewidth=1))
+
+    plt.tight_layout(rect=[0, 0.06, 1, 1])
+    fig3.savefig(output_path, format='svg', bbox_inches='tight')
+    plt.close(fig3)
+    print(f"✅ 色相覆盖分析图保存成功: {output_path.name}")
+
+draw_hue_coverage_figure(fill_within_hull=False, output_path=output_file_wheel_measured)
+draw_hue_coverage_figure(fill_within_hull=True, output_path=output_file_wheel_filled)
 
 print("\n" + "=" * 60)
 print(" 🎉 全部图表生成完毕，成功存入 data_image 文件夹！")
