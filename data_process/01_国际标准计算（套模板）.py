@@ -1,4 +1,5 @@
 import os
+import re
 import shutil
 from pathlib import Path
 
@@ -148,9 +149,30 @@ def get_final_tasks():
             tasks[f] = {
                 "sample_path": os.path.join(batch_path, f),
                 "baseline_path": baseline_path,
+                "batch": batch,
             }
 
     return tasks
+
+
+def normalize_sample_label(base_name, batch):
+    """
+    对样本名做规范化：
+    - 仅对批次 10 的中间属性编码执行转换。
+    - 例如：C1-15 -> C1-1.5, C10-35 -> C10-3.5
+    - 混合样本同样支持：C1-26+C2-43 -> C1-2.6+C2-4.3
+    """
+    if str(batch) != "10":
+        return base_name
+
+    def repl(match):
+        pigment_id = match.group(1)
+        code = match.group(2)
+        # 15 => 1.5, 43 => 4.3
+        return f"C{pigment_id}-{int(code[0])}.{code[1]}"
+
+    # 仅替换 Cx-两位数字 的片段，避免误伤其它文本。
+    return re.sub(r"C(\d+)-(\d{2})(?=($|\+))", repl, base_name)
 
 
 def main():
@@ -204,7 +226,10 @@ def main():
             # 开始遍历样本
             for raw_filename, paths in tasks.items():
                 base_name = os.path.splitext(raw_filename)[0]
-                out_filename = f"{base_name}.xls"
+                normalized_base_name = normalize_sample_label(
+                    base_name, paths.get("batch")
+                )
+                out_filename = f"{normalized_base_name}.xls"
 
                 # 读取原始光谱和 baseline
                 sample_lookup = read_raw_data(paths["sample_path"])
