@@ -19,7 +19,11 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 # data_origin 文件夹
 DATA_ORIGIN_DIR = PROJECT_ROOT / "data_origin"
 
-# 只转换“数据集——频谱计算器电子表格”文件夹内的全部表格
+# 递归转换“数据集——频谱计算器电子表格”文件夹内的全部生成表格。
+# 兼容 01 脚本生成的角色目录：
+# 数据集——频谱计算器电子表格/训练集/5nm
+# 数据集——频谱计算器电子表格/验证集/5nm
+# 数据集——频谱计算器电子表格/基底/5nm
 ROOT_DIR = DATA_ORIGIN_DIR / "数据集——频谱计算器电子表格"
 
 # 这些是模板文件，不转换、不删除

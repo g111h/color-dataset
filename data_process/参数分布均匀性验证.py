@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 颜料数据集 - 成分参与混合的色彩贡献趋势分析 v4
-结构适配版：读取 data/ 中的 CSV，输出到 data_image/
+结构适配版：读取 data_analysis/训练集_集成总表.csv 与 data/编号规则.csv，输出到 data_image/
 """
 import os
 import re
@@ -22,12 +22,14 @@ PROJECT_ROOT = CURRENT_DIR.parent
 
 # 定位读取与输出目录
 DATA_DIR = PROJECT_ROOT / 'data'
+DATA_ANALYSIS_DIR = PROJECT_ROOT / 'data_analysis'
 OUTPUT_DIR = PROJECT_ROOT / 'data_image'
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 print(f"📂 项目根目录: {PROJECT_ROOT}")
 print(f"📥 数据读取目录: {DATA_DIR}")
+print(f"📥 分析表读取目录: {DATA_ANALYSIS_DIR}")
 print(f"📤 图片输出目录: {OUTPUT_DIR}")
 
 # ===================== 常量与配色 =====================
@@ -63,7 +65,7 @@ def load_dataset(directory, keyword):
 
 # ===================== 3. 数据处理 =====================
 print("\n" + "=" * 60)
-df       = load_dataset(DATA_DIR, "数据集_精准集成总表")
+df       = load_dataset(DATA_ANALYSIS_DIR, "训练集_集成总表")
 df_rules = load_dataset(DATA_DIR, "编号规则")
 
 def col_get(row, *names, default=np.nan):

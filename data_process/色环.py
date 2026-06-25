@@ -21,7 +21,7 @@ CURRENT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = CURRENT_DIR.parent
 
 # 严格指向数据读取与图片输出目录，绝不新建 output 文件夹
-DATA_DIR = PROJECT_ROOT / 'data'
+DATA_ANALYSIS_DIR = PROJECT_ROOT / 'data_analysis'
 OUTPUT_DIR = PROJECT_ROOT / 'data_image'
 
 # 确保目标文件夹存在（防止克隆仓库后缺少空文件夹）
@@ -34,7 +34,7 @@ output_file_wheel_measured = OUTPUT_DIR / "色轮分布图_实测版.svg"
 output_file_wheel_filled   = OUTPUT_DIR / "色轮分布图_补色版.svg"
 
 print(f"📂 项目根目录: {PROJECT_ROOT}")
-print(f"📥 数据读取: {DATA_DIR}")
+print(f"📥 数据读取: {DATA_ANALYSIS_DIR}")
 print(f"📤 图片输出: {OUTPUT_DIR}")
 
 # ================= 1.5 万能 CSV 读取器 =================
@@ -118,10 +118,15 @@ print("=" * 60)
 print("\n正在读取总表数据...")
 
 # 接入万能读取器
-df = load_dataset(DATA_DIR, "数据集_精准集成总表")
+df = load_dataset(DATA_ANALYSIS_DIR, "训练集_集成总表")
 
 df['WorkingSpace'] = df['WorkingSpace'].astype(str).str.strip()
 print(f"✅ 成功读取 {len(df)} 行数据")
+
+sample_count = df['Label'].nunique()
+sampling_count = df['Sampling'].nunique()
+space_count = df['WorkingSpace'].nunique()
+point_desc = f"{sample_count}样本 × {sampling_count}采样间距 × {space_count}色彩空间"
 
 # ================= 5. 归一化 RGB 并逆向重构 L*a*b* =================
 df['R_norm'] = df['R(Red)']   / 255.0
@@ -266,7 +271,7 @@ info_text1 = (
     f'色域覆盖率: {coverage_ratio_ab:.2f}% '
     f'(数据集面积: {dataset_hull_ab.volume:.0f} / '
     f'sRGB面积: {sRGB_hull_ab.volume:.0f} a*b*单位²)\n'
-    f'数据点总数: {len(df):,} (960样本 × 3采样间距 × 6色彩空间)')
+    f'数据点总数: {len(df):,} ({point_desc})')
 fig1.text(0.5, 0.015, info_text1, ha='center', fontsize=10, fontweight='bold',
           bbox=dict(boxstyle='round,pad=0.8', facecolor='lightyellow',
                     alpha=0.8, edgecolor='gray', linewidth=1))
@@ -308,7 +313,7 @@ info_text2 = (
     f'色域覆盖率: {coverage_ratio_xy:.2f}% '
     f'(数据集面积: {dataset_hull_xy.volume:.4f} / '
     f'sRGB面积: {sRGB_hull_xy.volume:.4f} xy单位²)\n'
-    f'数据点总数: {len(df):,} (960样本 × 3采样间距 × 6色彩空间)')
+    f'数据点总数: {len(df):,} ({point_desc})')
 fig2.text(0.5, 0.015, info_text2, ha='center', fontsize=10, fontweight='bold',
           bbox=dict(boxstyle='round,pad=0.8', facecolor='lightyellow',
                     alpha=0.8, edgecolor='gray', linewidth=1))
@@ -373,7 +378,7 @@ def draw_hue_coverage_figure(fill_within_hull: bool, output_path: Path):
     ax3_1.set_xlabel('色相角 H°', fontsize=13, fontweight='bold')
     ax3_1.set_ylabel('样本数量', fontsize=13, fontweight='bold')
     ax3_1.set_title(
-        '颜料数据集色相分布直方图\n（17280个数据点全色相覆盖验证）',
+        f'颜料数据集色相分布直方图\n（{len(df):,}个数据点全色相覆盖验证）',
         fontsize=14, fontweight='bold', pad=15)
     ax3_1.set_xlim(0, 360)
     ax3_1.set_xticks(np.arange(0, 361, 30))
@@ -473,7 +478,7 @@ def draw_hue_coverage_figure(fill_within_hull: bool, output_path: Path):
         else '24色相 × 10×6体素格子（类孟塞尔色彩树）- 实测版'
     ax3_2_title.text(0.5, 0.72, panel_title, ha='center', va='center',
                      fontsize=11, fontweight='bold')
-    ax3_2_title.text(0.5, 0.24, f'去重样本: {len(df_tree):,}（960×3），每面板15°色相区间',
+    ax3_2_title.text(0.5, 0.24, f'去重样本: {len(df_tree):,}（{sample_count}×{sampling_count}），每面板15°色相区间',
                      ha='center', va='center', fontsize=8.8)
 
     grids_for_3d = []
@@ -576,7 +581,7 @@ def draw_hue_coverage_figure(fill_within_hull: bool, output_path: Path):
         f'色相整数覆盖: {hue_int_coverage}/360度 ({hue_int_coverage/360*100:.1f}%)  |  '
         f'色相范围: {H_ab.min():.1f}° ~ {H_ab.max():.1f}°  |  '
         f'彩度范围: {C_ab.min():.1f} ~ {C_ab.max():.1f}\n'
-        f'数据点总数: {len(df):,}  (960样本 × 3采样间距 × 6色彩空间)')
+        f'数据点总数: {len(df):,}  ({point_desc})')
     fig3.text(
         0.5, 0.018, info_text3,
         ha='center', fontsize=10, fontweight='bold',

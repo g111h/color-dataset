@@ -16,7 +16,7 @@ plt.rcParams['axes.unicode_minus'] = False
 
 # 1. 自动路径推导
 BASE_DIR = FsPath(__file__).parent.parent  # color-dataset/
-DATA_DIR = BASE_DIR / 'data'
+DATA_ANALYSIS_DIR = BASE_DIR / 'data_analysis'
 OUTPUT_DIR = BASE_DIR / 'data_image'
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -77,9 +77,14 @@ print("=" * 60)
 print("  CIE 色度空间可视化系统（三图生成）")
 print("=" * 60)
 print("\n正在读取总表数据...")
-df = read_table(DATA_DIR, stem_hint='精准集成总表')
+df = read_table(DATA_ANALYSIS_DIR, stem_hint='训练集_集成总表')
 df['WorkingSpace'] = df['WorkingSpace'].astype(str).str.strip()
 print(f"✅ 成功读取 {len(df)} 行数据")
+
+sample_count = df['Label'].nunique()
+sampling_count = df['Sampling'].nunique()
+space_count = df['WorkingSpace'].nunique()
+point_desc = f"{sample_count}样本 × {sampling_count}采样间距 × {space_count}色彩空间"
 
 # 5. 归一化 RGB 并逆向重构 L*a*b*
 df['R_norm'] = df['R(Red)'] / 255.0
@@ -167,7 +172,7 @@ ax1.axhline(0, color='gray', linewidth=1, alpha=0.4)
 ax1.axvline(0, color='gray', linewidth=1, alpha=0.4)
 ax1.set_aspect('equal')
 ax1.legend(loc='upper right', fontsize=10, framealpha=0.95)
-fig1.text(0.5, 0.015, f'色域覆盖率: {coverage_ratio_ab:.2f}%  (数据集面积: {dataset_hull_ab.volume:.0f} / sRGB面积: {sRGB_hull_ab.volume:.0f} a*b*单位²)\n数据点总数: {len(df):,} (960样本 × 3采样间距 × 6色彩空间)', ha='center', fontsize=10, fontweight='bold', bbox=dict(boxstyle='round,pad=0.8', facecolor='lightyellow', alpha=0.8, edgecolor='gray', linewidth=1))
+fig1.text(0.5, 0.015, f'色域覆盖率: {coverage_ratio_ab:.2f}%  (数据集面积: {dataset_hull_ab.volume:.0f} / sRGB面积: {sRGB_hull_ab.volume:.0f} a*b*单位²)\n数据点总数: {len(df):,} ({point_desc})', ha='center', fontsize=10, fontweight='bold', bbox=dict(boxstyle='round,pad=0.8', facecolor='lightyellow', alpha=0.8, edgecolor='gray', linewidth=1))
 plt.tight_layout(rect=[0, 0.04, 1, 1])
 fig1.savefig(output_file_ab, format='svg', bbox_inches='tight')
 print(f"✅ a*b* 分布散点图保存成功: {output_file_ab}")
@@ -181,7 +186,7 @@ ax2.add_patch(Polygon(dataset_boundary_xy, fill=True, facecolor='lightblue', alp
 ax2.scatter(x_coords[sampled_indices], y_coords[sampled_indices], c=rgb_sampled, s=12, alpha=0.75, edgecolors='white', linewidths=0.2, zorder=4, label=f'颜料样本 (采样显示 {len(sampled_indices)}/{len(df)})')
 ax2.set_title('颜料数据集在 CIE 1931 色度图的分布 (Adobe RGB, D65, 2°)', fontsize=14, fontweight='bold', pad=20)
 ax2.legend(loc='upper right', fontsize=10, framealpha=0.95)
-fig2.text(0.5, 0.015, f'色域覆盖率: {coverage_ratio_xy:.2f}%  (数据集面积: {dataset_hull_xy.volume:.4f} / sRGB面积: {sRGB_hull_xy.volume:.4f} xy单位²)\n数据点总数: {len(df):,} (960样本 × 3采样间距 × 6色彩空间)', ha='center', fontsize=10, fontweight='bold', bbox=dict(boxstyle='round,pad=0.8', facecolor='lightyellow', alpha=0.8, edgecolor='gray', linewidth=1))
+fig2.text(0.5, 0.015, f'色域覆盖率: {coverage_ratio_xy:.2f}%  (数据集面积: {dataset_hull_xy.volume:.4f} / sRGB面积: {sRGB_hull_xy.volume:.4f} xy单位²)\n数据点总数: {len(df):,} ({point_desc})', ha='center', fontsize=10, fontweight='bold', bbox=dict(boxstyle='round,pad=0.8', facecolor='lightyellow', alpha=0.8, edgecolor='gray', linewidth=1))
 plt.tight_layout(rect=[0, 0.04, 1, 1])
 fig2.savefig(output_file_cie, format='svg', bbox_inches='tight')
 print(f"✅ CIE 1931 色度图保存成功: {output_file_cie}")
@@ -192,7 +197,7 @@ print(f"✅ CIE 1931 色度图保存成功: {output_file_cie}")
 print("\n正在绘制色轮分布图...")
 fig3, ax3 = plt.subplots(figsize=(11, 11), subplot_kw={'projection': 'polar'}, dpi=150)
 ax3.scatter(H_rad[sampled_indices], C_ab[sampled_indices], c=rgb_colors[sampled_indices], s=80, edgecolors='white', linewidths=0.5, alpha=0.85, zorder=10)
-ax3.set_title('颜料数据集色轮分布 (CIELCH 色彩空间)\n基于17280个数据点（采样显示）', pad=30, fontsize=14, fontweight='bold')
+ax3.set_title(f'颜料数据集色轮分布 (CIELCH 色彩空间)\n基于{len(df):,}个数据点（采样显示）', pad=30, fontsize=14, fontweight='bold')
 ax3.set_theta_zero_location("E")
 ax3.set_theta_direction(1)
 ax3.grid(color='gray', linestyle='--', linewidth=0.5, alpha=0.5)

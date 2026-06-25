@@ -39,6 +39,20 @@ ILL_COL = "D"        # Custom Illuminant 在 D 列
 # 原始光谱数据允许的文件格式
 RAW_DATA_EXTENSIONS = (".csv", ".xls", ".xlsx")
 
+# 数据集角色划分：
+# 01-09 是正式训练集，10 是中间属性验证集，11 是 silk 基底数据。
+ROLE_BATCHES = {
+    "训练集": ["01", "02", "03", "04", "05", "06", "07", "08", "09"],
+    "验证集": ["10"],
+    "基底": ["11"],
+}
+
+BATCH_TO_ROLE = {
+    batch: role_name
+    for role_name, batches in ROLE_BATCHES.items()
+    for batch in batches
+}
+
 # ============================================
 
 
@@ -104,11 +118,16 @@ def read_raw_data(filepath):
     }
 
 
-def get_final_tasks():
+def get_final_tasks_by_role():
     """
-    遍历批次文件夹，按照“后者覆盖前者”的原则整理任务。
+    遍历批次文件夹，按数据集角色整理任务。
+
+    后批次覆盖前批次的逻辑只在同一个角色内部生效：
+    - 训练集内部 01 -> 09 后者覆盖前者
+    - 验证集 10 独立
+    - 基底 11 独立
     """
-    tasks = {}
+    tasks_by_role = {role_name: {} for role_name in ROLE_BATCHES}
 
     batch_folders = [
         f for f in os.listdir(RAW_DATA_DIR)
@@ -119,6 +138,11 @@ def get_final_tasks():
     batch_folders.sort()
 
     for batch in batch_folders:
+        role_name = BATCH_TO_ROLE.get(batch)
+        if role_name is None:
+            print(f"跳过批次 {batch}: 未配置数据集角色")
+            continue
+
         batch_path = os.path.join(RAW_DATA_DIR, batch)
         files = os.listdir(batch_path)
 
@@ -145,14 +169,15 @@ def get_final_tasks():
             if f == baseline_file or not is_raw_data_file(f):
                 continue
 
-            # 后面的批次同名文件会覆盖前面的
-            tasks[f] = {
+            # 同一角色内，后面的批次同名文件会覆盖前面的。
+            tasks_by_role[role_name][f] = {
                 "sample_path": os.path.join(batch_path, f),
                 "baseline_path": baseline_path,
                 "batch": batch,
+                "role": role_name,
             }
 
-    return tasks
+    return tasks_by_role
 
 
 def normalize_sample_label(base_name, batch):
@@ -175,23 +200,82 @@ def normalize_sample_label(base_name, batch):
     return re.sub(r"C(\d+)-(\d{2})(?=($|\+))", repl, base_name)
 
 
+def clean_role_output_dir(output_dir):
+    """
+    清理角色目录下的旧生成结果，避免重新运行后残留过期文件。
+    只清理 训练集/验证集/基底 子目录内的 xls/xlsx/csv，不动模板和旧根目录结果。
+    """
+    if not os.path.exists(output_dir):
+        return
+
+    for filename in os.listdir(output_dir):
+        file_path = os.path.join(output_dir, filename)
+        if not os.path.isfile(file_path):
+            continue
+        if filename.startswith("~$"):
+            continue
+        if filename.lower().endswith((".xls", ".xlsx", ".csv")):
+            try:
+                os.remove(file_path)
+            except PermissionError:
+                print(f" [警告] 无法清理旧文件，可能正被打开: {file_path}")
+
+
+def start_excel_app():
+    app = xw.App(visible=False, add_book=False)
+    app.display_alerts = False
+    app.screen_updating = False
+    return app
+
+
+def safe_close_workbook(wb, save=False):
+    if wb is None:
+        return
+
+    try:
+        if save:
+            wb.save()
+        wb.close()
+    except Exception as e:
+        print(f" [警告] 关闭工作簿失败，Excel 可能已经崩溃: {e}")
+
+
+def safe_quit_excel(app):
+    if app is None:
+        return
+
+    try:
+        app.quit()
+        return
+    except Exception as e:
+        print(f" [警告] Excel 正常退出失败，尝试强制结束该 Excel 实例: {e}")
+
+    try:
+        app.kill()
+    except Exception as e:
+        print(f" [警告] Excel 实例强制结束也失败，可能已经退出: {e}")
+
+
 def main():
     # 1. 扫描任务
-    print("正在整理所有批次数据（执行覆盖逻辑）...")
+    print("正在整理所有批次数据（按训练集/验证集/基底拆分）...")
     print(f"项目根目录：{PROJECT_ROOT}")
     print(f"原始光谱数据目录：{RAW_DATA_DIR}")
     print(f"模板表格目录：{TEMPLATE_DIR}")
 
-    tasks = get_final_tasks()
+    tasks_by_role = get_final_tasks_by_role()
 
-    print(f"整理完成，共有 {len(tasks)} 个唯一编号的样本待处理。")
+    print("整理完成：")
+    for role_name, tasks in tasks_by_role.items():
+        print(f"  {role_name}: {len(tasks)} 个唯一编号样本")
 
-    # 2. 启动 Excel 引擎
-    app = xw.App(visible=False, add_book=False)
-    app.display_alerts = False
-    app.screen_updating = False
+    for role_name, tasks in tasks_by_role.items():
+        if not tasks:
+            print(f"\n>>> 跳过 {role_name}: 没有样本任务")
+            continue
 
-    try:
+        print(f"\n>>> 正在处理 {role_name} ...")
+
         for res_name, template_name in TEMPLATES.items():
             template_path = os.path.join(TEMPLATE_DIR, template_name)
 
@@ -199,108 +283,126 @@ def main():
                 print(f"跳过：未找到模板 {template_name}")
                 continue
 
-            print(f"\n>>> 正在处理 {res_name} 文件夹...")
+            print(f"\n  >>> 正在处理 {role_name}/{res_name} 文件夹...")
 
-            output_dir = os.path.join(TEMPLATE_DIR, res_name)
+            output_dir = os.path.join(TEMPLATE_DIR, role_name, res_name)
             os.makedirs(output_dir, exist_ok=True)
+            clean_role_output_dir(output_dir)
 
-            # 先打开一次模板读取固定的波长列表
-            temp_wb = app.books.open(template_path)
-            sheet = temp_wb.sheets[0]
+            app = None
+            temp_wb = None
 
-            # 自动寻找 B 列最后一笔数据的位置
-            last_row = sheet.range(f"{WL_COL}1000").end("up").row
+            try:
+                # 每个 角色/采样 单独启动 Excel，避免一个 COM 会话长时间处理上千文件后崩溃。
+                app = start_excel_app()
 
-            if last_row < START_ROW:
-                print(f"模板 {template_name} 的 B 列似乎没有数据？")
-                temp_wb.close()
-                continue
+                # 先打开一次模板读取固定的波长列表
+                temp_wb = app.books.open(template_path)
+                sheet = temp_wb.sheets[0]
 
-            # 获取所有需要查找的波长
-            target_wavelengths = sheet.range(
-                f"{WL_COL}{START_ROW}:{WL_COL}{last_row}"
-            ).value
+                # 自动寻找 B 列最后一笔数据的位置
+                last_row = sheet.range(f"{WL_COL}1000").end("up").row
 
-            temp_wb.close()
-
-            # 开始遍历样本
-            for raw_filename, paths in tasks.items():
-                base_name = os.path.splitext(raw_filename)[0]
-                normalized_base_name = normalize_sample_label(
-                    base_name, paths.get("batch")
-                )
-                out_filename = f"{normalized_base_name}.xls"
-
-                # 读取原始光谱和 baseline
-                sample_lookup = read_raw_data(paths["sample_path"])
-                baseline_lookup = read_raw_data(paths["baseline_path"])
-
-                if not sample_lookup or not baseline_lookup:
-                    print(f" -> {raw_filename} 读取数据失败或为空，跳过。")
+                if last_row < START_ROW:
+                    print(f"模板 {template_name} 的 B 列似乎没有数据？")
                     continue
 
-                # 准备输出路径
-                output_path = os.path.join(output_dir, out_filename)
+                # 获取所有需要查找的波长
+                target_wavelengths = sheet.range(
+                    f"{WL_COL}{START_ROW}:{WL_COL}{last_row}"
+                ).value
 
-                # ================= 新增：直接覆盖旧文件逻辑 =================
-                if os.path.exists(output_path):
+                safe_close_workbook(temp_wb)
+                temp_wb = None
+
+                # 开始遍历样本
+                for raw_filename, paths in tasks.items():
+                    base_name = os.path.splitext(raw_filename)[0]
+                    normalized_base_name = normalize_sample_label(
+                        base_name, paths.get("batch")
+                    )
+                    out_filename = f"{normalized_base_name}.xls"
+
+                    # 读取原始光谱和 baseline
+                    sample_lookup = read_raw_data(paths["sample_path"])
+                    baseline_lookup = read_raw_data(paths["baseline_path"])
+
+                    if not sample_lookup or not baseline_lookup:
+                        print(f" -> {raw_filename} 读取数据失败或为空，跳过。")
+                        continue
+
+                    # 准备输出路径
+                    output_path = os.path.join(output_dir, out_filename)
+
+                    if os.path.exists(output_path):
+                        try:
+                            os.remove(output_path)
+                        except PermissionError:
+                            print(
+                                f" [警告] 无法覆盖文件 {out_filename}，"
+                                f"可能该文件正在被其他程序打开，将跳过。"
+                            )
+                            continue
+
+                    print(f" 正在生成并写入: {role_name}/{res_name}/{out_filename}")
+
+                    shutil.copy(template_path, output_path)
+
+                    wb = None
                     try:
-                        os.remove(output_path)
-                    except PermissionError:
-                        print(
-                            f" [警告] 无法覆盖文件 {out_filename}，"
-                            f"可能该文件正在被其他程序打开，将跳过。"
-                        )
-                        continue
-                # ============================================================
+                        # 写入数据
+                        wb = app.books.open(output_path)
+                        ws = wb.sheets[0]
 
-                print(f" 正在生成并写入: {out_filename}")
+                        sample_values = []
+                        baseline_values = []
 
-                shutil.copy(template_path, output_path)
+                        for wl in target_wavelengths:
+                            if wl is None:
+                                sample_values.append([None])
+                                baseline_values.append([None])
+                                continue
 
-                # 写入数据
-                wb = app.books.open(output_path)
-                ws = wb.sheets[0]
+                            # 匹配波长对应的值
+                            wl_int = int(wl)
 
-                sample_values = []
-                baseline_values = []
+                            s_val = sample_lookup.get(wl_int, None)
+                            b_val = baseline_lookup.get(wl_int, None)
 
-                for wl in target_wavelengths:
-                    if wl is None:
-                        sample_values.append([None])
-                        baseline_values.append([None])
-                        continue
+                            # 原始数据是百分数，模板需要 0-1 反射率。
+                            if s_val is not None:
+                                s_val = float(s_val) / 100.0
 
-                    # 匹配波长对应的值
-                    wl_int = int(wl)
+                            if b_val is not None:
+                                b_val = float(b_val) / 100.0
 
-                    s_val = sample_lookup.get(wl_int, None)
-                    b_val = baseline_lookup.get(wl_int, None)
+                            sample_values.append([s_val])
+                            baseline_values.append([b_val])
 
-                    # ================= 新增：除以100进行单位换算 =================
-                    if s_val is not None:
-                        s_val = float(s_val) / 100.0
+                        # 一次性批量填入 C 列和 D 列，保护公式
+                        ws.range(f"{SAMPLE_COL}{START_ROW}").value = sample_values
+                        ws.range(f"{ILL_COL}{START_ROW}").value = baseline_values
 
-                    if b_val is not None:
-                        b_val = float(b_val) / 100.0
-                    # ============================================================
+                        safe_close_workbook(wb, save=True)
+                        wb = None
+                    except Exception as e:
+                        print(f" [错误] 生成 {out_filename} 失败: {e}")
+                        safe_close_workbook(wb)
+                        if os.path.exists(output_path):
+                            try:
+                                os.remove(output_path)
+                            except Exception:
+                                pass
 
-                    sample_values.append([s_val])
-                    baseline_values.append([b_val])
+            except Exception as e:
+                print(f"运行 {role_name}/{res_name} 时出现错误: {e}")
 
-                # 一次性批量填入 C 列和 D 列，保护公式
-                ws.range(f"{SAMPLE_COL}{START_ROW}").value = sample_values
-                ws.range(f"{ILL_COL}{START_ROW}").value = baseline_values
+            finally:
+                safe_close_workbook(temp_wb)
+                safe_quit_excel(app)
+                print(f"  >>> {role_name}/{res_name} 的 Excel 引擎已退出。")
 
-                wb.save()
-                wb.close()
-
-    except Exception as e:
-        print(f"运行中出现错误: {e}")
-
-    finally:
-        app.quit()
-        print("\n全部任务处理完毕！Excel引擎已安全退出。")
+    print("\n全部任务处理完毕！")
 
 
 if __name__ == "__main__":

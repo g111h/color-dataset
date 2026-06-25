@@ -1,4 +1,3 @@
-import os
 import pandas as pd
 import openpyxl
 from pathlib import Path
@@ -11,18 +10,16 @@ CURRENT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = CURRENT_DIR.parent if (CURRENT_DIR.parent / "data_origin").exists() else CURRENT_DIR
 
 BASE_PATH = PROJECT_ROOT / "data_origin" / "数据集——频谱计算器电子表格"
-DATA_DIR = PROJECT_ROOT / "data"
-DATA_DIR.mkdir(parents=True, exist_ok=True)
+DATA_ANALYSIS_DIR = PROJECT_ROOT / "data_analysis"
+DATA_ANALYSIS_DIR.mkdir(parents=True, exist_ok=True)
 
-# 定义双输出路径
-output_xlsx_file = DATA_DIR / "数据集_精准集成总表_带颜色预览.xlsx"
-output_csv_file = DATA_DIR / "数据集_精准集成总表.csv"
-
-folders = {
-    "5nm": BASE_PATH / "5nm",
-    "10nm": BASE_PATH / "10nm",
-    "20nm": BASE_PATH / "20nm"
+ROLE_DIRS = {
+    "训练集": BASE_PATH / "训练集",
+    "验证集": BASE_PATH / "验证集",
+    "基底": BASE_PATH / "基底",
 }
+
+SAMPLINGS = ["5nm", "10nm", "20nm"]
 target_space_indices = [26, 27, 30, 37, 39, 40]
 
 # ============================================================
@@ -40,119 +37,142 @@ def clean_num(val):
     except Exception:
         return 0.0
 
-# ============================================================
-# 3. 核心遍历与提取 (专注读取 CSV 极速版)
-# ============================================================
-all_data = []
-print(f"项目路径: {PROJECT_ROOT}\n开始极速读取 CSV 纯净计算结果...")
+def read_csv_result(file_path: Path):
+    for enc in ["gbk", "utf-8-sig", "utf-8"]:
+        try:
+            return pd.read_csv(file_path, header=None, encoding=enc, skip_blank_lines=False)
+        except Exception:
+            continue
+    return None
 
-for sampling, folder_path in folders.items():
-    if not folder_path.exists():
-        continue
-    
-    print(f"正在处理 {sampling} 文件夹...")
-    
-    for file_path in folder_path.glob("*.csv"):
-        label = file_path.stem
-        
-        df = None
-        for enc in ['gbk', 'utf-8-sig', 'utf-8']:
-            try:
-                df = pd.read_csv(file_path, header=None, encoding=enc, skip_blank_lines=False)
-                break
-            except:
-                continue
-                
-        if df is None or df.empty:
-            print(f"⚠️ 无法读取或文件为空: {file_path.name}")
+
+def collect_role_data(role_name: str, role_root: Path):
+    all_data = []
+
+    if not role_root.exists():
+        print(f"跳过 {role_name}: 角色目录不存在 {role_root}")
+        return all_data
+
+    for sampling in SAMPLINGS:
+        folder_path = role_root / sampling
+        if not folder_path.exists():
+            print(f"跳过 {role_name}/{sampling}: 文件夹不存在")
             continue
 
-        # ！！！核心偏移量！！！
-        OFF = -1 
+        print(f"正在处理 {role_name}/{sampling} 文件夹...")
 
-        for space_idx in target_space_indices:
-            try:
-                r_val = int(round(clean_num(df.iloc[space_idx, 11 + OFF])))
-                g_val = int(round(clean_num(df.iloc[space_idx, 12 + OFF])))
-                b_val = int(round(clean_num(df.iloc[space_idx, 13 + OFF])))
-                
-                r_val = max(0, min(255, r_val))
-                g_val = max(0, min(255, g_val))
-                b_val = max(0, min(255, b_val))
-                
-                hex_color = f"#{r_val:02X}{g_val:02X}{b_val:02X}"
-            except Exception as e:
-                r_val, g_val, b_val = 0, 0, 0
-                hex_color = "#000000"
+        for file_path in sorted(folder_path.glob("*.csv")):
+            if file_path.stem.lower() == "baseline":
+                continue
 
-            try:
-                all_data.append({
-                    'Label': label,
-                    'Sampling': sampling,
-                    'Observer': '2-Degree',
-                    'Illuminant': 'D',
-                    'X': clean_num(df.iloc[6, 7 + OFF]),
-                    'Y': clean_num(df.iloc[6, 8 + OFF]),
-                    'Z': clean_num(df.iloc[6, 9 + OFF]),
-                    'x': clean_num(df.iloc[6, 10 + OFF]),
-                    'y': clean_num(df.iloc[6, 11 + OFF]),
-                    'L': clean_num(df.iloc[6, 12 + OFF]),
-                    'a': clean_num(df.iloc[6, 13 + OFF]),
-                    'b': clean_num(df.iloc[6, 14 + OFF]),
-                    'C(ab)': clean_num(df.iloc[6, 15 + OFF]),
-                    'H(ab)': clean_num(df.iloc[6, 16 + OFF]),
-                    'u': clean_num(df.iloc[6, 17 + OFF]),
-                    'v': clean_num(df.iloc[6, 18 + OFF]),
-                    'C(uv)': clean_num(df.iloc[6, 19 + OFF]),
-                    'H(uv)': clean_num(df.iloc[6, 20 + OFF]),
-                    'WorkingSpace': df.iloc[space_idx, 5 + OFF],
-                    'ReferenceIlluminant': 'D65',
-                    'R(Red)': r_val,
-                    'G(Green)': g_val,
-                    'B(Blue)': b_val,
-                    '十六进制': hex_color,
-                    '颜色预览': ''  # 留给 Excel 涂色用
-                })
-            except Exception as e:
-                pass 
+            label = file_path.stem
+            df = read_csv_result(file_path)
 
-# ============================================================
-# 4. 生成报表与填色 (双文件输出)
-# ============================================================
-if not all_data:
-    print("⚠️ 没有提取到任何有效数据，请检查文件夹中是否含有 .csv 文件。")
-else:
-    print(f"\n数据提取完毕，共 {len(all_data)} 行。正在生成双版本总表...")
+            if df is None or df.empty:
+                print(f"无法读取或文件为空: {file_path.name}")
+                continue
+
+            # 核心偏移量：当前 CSV 与模板单元格坐标差 1。
+            off = -1
+
+            for space_idx in target_space_indices:
+                try:
+                    r_val = int(round(clean_num(df.iloc[space_idx, 11 + off])))
+                    g_val = int(round(clean_num(df.iloc[space_idx, 12 + off])))
+                    b_val = int(round(clean_num(df.iloc[space_idx, 13 + off])))
+
+                    r_val = max(0, min(255, r_val))
+                    g_val = max(0, min(255, g_val))
+                    b_val = max(0, min(255, b_val))
+
+                    hex_color = f"#{r_val:02X}{g_val:02X}{b_val:02X}"
+                except Exception:
+                    r_val, g_val, b_val = 0, 0, 0
+                    hex_color = "#000000"
+
+                try:
+                    all_data.append({
+                        "DatasetRole": role_name,
+                        "Label": label,
+                        "Sampling": sampling,
+                        "Observer": "2-Degree",
+                        "Illuminant": "D",
+                        "X": clean_num(df.iloc[6, 7 + off]),
+                        "Y": clean_num(df.iloc[6, 8 + off]),
+                        "Z": clean_num(df.iloc[6, 9 + off]),
+                        "x": clean_num(df.iloc[6, 10 + off]),
+                        "y": clean_num(df.iloc[6, 11 + off]),
+                        "L": clean_num(df.iloc[6, 12 + off]),
+                        "a": clean_num(df.iloc[6, 13 + off]),
+                        "b": clean_num(df.iloc[6, 14 + off]),
+                        "C(ab)": clean_num(df.iloc[6, 15 + off]),
+                        "H(ab)": clean_num(df.iloc[6, 16 + off]),
+                        "u": clean_num(df.iloc[6, 17 + off]),
+                        "v": clean_num(df.iloc[6, 18 + off]),
+                        "C(uv)": clean_num(df.iloc[6, 19 + off]),
+                        "H(uv)": clean_num(df.iloc[6, 20 + off]),
+                        "WorkingSpace": df.iloc[space_idx, 5 + off],
+                        "ReferenceIlluminant": "D65",
+                        "R(Red)": r_val,
+                        "G(Green)": g_val,
+                        "B(Blue)": b_val,
+                        "十六进制": hex_color,
+                        "颜色预览": "",
+                    })
+                except Exception:
+                    pass
+
+    return all_data
+
+
+def write_role_outputs(role_name: str, all_data):
+    if not all_data:
+        print(f"{role_name}: 没有提取到任何有效数据")
+        return
+
     final_df = pd.DataFrame(all_data)
-    
+    csv_file = DATA_ANALYSIS_DIR / f"{role_name}_集成总表.csv"
+    xlsx_file = DATA_ANALYSIS_DIR / f"{role_name}_颜色预览.xlsx"
+
+    print(f"\n{role_name}: 数据提取完毕，共 {len(all_data)} 行。正在生成双版本总表...")
+
     try:
-        # 【新增】：1. 导出纯净的 CSV 数据集
-        # 顺手把不支持显示颜色背景的“颜色预览”列从 csv 中删掉，让数据更规整
-        csv_df = final_df.drop(columns=['颜色预览'], errors='ignore')
-        # utf-8-sig 可以保证你在 Excel 里面双击打开 csv 时，中文绝对不会乱码
-        csv_df.to_csv(output_csv_file, index=False, encoding='utf-8-sig')
-        print(f"✅ 纯数据 CSV 总表已生成：{output_csv_file.name}")
-        
-        # 2. 导出带颜色可视化效果的 XLSX 数据集
+        csv_df = final_df.drop(columns=["颜色预览"], errors="ignore")
+        csv_df.to_csv(csv_file, index=False, encoding="utf-8-sig")
+        print(f"纯数据 CSV 总表已生成：{csv_file.name}")
+
         print("正在为 XLSX 总表添加单元格颜色可视化效果 (请稍候)...")
-        final_df.to_excel(output_xlsx_file, index=False, engine='openpyxl')
-        
-        wb = openpyxl.load_workbook(output_xlsx_file)
+        final_df.to_excel(xlsx_file, index=False, engine="openpyxl")
+
+        wb = openpyxl.load_workbook(xlsx_file)
         ws = wb.active
-        
+
         preview_col_idx = len(final_df.columns)
-        
+
         for i, row_data in enumerate(all_data, start=2):
             hex_str = row_data["十六进制"].replace("#", "")
             fill = PatternFill(start_color=hex_str, end_color=hex_str, fill_type="solid")
             ws.cell(row=i, column=preview_col_idx).fill = fill
-            
-        wb.save(output_xlsx_file)
-        print(f"✅ 带颜色的 XLSX 总表已生成：{output_xlsx_file.name}")
-        
-        print("-" * 50)
-        print("✨ 全部处理成功！双文件输出完毕！")
-        
+
+        wb.save(xlsx_file)
+        print(f"带颜色的 XLSX 总表已生成：{xlsx_file.name}")
     except PermissionError:
-        print(f"\n❌ 【写入被拒绝】请检查是否在 Excel 中打开了目标表格，请将其关闭后重新运行脚本。")
+        print("写入被拒绝，请检查是否在 Excel 中打开了目标表格。")
+
+
+def main():
+    print(f"项目路径: {PROJECT_ROOT}\n开始按数据集角色读取 CSV 纯净计算结果...")
+
+    for role_name, role_root in ROLE_DIRS.items():
+        print("-" * 50)
+        print(f"开始处理 {role_name}")
+        role_data = collect_role_data(role_name, role_root)
+        write_role_outputs(role_name, role_data)
+
+    print("-" * 50)
+    print("全部角色处理完毕")
+
+
+if __name__ == "__main__":
+    main()
 

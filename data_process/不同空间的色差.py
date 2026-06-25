@@ -1,4 +1,3 @@
-import os
 import pandas as pd
 import numpy as np
 import colour
@@ -12,29 +11,35 @@ from pathlib import Path
 CURRENT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = CURRENT_DIR.parent if (CURRENT_DIR.parent / "data").exists() else CURRENT_DIR
 
-DATA_DIR = PROJECT_ROOT / 'data'
-DATA_DIR.mkdir(parents=True, exist_ok=True)
+DATA_ANALYSIS_DIR = PROJECT_ROOT / "data_analysis"
+DATA_ANALYSIS_DIR.mkdir(parents=True, exist_ok=True)
 
-output_file_detail = DATA_DIR / "色差分析_重建误差ΔEab_详细数据.csv"
-output_file_stats  = DATA_DIR / "色差分析_重建误差ΔEab_统计摘要.csv"
+ANALYSIS_ROLES = ["训练集", "基底"]
 
 # ============================================================
-# 1.5 万能表格读取器
+# 1.5 表格读取器
 # ============================================================
-def load_target_dataset(directory, keyword="数据集_精准集成总表"):
-    for ext in ["*.csv", "*.xlsx", "*.xls"]:
-        for file_path in directory.glob(ext):
-            if keyword in file_path.name:
-                print(f"📄 成功匹配到数据文件: {file_path.name}")
-                if file_path.suffix == '.csv':
-                    for enc in ['utf-8-sig', 'gbk', 'utf-8']:
-                        try:
-                            return pd.read_csv(file_path, encoding=enc)
-                        except UnicodeDecodeError:
-                            continue
-                else:
-                    return pd.read_excel(file_path)
-    raise FileNotFoundError(f"❌ 致命错误：在 '{directory.name}' 目录下未找到包含 '{keyword}' 的数据表！")
+def read_table(file_path: Path):
+    if file_path.suffix.lower() == ".csv":
+        for enc in ["utf-8-sig", "gbk", "utf-8"]:
+            try:
+                return pd.read_csv(file_path, encoding=enc)
+            except UnicodeDecodeError:
+                continue
+        raise RuntimeError(f"CSV读取失败: {file_path}")
+
+    return pd.read_excel(file_path)
+
+
+def load_role_dataset(role_name: str):
+    file_path = DATA_ANALYSIS_DIR / f"{role_name}_集成总表.csv"
+    if not file_path.exists():
+        raise FileNotFoundError(f"未找到 {role_name} 集成总表: {file_path}")
+
+    print(f"成功读取数据文件: {file_path.name}")
+    df = read_table(file_path)
+    df["DatasetRole"] = role_name
+    return df
 
 # ============================================================
 # 2. Bruce RGB 构建
@@ -74,85 +79,109 @@ def get_colourspace(name):
     if 'smpte' in name_lower: return spaces['SMPTE C']
     return spaces['sRGB']
 
-# ============================================================
-# 4. 读取与数据清洗
-# ============================================================
-print("\n正在读取并清洗数据...")
-df = load_target_dataset(DATA_DIR, keyword="数据集_精准集成总表")
+def clean_dataset(df: pd.DataFrame):
+    df = df.copy()
+    df["WorkingSpace"] = df["WorkingSpace"].astype(str).str.strip()
 
-df['WorkingSpace'] = df['WorkingSpace'].astype(str).str.strip()
-numeric_columns = ['L', 'a', 'b', 'R(Red)', 'G(Green)', 'B(Blue)']
-for col in numeric_columns:
-    if col in df.columns:
-        df[col] = pd.to_numeric(df[col].astype(str).str.strip(), errors='coerce')
+    numeric_columns = ["L", "a", "b", "R(Red)", "G(Green)", "B(Blue)"]
+    for col in numeric_columns:
+        if col in df.columns:
+            df[col] = pd.to_numeric(df[col].astype(str).str.strip(), errors="coerce")
 
-df.dropna(subset=['WorkingSpace'] + [c for c in numeric_columns if c in df.columns], how='all', inplace=True)
-print(f"✅ 成功读取 {len(df)} 行数据")
+    df.dropna(
+        subset=["WorkingSpace"] + [c for c in numeric_columns if c in df.columns],
+        how="all",
+        inplace=True,
+    )
+    return df
 
-# ============================================================
-# 5. 计算逻辑
-# ============================================================
-df['R_norm'] = df['R(Red)']   / 255.0
-df['G_norm'] = df['G(Green)'] / 255.0
-df['B_norm'] = df['B(Blue)']  / 255.0
 
-df['L_重构'] = 0.0
-df['a_重构'] = 0.0
-df['b_重构'] = 0.0
-df['ΔE*ab']  = 0.0
+def calculate_delta_e(df: pd.DataFrame):
+    df = df.copy()
 
-workspaces = sorted(df['WorkingSpace'].unique())
-for ws_name in workspaces:
-    mask = df['WorkingSpace'] == ws_name
-    cs = get_colourspace(ws_name)
-    RGB_norm = df.loc[mask, ['R_norm', 'G_norm', 'B_norm']].values
-    RGB_linear = cs.cctf_decoding(RGB_norm)
-    XYZ_recon = np.dot(RGB_linear, cs.matrix_RGB_to_XYZ.T)
-    Lab_recon = colour.XYZ_to_Lab(XYZ_recon, illuminant=cs.whitepoint)
-    df.loc[mask, ['L_重构', 'a_重构', 'b_重构']] = Lab_recon
-    Lab_true = df.loc[mask, ['L', 'a', 'b']].values
-    delta_E = np.sqrt(np.sum((Lab_true - Lab_recon) ** 2, axis=1))
-    df.loc[mask, 'ΔE*ab'] = delta_E
+    df["R_norm"] = df["R(Red)"] / 255.0
+    df["G_norm"] = df["G(Green)"] / 255.0
+    df["B_norm"] = df["B(Blue)"] / 255.0
 
-# ============================================================
-# 6. 统计摘要表生成
-# ============================================================
-stats = (df.groupby('WorkingSpace')['ΔE*ab']
-           .agg(Mean='mean', Std='std', Median='median', Min='min', Max='max')
-           .sort_values('Mean')
-           .reset_index())
+    df["L_重构"] = 0.0
+    df["a_重构"] = 0.0
+    df["b_重构"] = 0.0
+    df["ΔE*ab"] = 0.0
 
-# ============================================================
-# 7. 【终极解决方案】：应用极限安全精度保存
-# ============================================================
-print("\n" + "=" * 60)
-print("💾 正在保存结果到 CSV 文件...")
+    workspaces = sorted(df["WorkingSpace"].dropna().unique())
+    for ws_name in workspaces:
+        mask = df["WorkingSpace"] == ws_name
+        cs = get_colourspace(ws_name)
+        RGB_norm = df.loc[mask, ["R_norm", "G_norm", "B_norm"]].values
+        RGB_linear = cs.cctf_decoding(RGB_norm)
+        XYZ_recon = np.dot(RGB_linear, cs.matrix_RGB_to_XYZ.T)
+        Lab_recon = colour.XYZ_to_Lab(XYZ_recon, illuminant=cs.whitepoint)
+        df.loc[mask, ["L_重构", "a_重构", "b_重构"]] = Lab_recon
+        Lab_true = df.loc[mask, ["L", "a", "b"]].values
+        delta_E = np.sqrt(np.sum((Lab_true - Lab_recon) ** 2, axis=1))
+        df.loc[mask, "ΔE*ab"] = delta_E
 
-# 【核心动作】：保留 12 位小数（消除超长位数和科学计数法，避开 Excel 转文本机制）
-output_cols = ['Label', 'Sampling', 'WorkingSpace', 'L', 'a', 'b', 'R(Red)', 'G(Green)', 'B(Blue)', 'L_重构', 'a_重构', 'b_重构', 'ΔE*ab']
-df_out = df[output_cols].copy()
-numeric_cols_out = ['L', 'a', 'b', 'R(Red)', 'G(Green)', 'B(Blue)', 'L_重构', 'a_重构', 'b_重构', 'ΔE*ab']
+    return df
 
-# 将详细表的数值限制在安全极限
-df_out[numeric_cols_out] = df_out[numeric_cols_out].round(12)
 
-# 将统计表的数值限制在安全极限
-stats_numeric_cols = ['Mean', 'Std', 'Median', 'Min', 'Max']
-stats[stats_numeric_cols] = stats[stats_numeric_cols].round(12)
+def build_stats(df: pd.DataFrame):
+    return (
+        df.groupby("WorkingSpace")["ΔE*ab"]
+        .agg(Mean="mean", Std="std", Median="median", Min="min", Max="max")
+        .sort_values("Mean")
+        .reset_index()
+    )
 
-# 导出（仍然禁用任何可能引起误判的双引号）
-df_out.to_csv(output_file_detail, index=False, encoding='utf-8-sig', quoting=csv.QUOTE_MINIMAL)
-stats.to_csv(output_file_stats, index=False, encoding='utf-8-sig', quoting=csv.QUOTE_MINIMAL)
 
-print(f"✅ 结果已保存！已应用 12 位小数极限精度策略。")
-print(f"📂 详细数据: {output_file_detail.name}")
-print(f"📂 统计摘要: {output_file_stats.name}")
+def save_outputs(role_name: str, df: pd.DataFrame, stats: pd.DataFrame):
+    detail_file = DATA_ANALYSIS_DIR / f"{role_name}_色差分析_详细数据.csv"
+    stats_file = DATA_ANALYSIS_DIR / f"{role_name}_色差分析_统计摘要.csv"
 
-# ============================================================
-# 8. 控制台输出
-# ============================================================
-print("\n" + "=" * 60)
-print("📊 各色彩空间色差统计")
-print("=" * 60)
-print(stats.to_string(index=False))
-print("\n✨ 全部任务完成！")
+    output_cols = [
+        "DatasetRole", "Label", "Sampling", "WorkingSpace",
+        "L", "a", "b", "R(Red)", "G(Green)", "B(Blue)",
+        "L_重构", "a_重构", "b_重构", "ΔE*ab",
+    ]
+    df_out = df[output_cols].copy()
+
+    numeric_cols_out = [
+        "L", "a", "b", "R(Red)", "G(Green)", "B(Blue)",
+        "L_重构", "a_重构", "b_重构", "ΔE*ab",
+    ]
+    df_out[numeric_cols_out] = df_out[numeric_cols_out].round(12)
+
+    stats_numeric_cols = ["Mean", "Std", "Median", "Min", "Max"]
+    stats[stats_numeric_cols] = stats[stats_numeric_cols].round(12)
+
+    df_out.to_csv(detail_file, index=False, encoding="utf-8-sig", quoting=csv.QUOTE_MINIMAL)
+    stats.to_csv(stats_file, index=False, encoding="utf-8-sig", quoting=csv.QUOTE_MINIMAL)
+
+    print(f"结果已保存: {detail_file.name}")
+    print(f"统计摘要: {stats_file.name}")
+
+
+def analyze_role(role_name: str):
+    print("\n" + "=" * 60)
+    print(f"开始分析 {role_name}")
+
+    df = load_role_dataset(role_name)
+    df = clean_dataset(df)
+    print(f"{role_name}: 成功读取 {len(df)} 行数据")
+
+    df = calculate_delta_e(df)
+    stats = build_stats(df)
+    save_outputs(role_name, df, stats)
+
+    print("\n各色彩空间色差统计")
+    print(stats.to_string(index=False))
+
+
+def main():
+    print("开始执行色差分析：仅分析训练集与基底，不包含验证集。")
+    for role_name in ANALYSIS_ROLES:
+        analyze_role(role_name)
+    print("\n全部色差分析完成。")
+
+
+if __name__ == "__main__":
+    main()

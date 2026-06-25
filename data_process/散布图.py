@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
 """
 颜料数据集 - 总体色彩分布降维散布图 (PCA & t-SNE)
-结构适配版：读取 data/ 中的 CSV，严格输出到 data_image/ 目录
+结构适配版：读取 data_analysis/训练集_集成总表.csv，严格输出到 data_image/ 目录
 """
-import os
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.manifold import TSNE
@@ -20,7 +19,7 @@ CURRENT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = CURRENT_DIR.parent
 
 # 严格按照规范定义数据输入与图片输出文件夹
-DATA_DIR = PROJECT_ROOT / 'data'
+DATA_ANALYSIS_DIR = PROJECT_ROOT / 'data_analysis'
 OUTPUT_DIR = PROJECT_ROOT / 'data_image'
 
 # 确保输出目录存在
@@ -30,7 +29,7 @@ output_file_pca  = OUTPUT_DIR / "总览散布图PCA.svg"
 output_file_tsne = OUTPUT_DIR / "总览散布图t-SNE.svg"
 
 print(f"📂 项目根目录: {PROJECT_ROOT}")
-print(f"📥 数据读取目录: {DATA_DIR}")
+print(f"📥 数据读取目录: {DATA_ANALYSIS_DIR}")
 print(f"📤 图片输出目录: {OUTPUT_DIR}")
 
 # ================= 1.5 万能 CSV 读取器 =================
@@ -56,7 +55,7 @@ def load_dataset(directory, keyword):
 # ================= 2. 读取数据 =================
 print("\n" + "=" * 50)
 print(">>> 正在读取总表数据，请稍候...")
-df = load_dataset(DATA_DIR, "数据集_精准集成总表")
+df = load_dataset(DATA_ANALYSIS_DIR, "训练集_集成总表")
 
 # 定义要提取的 RGB 列名
 rgb_cols = ["R(Red)", "G(Green)", "B(Blue)"]
