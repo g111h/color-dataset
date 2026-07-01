@@ -20,6 +20,7 @@ RAW_SPECTRUM_DIR = DATA_ORIGIN_DIR / "数据集——光谱原始数据"
 SUPPORTED_EXTENSIONS = {".csv", ".xls", ".xlsx"}
 EXTENSION_PRIORITY = {".csv": 1, ".xls": 2, ".xlsx": 3}
 WAVELENGTHS = list(range(200, 801))
+EXPECTED_TRAINING_ROWS = 944
 
 ROLE_CONFIGS = {
     "训练集": {
@@ -289,6 +290,10 @@ def write_role_table(role_name: str, config: dict):
     print(f"输出: {output_file}")
     print(f"行数: {len(df_out)}")
     print(f"列数: {len(df_out.columns)}")
+    if role_name == "训练集" and len(df_out) != EXPECTED_TRAINING_ROWS:
+        raise ValueError(
+            f"训练集期望 {EXPECTED_TRAINING_ROWS} 行，实际 {len(df_out)} 行"
+        )
     if missing_spectrum_labels:
         print(f"警告: {len(missing_spectrum_labels)} 个 Label 未匹配到原始光谱")
         print(", ".join(missing_spectrum_labels[:20]))
