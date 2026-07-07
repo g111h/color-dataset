@@ -31,11 +31,6 @@ from scipy.stats import gaussian_kde
 
 from paper_figure_layout import (
     FIG_W,
-    LAB_COMBINED_MARGIN_BOTTOM,
-    LAB_COMBINED_MARGIN_TOP,
-    LAB_COMBINED_PANEL_WSPACE,
-    MARGIN_LEFT,
-    MARGIN_RIGHT,
     add_bundle_title,
     apply_axis_typography,
     apply_colorbar_typography,
@@ -43,19 +38,12 @@ from paper_figure_layout import (
     apply_flexible_panel_box,
     apply_legend_typography,
     apply_square_panel_box,
+    lab_combined_fig_height,
     make_lab_combined_gridspec,
     thin_overlapping_ticks,
     validate_english_figure,
     validate_panel_geometry,
 )
-
-
-def lab_b_square_figure_height() -> float:
-    """本图专用高度：令无色条的中间 (b) 面板外框严格为正方形。"""
-    horizontal_units = 3.0 + 2.0 * LAB_COMBINED_PANEL_WSPACE
-    b_panel_width_in = FIG_W * (MARGIN_RIGHT - MARGIN_LEFT) / horizontal_units
-    usable_height_fraction = LAB_COMBINED_MARGIN_TOP - LAB_COMBINED_MARGIN_BOTTOM
-    return b_panel_width_in / usable_height_fraction
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJECT_ROOT / "data"
@@ -526,7 +514,7 @@ def plot_combined_results(
     knn_de: np.ndarray,
 ) -> tuple[dict, dict]:
     """生成唯一整栏总图，并返回 KDE 与 kNN 统计。"""
-    fig_h = lab_b_square_figure_height()
+    fig_h = lab_combined_fig_height()
     fig = plt.figure(figsize=(FIG_W, fig_h), facecolor="white")
     gs_outer, panels = make_lab_combined_gridspec(fig, has_cbar=(True, False, True))
     (ax_occ, cbar_occ), (ax_hist, _), (ax_spatial, cbar_spatial) = panels
@@ -539,10 +527,6 @@ def plot_combined_results(
         cbar_ax=cbar_occ,
         square_panel=False,
     )
-    cbar_occ.yaxis.set_label_position("left")
-    cbar_occ.yaxis.set_major_formatter(
-        FuncFormatter(lambda value, _: f"{value * KDE_CBAR_DISPLAY_SCALE:.2f}")
-    )
     ax_occ.set_title("")
     p5, p50, p95, cv = draw_knn_hist_on_ax(ax_hist, knn_de, square_panel=False)
     ax_hist.set_title("")
@@ -554,8 +538,6 @@ def plot_combined_results(
         cbar_ax=cbar_spatial,
         square_panel=False,
     )
-    cbar_spatial.yaxis.set_label_position("left")
-    cbar_spatial.yaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:.2f}"))
     ax_spatial.set_title("")
 
     # 标题以完整 bundle（主图 + 可选色条）为基准居中，而不是以压缩后的主图居中。
@@ -570,14 +552,6 @@ def plot_combined_results(
 
     # 模板硬约束：三张主图等高、上下边界一致，色条仅压缩所属主图宽度。
     validate_panel_geometry(fig, panels)
-    fig.canvas.draw()
-    b_box = ax_hist.get_position()
-    b_width_in = b_box.width * FIG_W
-    b_height_in = b_box.height * fig_h
-    if abs(b_width_in - b_height_in) > 1e-6:
-        raise ValueError(
-            f"Panel (b) must be square, got {b_width_in:.4f} × {b_height_in:.4f} inch"
-        )
     for ax, _ in panels:
         thin_overlapping_ticks(fig, ax)
 
