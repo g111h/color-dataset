@@ -9,9 +9,12 @@ from sklearn.manifold import TSNE
 from sklearn.decomposition import PCA
 from pathlib import Path
 
-# ================= 0. 配置 Matplotlib 中文字体 =================
-plt.rcParams['font.sans-serif'] = ['Microsoft YaHei', 'SimHei', 'Arial Unicode MS']
-plt.rcParams['axes.unicode_minus'] = False  # 正常显示负号
+from paper_figure_layout import (
+    adaptive_scatter_size,
+    finalize_half_width_axis,
+    make_half_width_figure,
+    save_svg_png,
+)
 
 # ================= 1. 严格路径定位 =================
 # 脚本位于 data_process，所以上一级就是项目根目录
@@ -25,19 +28,21 @@ OUTPUT_DIR = PROJECT_ROOT / 'data_image'
 # 确保输出目录存在
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-output_file_pca  = OUTPUT_DIR / "总览散布图PCA.svg"
-output_file_tsne = OUTPUT_DIR / "总览散布图t-SNE.svg"
+output_file_pca_svg = OUTPUT_DIR / "总览散布图PCA.svg"
+output_file_pca_png = OUTPUT_DIR / "总览散布图PCA.png"
+output_file_tsne_svg = OUTPUT_DIR / "总览散布图t-SNE.svg"
+output_file_tsne_png = OUTPUT_DIR / "总览散布图t-SNE.png"
 
-print(f"📂 项目根目录: {PROJECT_ROOT}")
-print(f"📥 数据读取目录: {DATA_ANALYSIS_DIR}")
-print(f"📤 图片输出目录: {OUTPUT_DIR}")
+print(f"项目根目录: {PROJECT_ROOT}")
+print(f"数据读取目录: {DATA_ANALYSIS_DIR}")
+print(f"图片输出目录: {OUTPUT_DIR}")
 
 # ================= 1.5 万能 CSV 读取器 =================
 def load_dataset(directory, keyword):
     for ext in ["*.csv", "*.xlsx", "*.xls"]:
         for file_path in directory.glob(ext):
             if keyword in file_path.name:
-                print(f"📄 成功匹配数据文件: {file_path.name}")
+                print(f"成功匹配数据文件: {file_path.name}")
                 if file_path.suffix == '.csv':
                     for enc in ['utf-8-sig', 'gbk', 'utf-8']:
                         try:
@@ -50,7 +55,7 @@ def load_dataset(directory, keyword):
                     df = pd.read_excel(file_path)
                     df.columns = df.columns.str.strip()
                     return df
-    raise FileNotFoundError(f"❌ 致命错误：在 '{directory.name}' 未找到包含 '{keyword}' 的表！")
+    raise FileNotFoundError(f"致命错误：在 '{directory.name}' 未找到包含 '{keyword}' 的表！")
 
 # ================= 2. 读取数据 =================
 print("\n" + "=" * 50)
@@ -69,6 +74,8 @@ print(f">>> 有效颜色数据行数: {len(df_colors)}")
 X = df_colors[rgb_cols].values
 # 获取用于散点图着色的归一化 RGB 颜色数组 (Matplotlib 要求在 0-1 之间)
 colors = X / 255.0
+effective_color_count = int(df_colors[rgb_cols].drop_duplicates().shape[0])
+print(f">>> 去重后的有效颜色数: {effective_color_count}")
 
 # ================= 3. 运行 PCA 降维并绘图 =================
 print("\n>>> [1/2] 正在运行 PCA 降维算法...")
@@ -78,19 +85,24 @@ X_pca = pca.fit_transform(X)
 print(f">>> PCA 解释方差比: {pca.explained_variance_ratio_}")
 print(">>> 正在绘制并保存 PCA 散布图...")
 
-fig_pca, ax_pca = plt.subplots(figsize=(10, 8))
-ax_pca.scatter(X_pca[:, 0], X_pca[:, 1], c=colors, s=60, edgecolors="none", alpha=0.8)
-ax_pca.set_title("颜料数据集总览分布散布图 (PCA降维)", fontsize=15, fontweight='bold')
-ax_pca.set_xlabel("PCA 维度 1", fontsize=12)
-ax_pca.set_ylabel("PCA 维度 2", fontsize=12)
-ax_pca.spines['top'].set_visible(False)
-ax_pca.spines['right'].set_visible(False)
-plt.tight_layout()
+fig_pca, ax_pca = make_half_width_figure()
+pca_point_size = adaptive_scatter_size(fig_pca, ax_pca, effective_color_count)
+ax_pca.scatter(
+    X_pca[:, 0], X_pca[:, 1],
+    c=colors,
+    s=pca_point_size,
+    edgecolors="none",
+    alpha=0.72,
+)
+ax_pca.set_title("PCA Projection")
+ax_pca.set_xlabel("Principal Component 1")
+ax_pca.set_ylabel("Principal Component 2")
+finalize_half_width_axis(fig_pca, ax_pca)
 
-# 保存 PCA SVG图
-fig_pca.savefig(output_file_pca, format='svg', dpi=300)
+# 保存 PCA SVG/PNG
+save_svg_png(fig_pca, output_file_pca_svg, output_file_pca_png)
 plt.close(fig_pca)
-print(f"✨ PCA图已保存至: {output_file_pca.name}")
+print(f"PCA图已保存至: {output_file_pca_svg.name}, {output_file_pca_png.name}")
 
 
 # ================= 4. 运行 t-SNE 降维并绘图 =================
@@ -106,19 +118,24 @@ tsne = TSNE(
 X_tsne = tsne.fit_transform(X)
 
 print(">>> 正在绘制并保存 t-SNE 散布图...")
-fig_tsne, ax_tsne = plt.subplots(figsize=(10, 8))
-ax_tsne.scatter(X_tsne[:, 0], X_tsne[:, 1], c=colors, s=60, edgecolors="none", alpha=0.8)
-ax_tsne.set_title("颜料数据集总览分布散布图 (t-SNE降维)", fontsize=15, fontweight='bold')
-ax_tsne.set_xlabel("t-SNE 维度 1", fontsize=12)
-ax_tsne.set_ylabel("t-SNE 维度 2", fontsize=12)
-ax_tsne.spines['top'].set_visible(False)
-ax_tsne.spines['right'].set_visible(False)
-plt.tight_layout()
+fig_tsne, ax_tsne = make_half_width_figure()
+tsne_point_size = adaptive_scatter_size(fig_tsne, ax_tsne, effective_color_count)
+ax_tsne.scatter(
+    X_tsne[:, 0], X_tsne[:, 1],
+    c=colors,
+    s=tsne_point_size,
+    edgecolors="none",
+    alpha=0.72,
+)
+ax_tsne.set_title("t-SNE Projection")
+ax_tsne.set_xlabel("t-SNE Dimension 1")
+ax_tsne.set_ylabel("t-SNE Dimension 2")
+finalize_half_width_axis(fig_tsne, ax_tsne)
 
-# 保存 t-SNE SVG图
-fig_tsne.savefig(output_file_tsne, format='svg', dpi=300)
+# 保存 t-SNE SVG/PNG
+save_svg_png(fig_tsne, output_file_tsne_svg, output_file_tsne_png)
 plt.close(fig_tsne)
-print(f"✨ t-SNE图已保存至: {output_file_tsne.name}")
+print(f"t-SNE图已保存至: {output_file_tsne_svg.name}, {output_file_tsne_png.name}")
 
 print("\n" + "="*50)
-print(f"🎉 所有操作完成，已成功生成两张矢量散布图至 {OUTPUT_DIR.name} 目录！")
+print(f"所有操作完成，已成功生成两组 SVG/PNG 散布图至 {OUTPUT_DIR.name} 目录！")

@@ -12,10 +12,24 @@
 from itertools import combinations
 from pathlib import Path
 
+import colour
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from matplotlib.patches import Rectangle
 
+from paper_figure_layout import (
+    adaptive_scatter_size,
+    FONT_SIZE_TICK,
+    apply_axis_typography,
+    apply_fixed_y_label_position,
+    apply_legend_typography,
+    apply_square_panel_box,
+    make_full_width_three_panel_figure,
+    save_svg_png,
+    thin_overlapping_ticks,
+    validate_panel_geometry,
+)
 
 # ===================== 1. 路径配置 =====================
 CURRENT_DIR = Path(__file__).resolve().parent
@@ -32,15 +46,10 @@ SPECTRUM_STATS_FILE = DATA_ANALYSIS_DIR / "基底_光谱一致性统计.csv"
 DELTA_E_DETAIL_FILE = DATA_ANALYSIS_DIR / "基底_样本间色差详细数据.csv"
 DELTA_E_STATS_FILE = DATA_ANALYSIS_DIR / "基底_样本间色差统计.csv"
 
-SPECTRUM_FIG_FILE = DATA_IMAGE_DIR / "基底_反射率曲线一致性.svg"
-DELTA_E_FIG_FILE = DATA_IMAGE_DIR / "基底_样本间色差箱线散点图.svg"
+COMBINED_FIG_SVG = DATA_IMAGE_DIR / "基底_一致性验证综合.svg"
+COMBINED_FIG_PNG = DATA_IMAGE_DIR / "基底_一致性验证综合.png"
 
 SPECTRUM_WAVELENGTHS = list(range(380, 781))
-
-
-# ===================== 2. 绘图配置 =====================
-plt.rcParams["font.sans-serif"] = ["SimHei", "Microsoft YaHei", "Arial Unicode MS"]
-plt.rcParams["axes.unicode_minus"] = False
 
 
 def read_csv_with_encoding(path: Path):
@@ -69,7 +78,7 @@ def load_base_table():
 
 
 def build_corrected_spectrum(df: pd.DataFrame):
-    corrected = pd.DataFrame({"Label": df["Label"]})
+    corrected_columns: dict[str, pd.Series] = {"Label": df["Label"]}
 
     for wavelength in SPECTRUM_WAVELENGTHS:
         reflectance_col = f"{wavelength}nm_reflectance"
@@ -80,9 +89,9 @@ def build_corrected_spectrum(df: pd.DataFrame):
 
         reflectance = pd.to_numeric(df[reflectance_col], errors="coerce")
         baseline = pd.to_numeric(df[baseline_col], errors="coerce")
-        corrected[f"{wavelength}nm"] = reflectance / baseline * 100.0
+        corrected_columns[f"{wavelength}nm"] = reflectance / baseline * 100.0
 
-    return corrected
+    return pd.DataFrame(corrected_columns)
 
 
 def save_spectrum_stats(corrected: pd.DataFrame):
@@ -104,13 +113,11 @@ def save_spectrum_stats(corrected: pd.DataFrame):
     return stats
 
 
-def plot_spectrum_curves(corrected: pd.DataFrame, stats: pd.DataFrame):
+def draw_spectrum_panel(ax: plt.Axes, corrected: pd.DataFrame, stats: pd.DataFrame):
     labels = corrected["Label"].tolist()
     value_cols = [f"{wavelength}nm" for wavelength in SPECTRUM_WAVELENGTHS]
     values = corrected[value_cols].to_numpy(dtype=float)
     mean_curve = stats["mean_corrected_reflectance"].to_numpy(dtype=float)
-
-    fig, ax = plt.subplots(figsize=(11.5, 6.8), dpi=160)
 
     for label, curve in zip(labels, values):
         ax.plot(
@@ -127,43 +134,18 @@ def plot_spectrum_curves(corrected: pd.DataFrame, stats: pd.DataFrame):
         mean_curve,
         color="#C92A2A",
         linewidth=2.6,
-        label="20个样本平均反射率",
+        label=f"Mean reflectance (n={len(labels)})",
         zorder=10,
     )
 
-    mean_std = float(stats["std_corrected_reflectance"].mean())
-    max_std = float(stats["std_corrected_reflectance"].max())
-    max_range = float(stats["range_corrected_reflectance"].max())
-
-    ax.set_title(
-        "绢布基底 20 个样本的 380-780nm 可见光反射率曲线一致性\n"
-        "灰线 = 单个样本，红线 = 平均曲线，已按 baseline 归一化到 100",
-        fontsize=14,
-        fontweight="bold",
-        pad=16,
-    )
-    ax.set_xlabel("Wavelength (nm)", fontsize=12, fontweight="bold")
-    ax.set_ylabel("Baseline-normalized reflectance (%)", fontsize=12, fontweight="bold")
+    ax.set_title("(b) Reflectance-Curve\nConsistency", pad=8)
+    ax.set_xlabel("Wavelength (nm)")
+    ax.set_ylabel("Reflectance (%)")
     ax.set_xlim(380, 780)
     ax.set_ylim(0, 100)
     ax.set_yticks(np.arange(0, 101, 10))
     ax.grid(True, linestyle=":", linewidth=0.8, alpha=0.35)
     ax.legend(loc="lower right", framealpha=0.92)
-
-    fig.text(
-        0.5,
-        0.015,
-        f"样本数: {len(labels)} | 波段: 380-780nm | "
-        f"平均标准差: {mean_std:.4f} | 最大标准差: {max_std:.4f} | 最大极差: {max_range:.4f}",
-        ha="center",
-        fontsize=10,
-        fontweight="bold",
-        bbox=dict(boxstyle="round,pad=0.65", facecolor="lightyellow", alpha=0.85, edgecolor="gray"),
-    )
-
-    plt.tight_layout(rect=[0, 0.06, 1, 1])
-    fig.savefig(SPECTRUM_FIG_FILE, format="svg", bbox_inches="tight")
-    plt.close(fig)
 
 
 def compute_pairwise_delta_e(df: pd.DataFrame):
@@ -198,16 +180,14 @@ def compute_pairwise_delta_e(df: pd.DataFrame):
     return detail, stats
 
 
-def plot_delta_e_box_scatter(detail: pd.DataFrame, stats: pd.DataFrame):
+def draw_delta_e_panel(ax: plt.Axes, detail: pd.DataFrame, stats: pd.DataFrame):
     values = detail["Delta_E_ab"].to_numpy(dtype=float)
     mean_delta_e = float(stats.loc[0, "mean_delta_e"])
     min_delta_e = float(stats.loc[0, "min_delta_e"])
     max_delta_e = float(stats.loc[0, "max_delta_e"])
     pairwise_count = int(stats.loc[0, "pairwise_count"])
 
-    fig, ax = plt.subplots(figsize=(7.8, 6.5), dpi=160)
-
-    box = ax.boxplot(
+    ax.boxplot(
         [values],
         positions=[1],
         widths=0.32,
@@ -224,51 +204,76 @@ def plot_delta_e_box_scatter(detail: pd.DataFrame, stats: pd.DataFrame):
 
     rng = np.random.default_rng(42)
     jitter_x = 1 + rng.uniform(-0.09, 0.09, size=len(values))
+    point_size = adaptive_scatter_size(ax.figure, ax, len(values))
     ax.scatter(
         jitter_x,
         values,
-        s=48,
+        s=point_size,
         color="#4D95C7",
         edgecolors="white",
         linewidths=0.8,
         alpha=0.86,
         zorder=4,
-        label=f"{pairwise_count} 组两两 ΔE",
+        label=f"Pairwise values (n={pairwise_count})",
     )
 
-    ax.axhline(mean_delta_e, color="#C92A2A", linestyle="-", linewidth=2.0, alpha=0.82, label=f"平均 ΔE = {mean_delta_e:.4f}")
-    ax.axhline(min_delta_e, color="#495057", linestyle="--", linewidth=1.9, alpha=0.82, label=f"最小 ΔE = {min_delta_e:.4f}")
-    ax.axhline(max_delta_e, color="#F08C00", linestyle="--", linewidth=2.0, alpha=0.82, label=f"最大 ΔE = {max_delta_e:.4f}")
+    ax.axhline(mean_delta_e, color="#C92A2A", linestyle="-", linewidth=2.0, alpha=0.82, label=f"Mean = {mean_delta_e:.4f}")
+    ax.axhline(min_delta_e, color="#495057", linestyle="--", linewidth=1.9, alpha=0.82, label=f"Min = {min_delta_e:.4f}")
+    ax.axhline(max_delta_e, color="#F08C00", linestyle="--", linewidth=2.0, alpha=0.82, label=f"Max = {max_delta_e:.4f}")
 
-    ax.set_title(
-        "绢布基底样本间两两色差分布（pairwise ΔE*ab）",
-        fontsize=14,
-        fontweight="bold",
-        pad=14,
-    )
+    ax.set_title("(c) Pairwise ΔE*ab\nDistribution", pad=8)
     ax.set_xlim(0.55, 1.45)
     y_upper = max(1.08, max_delta_e * 1.18)
     ax.set_ylim(0, y_upper)
     ax.set_xticks([1])
-    ax.set_xticklabels(["Selected silk substrates"], fontsize=11)
-    ax.set_ylabel("Pairwise ΔE*ab", fontsize=12, fontweight="bold")
+    ax.set_xticklabels(["Silk substrates"])
+    ax.set_ylabel("Pairwise ΔE*ab")
     ax.grid(axis="y", linestyle=":", linewidth=0.8, alpha=0.35)
-    ax.legend(loc="upper right", framealpha=0.93, fontsize=9.5)
+    ax.legend(loc="upper right", framealpha=0.93)
 
-    pass_text = "是" if max_delta_e < 1.0 else "否"
-    fig.text(
-        0.5,
-        0.02,
-        f"两两比较数量: {pairwise_count} | 平均 ΔE*ab: {mean_delta_e:.4f} | "
-        f"最大 ΔE*ab: {max_delta_e:.4f} | 是否全部 < 1: {pass_text}",
-        ha="center",
-        fontsize=10,
-        fontweight="bold",
-        bbox=dict(boxstyle="round,pad=0.65", facecolor="lightyellow", alpha=0.85, edgecolor="gray"),
-    )
 
-    plt.tight_layout(rect=[0, 0.07, 1, 1])
-    fig.savefig(DELTA_E_FIG_FILE, format="svg", bbox_inches="tight")
+def draw_sample_color_panel(ax: plt.Axes, df: pd.DataFrame):
+    labels = df["Label"].astype(str).tolist()
+    lab = df[["L", "a", "b"]].apply(pd.to_numeric, errors="coerce").to_numpy(dtype=float)
+    colors = np.clip(colour.XYZ_to_sRGB(colour.Lab_to_XYZ(lab)), 0.0, 1.0)
+
+    n_rows = len(labels)
+    for index, (label, color) in enumerate(zip(labels, colors)):
+        y = n_rows - 1 - index
+        ax.add_patch(Rectangle(
+            (0.25, y + 0.14), 0.70, 0.72,
+            facecolor=color, edgecolor="#555555", linewidth=1.0,
+        ))
+        ax.text(0.21, y + 0.50, label, ha="right", va="center", fontsize=FONT_SIZE_TICK)
+
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, n_rows)
+    ax.set_title("(a) Silk Sample\nColor Matrix", pad=8)
+    ax.set_axis_off()
+
+
+def plot_combined_figure(
+    df: pd.DataFrame,
+    corrected: pd.DataFrame,
+    spectrum_stats: pd.DataFrame,
+    delta_e_detail: pd.DataFrame,
+    delta_e_stats: pd.DataFrame,
+):
+    fig, (ax_colors, ax_spectrum, ax_delta_e) = make_full_width_three_panel_figure()
+    draw_sample_color_panel(ax_colors, df)
+    draw_spectrum_panel(ax_spectrum, corrected, spectrum_stats)
+    draw_delta_e_panel(ax_delta_e, delta_e_detail, delta_e_stats)
+
+    for ax in (ax_colors, ax_spectrum, ax_delta_e):
+        apply_axis_typography(ax)
+        apply_fixed_y_label_position(ax)
+        thin_overlapping_ticks(fig, ax)
+        apply_square_panel_box(ax)
+        apply_legend_typography(ax)
+
+    validate_panel_geometry(fig, [(ax, None) for ax in (ax_colors, ax_spectrum, ax_delta_e)])
+
+    save_svg_png(fig, COMBINED_FIG_SVG, COMBINED_FIG_PNG)
     plt.close(fig)
 
 
@@ -283,17 +288,16 @@ def main():
     df = load_base_table()
     corrected = build_corrected_spectrum(df)
     spectrum_stats = save_spectrum_stats(corrected)
-    plot_spectrum_curves(corrected, spectrum_stats)
 
     delta_e_detail, delta_e_stats = compute_pairwise_delta_e(df)
-    plot_delta_e_box_scatter(delta_e_detail, delta_e_stats)
+    plot_combined_figure(df, corrected, spectrum_stats, delta_e_detail, delta_e_stats)
 
     print("生成完成:")
     print(f"  {SPECTRUM_STATS_FILE.name}")
     print(f"  {DELTA_E_DETAIL_FILE.name}")
     print(f"  {DELTA_E_STATS_FILE.name}")
-    print(f"  {SPECTRUM_FIG_FILE.name}")
-    print(f"  {DELTA_E_FIG_FILE.name}")
+    print(f"  {COMBINED_FIG_SVG.name}")
+    print(f"  {COMBINED_FIG_PNG.name}")
 
 
 if __name__ == "__main__":
