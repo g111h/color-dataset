@@ -6,7 +6,7 @@
 
 - 颜料 A 的 Lab
 - 颜料 B 的 Lab
-- 颜料 A/B 的数值属性：目数、稀释度、颜料 ID、颜料属性、单颜料反射光谱
+- 颜料 A/B 的数值属性：目数、稀释度、颜料编号 one-hot、颜料属性、单颜料反射光谱
 
 模型输出：
 
@@ -18,10 +18,12 @@
 
 ```text
 data/
-  Lab总表.csv
-  编号规则.csv
+  Lab训练总表.csv      # 训练集宽表，含单颜料行、混合行、200-800nm reflectance/baseline
+  Lab验证总表.csv      # 外部验证集宽表，含小数编号测试颜料
+  编号规则.csv         # 训练颜料属性表
+  测试组编号.csv       # 验证颜料属性表
 src/color_mix/
-  data.py        # CSV 读取、颜料 Lab 表构建、数据集与 DataLoader
+  data.py        # CSV 读取、颜料 Lab/光谱表构建、数据集与 DataLoader
   features.py    # 数值特征编码、标准化器
   model.py       # 对称混合预测网络
   train.py       # 训练入口
@@ -44,19 +46,36 @@ pip install -e .
 
 ## 训练
 
+默认读取 `data/Lab训练总表.csv` 训练，读取 `data/Lab验证总表.csv` 验证，并自动合并 `data/编号规则.csv` 与 `data/测试组编号.csv`：
+
 ```bash
 python scripts/train.py \
-  --lab-csv data/Lab总表.csv \
-  --rules-csv data/编号规则.csv \
-  --output-dir outputs/run_002_spectrum \
+  --output-dir outputs/run_003_train_val \
   --epochs 300 \
-  --batch-size 64
+  --batch-size 64 \
+  --spectrum-min 340 \
+  --spectrum-max 780 \
+  --spectrum-step 1
+```
+
+也可以显式指定：
+
+```bash
+python scripts/train.py \
+  --train-csv data/Lab训练总表.csv \
+  --val-csv data/Lab验证总表.csv \
+  --rules-csv data/编号规则.csv \
+  --extra-rules-csv data/测试组编号.csv \
+  --output-dir outputs/run_003_train_val \
+  --spectrum-min 340 \
+  --spectrum-max 780 \
+  --spectrum-step 1
 ```
 
 训练完成后会生成：
 
-- `outputs/run_001/best.pt`：最佳模型 checkpoint
-- `outputs/run_001/metrics.json`：验证集/测试集指标
+- `outputs/run_003_train_val/best.pt`：最佳模型 checkpoint
+- `outputs/run_003_train_val/metrics.json`：验证集指标和训练历史
 
 主要指标：
 
@@ -64,13 +83,17 @@ python scripts/train.py \
 - `delta_e76_mean`：CIE ΔE76 平均误差
 - `delta_e76_p95`：ΔE76 95 分位误差
 
+如果要回到旧的“单个 Lab 表随机切分 train/val/test”模式，可以传：
+
+```bash
+python scripts/train.py --lab-csv path/to/Lab总表.csv
+```
+
 ## 预测
 
 ```bash
 python scripts/predict.py \
-  --checkpoint outputs/run_001/best.pt \
-  --lab-csv data/Lab总表.csv \
-  --rules-csv data/编号规则.csv \
+  --checkpoint outputs/run_003_train_val/best.pt \
   --color-a C1-1 \
   --color-b C8-2
 ```
@@ -79,9 +102,7 @@ python scripts/predict.py \
 
 ```bash
 python scripts/predict.py \
-  --checkpoint outputs/run_001/best.pt \
-  --lab-csv data/Lab总表.csv \
-  --rules-csv data/编号规则.csv \
+  --checkpoint outputs/run_003_train_val/best.pt \
   --color-a C1-1 \
   --color-b C8-2 \
   --lab-a 29.87 9.56 6.18 \
@@ -91,10 +112,10 @@ python scripts/predict.py \
 ## 设计要点
 
 - 固定 1:1 混合，不输入配比，避免让模型学习不存在的变量。
-- 每个颜料输入 `L, a, b, 目数, 稀释度, 颜料ID, 颜料属性` 以及单颜料反射光谱向量。
-- 颜料属性按 `植物=1, 矿物=0` 编码；`复合植物颜料` 也编码为 `1`。光谱使用所有单颜料行共同非空的 reflectance 波段。
+- 每个颜料输入 `L, a, b, 目数, 稀释度, 颜料编号 one-hot, 颜料属性` 以及单颜料反射光谱向量。
+- 支持两种 Lab 表格式：老的 `Spectrum` JSON 列，以及当前 `200nm_reflectance`/`200nm_baseline` 到 `800nm_reflectance`/`800nm_baseline` 的宽表格式；宽表光谱输入使用 `reflectance / baseline * 100`，训练时可用 `--spectrum-min/--spectrum-max` 选择光谱范围，用 `--spectrum-step` 选择采样间隔，默认使用 `340-780nm` 且每 `1nm` 一个点。
+- 颜料编号按 `C1...C12` 做 one-hot 编码，避免把颜色编号当作连续数值；颜料属性按 `植物=1, 矿物=0` 编码，`复合植物颜料` 也编码为 `1`。
 - 通过共享颜料编码器和对称 pair pooling 保证 A/B 顺序不影响预测。
-- 使用 `C1-1` 这类单颜料行作为基础颜料 Lab 来源；`C1-1+C1-1` 仍作为混合训练样本。
-- 按无序颜料对分组切分训练/验证/测试集，降低数据泄漏风险。
+- 使用单颜料行作为基础颜料 Lab 与光谱来源；`C1-1+C1-1` 仍作为混合训练样本。
+- 使用外部验证总表时，训练集不再随机切出验证集；若提供 `--lab-csv`，才按无序颜料对随机切分。
 - 所有数值特征和目标 Lab 都只用训练集拟合标准化参数。
-

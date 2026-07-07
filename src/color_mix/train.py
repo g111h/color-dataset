@@ -73,19 +73,81 @@ def evaluate(
     }
 
 
+def _existing_rule_paths(args: argparse.Namespace) -> list[str]:
+    paths = [args.rules_csv]
+    for path in args.extra_rules_csv or []:
+        if path and Path(path).exists():
+            paths.append(path)
+    return paths
+
+
+def _load_record_splits(args: argparse.Namespace) -> tuple[list[Any], list[Any], list[Any], list[str]]:
+    if args.lab_csv:
+        records, _, _, _, _ = load_mix_records(
+            args.lab_csv,
+            spectrum_min=args.spectrum_min,
+            spectrum_max=args.spectrum_max,
+            spectrum_step=args.spectrum_step,
+            use_spectrum=not args.no_spectrum,
+        )
+        train_records, val_records, test_records = split_by_pair(
+            records, val_ratio=args.val_ratio, test_ratio=args.test_ratio, seed=args.seed
+        )
+        return train_records, val_records, test_records, [args.lab_csv]
+
+    train_records, _, _, _, _ = load_mix_records(
+        args.train_csv,
+        spectrum_min=args.spectrum_min,
+        spectrum_max=args.spectrum_max,
+        spectrum_step=args.spectrum_step,
+        use_spectrum=not args.no_spectrum,
+    )
+    if not args.val_csv:
+        train_records, val_records, test_records = split_by_pair(
+            train_records, val_ratio=args.val_ratio, test_ratio=args.test_ratio, seed=args.seed
+        )
+        return train_records, val_records, test_records, [args.train_csv]
+
+    val_records, _, _, _, _ = load_mix_records(
+        args.val_csv,
+        spectrum_min=args.spectrum_min,
+        spectrum_max=args.spectrum_max,
+        spectrum_step=args.spectrum_step,
+        use_spectrum=not args.no_spectrum,
+    )
+    test_records = []
+    lab_tables = [args.train_csv, args.val_csv]
+    if args.test_csv:
+        test_records, _, _, _, _ = load_mix_records(
+            args.test_csv,
+            spectrum_min=args.spectrum_min,
+            spectrum_max=args.spectrum_max,
+            spectrum_step=args.spectrum_step,
+            use_spectrum=not args.no_spectrum,
+        )
+        lab_tables.append(args.test_csv)
+    return train_records, val_records, test_records, lab_tables
+
+
 def train(args: argparse.Namespace) -> dict[str, Any]:
     set_seed(args.seed)
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    records, _, _, _, _ = load_mix_records(args.lab_csv)
-    train_records, val_records, test_records = split_by_pair(
-        records, val_ratio=args.val_ratio, test_ratio=args.test_ratio, seed=args.seed
-    )
-    if not train_records or not val_records or not test_records:
-        raise ValueError("Train/val/test split produced an empty split. Adjust --val-ratio or --test-ratio.")
+    train_records, val_records, test_records, lab_tables = _load_record_splits(args)
+    if not train_records or not val_records:
+        raise ValueError("Train/val split produced an empty split. Provide --val-csv or adjust split ratios.")
 
-    encoder = build_feature_encoder(args.lab_csv, args.rules_csv, train_records=train_records)
+    encoder = build_feature_encoder(
+        lab_tables,
+        _existing_rule_paths(args),
+        train_records=train_records,
+        use_legacy_pigment_id=args.use_legacy_pigment_id,
+        spectrum_min=args.spectrum_min,
+        spectrum_max=args.spectrum_max,
+        spectrum_step=args.spectrum_step,
+        use_spectrum=not args.no_spectrum,
+    )
     target_scaler = StandardScaler.fit(np.stack([rec.target_lab for rec in train_records], axis=0))
 
     train_loader = make_loader(
@@ -98,7 +160,9 @@ def train(args: argparse.Namespace) -> dict[str, Any]:
         num_workers=args.num_workers,
     )
     val_loader = make_loader(val_records, encoder, target_scaler, batch_size=args.batch_size, shuffle=False)
-    test_loader = make_loader(test_records, encoder, target_scaler, batch_size=args.batch_size, shuffle=False)
+    test_loader = None
+    if test_records:
+        test_loader = make_loader(test_records, encoder, target_scaler, batch_size=args.batch_size, shuffle=False)
 
     device = torch.device(args.device if args.device else ("cuda" if torch.cuda.is_available() else "cpu"))
     model = SymmetricMixNet(
@@ -116,6 +180,9 @@ def train(args: argparse.Namespace) -> dict[str, Any]:
     best_val = float("inf")
     best_epoch = -1
     epochs_without_improvement = 0
+    split_sizes = {"train": len(train_records), "val": len(val_records)}
+    if test_records:
+        split_sizes["test"] = len(test_records)
 
     history: list[dict[str, Any]] = []
     progress = tqdm(range(1, args.epochs + 1), desc="training", ncols=100)
@@ -157,7 +224,7 @@ def train(args: argparse.Namespace) -> dict[str, Any]:
                 encoder=encoder,
                 target_scaler=target_scaler,
                 args=args,
-                split_sizes={"train": len(train_records), "val": len(val_records), "test": len(test_records)},
+                split_sizes=split_sizes,
                 best_epoch=best_epoch,
                 best_val_delta_e76=best_val,
             )
@@ -170,11 +237,11 @@ def train(args: argparse.Namespace) -> dict[str, Any]:
     checkpoint = torch.load(output_dir / "best.pt", map_location=device)
     model.load_state_dict(checkpoint["model_state"])
     val_metrics = evaluate(model, val_loader, target_scaler, device)
-    test_metrics = evaluate(model, test_loader, target_scaler, device)
+    test_metrics = evaluate(model, test_loader, target_scaler, device) if test_loader is not None else None
 
     metrics = {
         "best_epoch": best_epoch,
-        "split_sizes": {"train": len(train_records), "val": len(val_records), "test": len(test_records)},
+        "split_sizes": split_sizes,
         "val": val_metrics,
         "test": test_metrics,
         "history": history,
@@ -214,8 +281,12 @@ def save_checkpoint(
 
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Train a symmetric 1:1 pigment mixing model.")
-    parser.add_argument("--lab-csv", default="data/Lab总表.csv")
+    parser.add_argument("--train-csv", default="data/Lab训练总表.csv")
+    parser.add_argument("--val-csv", default="data/Lab验证总表.csv")
+    parser.add_argument("--test-csv", default="")
+    parser.add_argument("--lab-csv", default="", help="Legacy mode: split one Lab table into train/val/test by pigment pair.")
     parser.add_argument("--rules-csv", default="data/编号规则.csv")
+    parser.add_argument("--extra-rules-csv", nargs="*", default=["data/测试组编号.csv"])
     parser.add_argument("--output-dir", default="outputs/default")
     parser.add_argument("--epochs", type=int, default=300)
     parser.add_argument("--batch-size", type=int, default=64)
@@ -229,11 +300,20 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--pigment-hidden-dim", type=int, default=64)
     parser.add_argument("--pigment-output-dim", type=int, default=64)
     parser.add_argument("--pair-hidden-dim", type=int, default=128)
+    parser.add_argument("--spectrum-min", type=float, default=340.0, help="Minimum reflectance wavelength to use, inclusive.")
+    parser.add_argument("--spectrum-max", type=float, default=780.0, help="Maximum reflectance wavelength to use, inclusive.")
+    parser.add_argument("--spectrum-step", type=float, default=1.0, help="Reflectance wavelength sampling interval in nm.")
+    parser.add_argument("--no-spectrum", action="store_true", help="Do not include reflectance spectrum features.")
     parser.add_argument("--dropout", type=float, default=0.05)
     parser.add_argument("--grad-clip", type=float, default=5.0)
     parser.add_argument("--patience", type=int, default=80)
     parser.add_argument("--min-delta", type=float, default=1e-4)
     parser.add_argument("--augment-swap", action="store_true", help="Duplicate train rows as B+A. Not required for symmetry.")
+    parser.add_argument(
+        "--use-legacy-pigment-id",
+        action="store_true",
+        help="Use continuous C-number pigment_id instead of one-hot pigment_C* features for ablation only.",
+    )
     return parser
 
 

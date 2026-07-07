@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 import random
+import re
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterable
 
 import numpy as np
 import pandas as pd
@@ -18,6 +19,8 @@ from .features import (
     parse_spectrum_json,
 )
 
+REFLECTANCE_RE = re.compile(r"^(?P<wavelength>\d+(?:\.\d+)?)nm_reflectance$")
+
 
 @dataclass(frozen=True)
 class MixRecord:
@@ -31,29 +34,60 @@ class MixRecord:
         return tuple(sorted((self.color_a, self.color_b)))
 
 
-def load_rules(rules_csv: str | Path) -> dict[str, dict[str, Any]]:
-    df = pd.read_csv(rules_csv)
+def _read_csv(path: str | Path) -> pd.DataFrame:
+    for encoding in ("utf-8-sig", "utf-8", "gbk", "gb18030"):
+        try:
+            return pd.read_csv(path, encoding=encoding)
+        except UnicodeDecodeError:
+            continue
+    return pd.read_csv(path)
+
+
+def _as_paths(paths: str | Path | Iterable[str | Path]) -> list[Path]:
+    if isinstance(paths, (str, Path)):
+        return [Path(paths)]
+    return [Path(path) for path in paths]
+
+
+def load_rules(rules_csv: str | Path | Iterable[str | Path]) -> dict[str, dict[str, Any]]:
     metadata: dict[str, dict[str, Any]] = {}
-    for _, row in df.iterrows():
-        item = normalize_rule_row(row.to_dict())
-        code = str(item["编号"]).strip()
-        metadata[code] = item
+    for path in _as_paths(rules_csv):
+        if not path:
+            continue
+        df = _read_csv(path)
+        for _, row in df.iterrows():
+            item = normalize_rule_row(row.to_dict())
+            code = str(item["编号"]).strip()
+            if not code or code.lower() == "nan":
+                continue
+            metadata[code] = {**metadata.get(code, {}), **item}
     return metadata
 
 
 def load_mix_records(
     lab_csv: str | Path,
+    spectrum_min: float | None = None,
+    spectrum_max: float | None = None,
+    spectrum_step: float | None = 1.0,
+    use_spectrum: bool = True,
 ) -> tuple[list[MixRecord], dict[str, dict[str, Any]], dict[str, np.ndarray], dict[str, np.ndarray], list[float]]:
-    """Load Lab总表.csv and separate single-pigment rows from mix rows.
+    """Load a Lab table and separate single-pigment rows from mix rows.
 
-    Single-pigment rows such as C1-1 provide input Lab and reflectance spectrum.
-    Mix rows such as C1-1+C1-1 or C1-1+C8-2 are supervised 1:1 mix samples.
+    Supports both historical tables with a JSON ``Spectrum`` column and the
+    current wide format with columns such as ``200nm_reflectance``.
     """
-    df = pd.read_csv(lab_csv)
-    required = {"Label", "Spectrum", "L", "a", "b", "ColorA", "ColorB"}
+    df = _read_csv(lab_csv)
+    required = {"Label", "L", "a", "b", "ColorA", "ColorB"}
     missing = required - set(df.columns)
     if missing:
         raise ValueError(f"{lab_csv} is missing required columns: {sorted(missing)}")
+
+    reflectance_columns = _find_reflectance_columns(df.columns) if use_spectrum else []
+    has_spectrum_json = use_spectrum and "Spectrum" in df.columns
+    if use_spectrum and not has_spectrum_json and not reflectance_columns:
+        raise ValueError(
+            f"{lab_csv} must include either a Spectrum JSON column or *_reflectance wavelength columns"
+        )
 
     records: list[MixRecord] = []
     metadata: dict[str, dict[str, Any]] = {}
@@ -63,8 +97,8 @@ def load_mix_records(
     for _, row in df.iterrows():
         label = str(row["Label"]).strip()
         target = np.asarray([row["L"], row["a"], row["b"]], dtype=np.float32)
-        color_a = parse_color_json(row["ColorA"])
-        color_b = parse_color_json(row["ColorB"])
+        color_a = parse_color_value(row["ColorA"])
+        color_b = parse_color_value(row["ColorB"])
         code_a = str(color_a["编号"]).strip()
         code_b = str(color_b["编号"]).strip()
         metadata.setdefault(code_a, color_a)
@@ -73,23 +107,90 @@ def load_mix_records(
         if "+" not in label:
             lab_by_code[label] = target
             metadata.setdefault(label, color_a)
-            spectrum_maps_by_code[label] = _spectrum_to_reflectance_map(row["Spectrum"])
+            if use_spectrum:
+                if has_spectrum_json:
+                    spectrum_maps_by_code[label] = _spectrum_to_reflectance_map(row["Spectrum"])
+                else:
+                    spectrum_maps_by_code[label] = _wide_spectrum_to_corrected_reflectance_map(row, reflectance_columns)
             continue
 
         records.append(MixRecord(color_a=code_a, color_b=code_b, target_lab=target, label=label))
 
+    if not use_spectrum:
+        return records, metadata, lab_by_code, {}, []
+
     if not spectrum_maps_by_code:
-        raise ValueError("No single-pigment rows with spectra were found in Lab总表.csv")
+        raise ValueError(f"No single-pigment rows with spectra were found in {lab_csv}")
 
     common_wavelengths = sorted(set.intersection(*(set(v) for v in spectrum_maps_by_code.values())))
+    common_wavelengths = _filter_wavelengths(
+        common_wavelengths,
+        spectrum_min=spectrum_min,
+        spectrum_max=spectrum_max,
+        spectrum_step=spectrum_step,
+    )
     if not common_wavelengths:
-        raise ValueError("No common non-null reflectance wavelengths were found across single-pigment rows")
+        raise ValueError(
+            f"No common non-null corrected reflectance wavelengths were found across single-pigment rows in {lab_csv} "
+            f"for range {spectrum_min}..{spectrum_max} with step {spectrum_step}"
+        )
 
     spectrum_by_code = {
         code: np.asarray([wave_map[w] for w in common_wavelengths], dtype=np.float32)
         for code, wave_map in spectrum_maps_by_code.items()
     }
     return records, metadata, lab_by_code, spectrum_by_code, common_wavelengths
+
+
+def parse_color_value(value: Any) -> dict[str, Any]:
+    if isinstance(value, dict):
+        return value
+    if isinstance(value, str):
+        text = value.strip()
+        if text.startswith("{"):
+            return parse_color_json(text)
+        if text:
+            return {"编号": text}
+    raise ValueError(f"Color metadata is empty or unsupported: {value!r}")
+
+
+def _find_reflectance_columns(columns: Iterable[Any]) -> list[tuple[float, Any]]:
+    found: list[tuple[float, Any]] = []
+    for column in columns:
+        match = REFLECTANCE_RE.match(str(column).strip())
+        if match:
+            found.append((float(match.group("wavelength")), column))
+    return sorted(found, key=lambda item: item[0])
+
+
+def _filter_wavelengths(
+    wavelengths: list[float],
+    spectrum_min: float | None,
+    spectrum_max: float | None,
+    spectrum_step: float | None,
+) -> list[float]:
+    if spectrum_min is not None and spectrum_max is not None and spectrum_min > spectrum_max:
+        raise ValueError(f"spectrum_min {spectrum_min} must be <= spectrum_max {spectrum_max}")
+    if spectrum_step is not None and spectrum_step <= 0:
+        raise ValueError(f"spectrum_step {spectrum_step} must be > 0")
+
+    filtered = [
+        wavelength
+        for wavelength in wavelengths
+        if (spectrum_min is None or wavelength >= spectrum_min)
+        and (spectrum_max is None or wavelength <= spectrum_max)
+    ]
+    if spectrum_step is None:
+        return filtered
+
+    anchor = spectrum_min if spectrum_min is not None else (filtered[0] if filtered else 0.0)
+    tolerance = max(1e-6, abs(spectrum_step) * 1e-6)
+    sampled: list[float] = []
+    for wavelength in filtered:
+        remainder = (wavelength - anchor) % spectrum_step
+        if remainder <= tolerance or abs(remainder - spectrum_step) <= tolerance:
+            sampled.append(wavelength)
+    return sampled
 
 
 def _spectrum_to_reflectance_map(value: Any) -> dict[float, float]:
@@ -104,31 +205,78 @@ def _spectrum_to_reflectance_map(value: Any) -> dict[float, float]:
     return reflectance_by_wave
 
 
-def build_feature_encoder(
-    lab_csv: str | Path,
-    rules_csv: str | Path,
-    train_records: list[MixRecord] | None = None,
-) -> PigmentFeatureEncoder:
-    all_records, metadata_from_lab, lab_by_code, spectrum_by_code, spectrum_wavelengths = load_mix_records(lab_csv)
-    metadata = load_rules(rules_csv)
-    metadata.update({code: {**metadata.get(code, {}), **meta} for code, meta in metadata_from_lab.items()})
+def _wide_spectrum_to_corrected_reflectance_map(
+    row: pd.Series,
+    reflectance_columns: list[tuple[float, Any]],
+) -> dict[float, float]:
+    corrected_by_wave: dict[float, float] = {}
+    for wavelength, reflectance_column in reflectance_columns:
+        baseline_column = str(reflectance_column).replace("_reflectance", "_baseline")
+        reflectance = pd.to_numeric(row[reflectance_column], errors="coerce")
+        baseline = pd.to_numeric(row.get(baseline_column), errors="coerce")
+        if pd.isna(reflectance) or pd.isna(baseline) or float(baseline) == 0.0:
+            continue
+        corrected_by_wave[wavelength] = float(reflectance) / float(baseline) * 100.0
+    return corrected_by_wave
 
+
+def build_feature_encoder(
+    lab_csv: str | Path | Iterable[str | Path],
+    rules_csv: str | Path | Iterable[str | Path],
+    train_records: list[MixRecord] | None = None,
+    use_legacy_pigment_id: bool = False,
+    use_spectrum: bool = True,
+    spectrum_min: float | None = None,
+    spectrum_max: float | None = None,
+    spectrum_step: float | None = 1.0,
+) -> PigmentFeatureEncoder:
+    metadata = load_rules(rules_csv)
+    all_records: list[MixRecord] = []
+    metadata_from_lab: dict[str, dict[str, Any]] = {}
+    lab_by_code: dict[str, np.ndarray] = {}
+    spectrum_by_code: dict[str, np.ndarray] = {}
+    spectrum_wavelengths: list[float] | None = None
+
+    for path in _as_paths(lab_csv):
+        records, table_meta, table_lab, table_spectrum, table_wavelengths = load_mix_records(
+            path,
+            spectrum_min=spectrum_min,
+            spectrum_max=spectrum_max,
+            spectrum_step=spectrum_step,
+            use_spectrum=use_spectrum,
+        )
+        all_records.extend(records)
+        metadata_from_lab.update(table_meta)
+        lab_by_code.update(table_lab)
+        spectrum_by_code.update(table_spectrum)
+        if spectrum_wavelengths is None:
+            spectrum_wavelengths = table_wavelengths
+        elif spectrum_wavelengths != table_wavelengths:
+            raise ValueError(
+                f"Spectrum wavelengths in {path} differ from previous Lab tables. "
+                "Please align wavelength columns before training."
+            )
+
+    metadata.update({code: {**metadata.get(code, {}), **meta} for code, meta in metadata_from_lab.items()})
     source_records = train_records or all_records
     used_codes = sorted({rec.color_a for rec in source_records} | {rec.color_b for rec in source_records})
     missing_lab = [code for code in used_codes if code not in lab_by_code]
     if missing_lab:
         examples = ", ".join(missing_lab[:8])
         raise ValueError(f"Missing source Lab for {len(missing_lab)} pigments: {examples}")
-    missing_spectrum = [code for code in used_codes if code not in spectrum_by_code]
-    if missing_spectrum:
-        examples = ", ".join(missing_spectrum[:8])
-        raise ValueError(f"Missing source spectrum for {len(missing_spectrum)} pigments: {examples}")
+    if use_spectrum:
+        missing_spectrum = [code for code in used_codes if code not in spectrum_by_code]
+        if missing_spectrum:
+            examples = ", ".join(missing_spectrum[:8])
+            raise ValueError(f"Missing source spectrum for {len(missing_spectrum)} pigments: {examples}")
 
     encoder = PigmentFeatureEncoder(
         metadata_by_code=metadata,
         lab_by_code=lab_by_code,
         spectrum_by_code=spectrum_by_code,
-        spectrum_wavelengths=spectrum_wavelengths,
+        spectrum_wavelengths=spectrum_wavelengths or [],
+        use_legacy_pigment_id=use_legacy_pigment_id,
+        use_spectrum=use_spectrum,
     )
     encoder.fit_numeric_scaler(used_codes)
     return encoder
