@@ -28,10 +28,18 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--lr", type=float, default=2e-3)
     parser.add_argument("--weight-decay", type=float, default=1e-4)
     parser.add_argument("--dropout", type=float, default=0.05)
+    parser.add_argument("--pigment-encoder", choices=["conv", "flat"], default="conv")
     parser.add_argument("--spectrum-min", type=float, default=340.0)
     parser.add_argument("--spectrum-max", type=float, default=780.0)
     parser.add_argument("--spectrum-step", type=float, default=1.0)
     parser.add_argument("--no-spectrum", action="store_true")
+    parser.add_argument("--output-mode", choices=["lab", "lab-spectrum", "spectrum"], default="")
+    parser.add_argument("--predict-spectrum", action="store_true")
+    parser.add_argument("--target-spectrum-min", type=float, default=340.0)
+    parser.add_argument("--target-spectrum-max", type=float, default=780.0)
+    parser.add_argument("--target-spectrum-step", type=float, default=10.0)
+    parser.add_argument("--spectrum-loss-weight", type=float, default=0.1)
+    parser.add_argument("--lab-from-spectrum-loss-weight", type=float, default=0.0)
     parser.add_argument("--augment-swap", action="store_true")
     parser.add_argument("--use-legacy-pigment-id", action="store_true")
     return parser
@@ -68,14 +76,28 @@ def main() -> None:
             str(args.weight_decay),
             "--dropout",
             str(args.dropout),
+            "--pigment-encoder",
+            args.pigment_encoder,
             "--spectrum-min",
             str(args.spectrum_min),
             "--spectrum-max",
             str(args.spectrum_max),
             "--spectrum-step",
             str(args.spectrum_step),
+            "--target-spectrum-min",
+            str(args.target_spectrum_min),
+            "--target-spectrum-max",
+            str(args.target_spectrum_max),
+            "--target-spectrum-step",
+            str(args.target_spectrum_step),
+            "--spectrum-loss-weight",
+            str(args.spectrum_loss_weight),
+            "--lab-from-spectrum-loss-weight",
+            str(args.lab_from_spectrum_loss_weight),
         ]
+        + (["--output-mode", args.output_mode] if args.output_mode else [])
         + (["--no-spectrum"] if args.no_spectrum else [])
+        + (["--predict-spectrum"] if args.predict_spectrum else [])
         + (["--augment-swap"] if args.augment_swap else [])
         + (["--use-legacy-pigment-id"] if args.use_legacy_pigment_id else [])
     )
@@ -89,6 +111,13 @@ def main() -> None:
                 "spectrum_range": [args.spectrum_min, args.spectrum_max],
                 "spectrum_step": args.spectrum_step,
                 "use_spectrum": not args.no_spectrum,
+                "pigment_encoder": args.pigment_encoder,
+                "output_mode": args.output_mode or ("lab-spectrum" if args.predict_spectrum else "lab"),
+                "predict_spectrum": args.predict_spectrum,
+                "target_spectrum_range": [args.target_spectrum_min, args.target_spectrum_max],
+                "target_spectrum_step": args.target_spectrum_step,
+                "spectrum_loss_weight": args.spectrum_loss_weight,
+                "lab_from_spectrum_loss_weight": args.lab_from_spectrum_loss_weight,
                 "best_epoch": metrics["best_epoch"],
                 "split_sizes": metrics["split_sizes"],
                 "val": metrics["val"],

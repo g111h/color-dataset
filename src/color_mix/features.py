@@ -106,8 +106,10 @@ class StandardScaler:
 class PigmentFeatureEncoder:
     """Encode each pigment as Lab/metadata numeric features plus reflectance spectrum."""
 
-    continuous_feature_names = ["L", "a", "b", "mesh", "dilution", "pigment_property"]
+    lab_feature_names = ["L", "a", "b"]
+    non_lab_continuous_feature_names = ["mesh", "dilution", "pigment_property"]
     legacy_base_feature_names = ["L", "a", "b", "mesh", "dilution", "pigment_id", "pigment_property"]
+    legacy_no_lab_base_feature_names = ["mesh", "dilution", "pigment_id", "pigment_property"]
 
     def __init__(
         self,
@@ -119,6 +121,7 @@ class PigmentFeatureEncoder:
         pigment_base_ids: list[int] | None = None,
         use_legacy_pigment_id: bool = False,
         use_spectrum: bool = True,
+        use_lab_features: bool = True,
     ) -> None:
         self.metadata_by_code = metadata_by_code
         self.lab_by_code = lab_by_code
@@ -127,8 +130,15 @@ class PigmentFeatureEncoder:
         self.numeric_scaler = numeric_scaler
         self.use_legacy_pigment_id = use_legacy_pigment_id
         self.use_spectrum = use_spectrum
+        self.use_lab_features = use_lab_features
         self.pigment_base_ids = pigment_base_ids or self._derive_pigment_base_ids()
         self._pigment_base_to_index = {base_id: idx for idx, base_id in enumerate(self.pigment_base_ids)}
+
+    @property
+    def continuous_feature_names(self) -> list[str]:
+        if self.use_lab_features:
+            return self.lab_feature_names + self.non_lab_continuous_feature_names
+        return self.non_lab_continuous_feature_names
 
     @property
     def pigment_feature_names(self) -> list[str]:
@@ -139,7 +149,7 @@ class PigmentFeatureEncoder:
     @property
     def base_feature_names(self) -> list[str]:
         if self.use_legacy_pigment_id:
-            return self.legacy_base_feature_names
+            return self.legacy_base_feature_names if self.use_lab_features else self.legacy_no_lab_base_feature_names
         return self.continuous_feature_names + self.pigment_feature_names
 
     @property
@@ -180,14 +190,20 @@ class PigmentFeatureEncoder:
         pigment_id, _ = parse_code(code)
         material = pigment_property(meta.get("颜料类别", ""))
         if self.use_legacy_pigment_id:
-            base = np.asarray([lab[0], lab[1], lab[2], mesh, dilution, pigment_id, material], dtype=np.float32)
+            if self.use_lab_features:
+                base = np.asarray([lab[0], lab[1], lab[2], mesh, dilution, pigment_id, material], dtype=np.float32)
+            else:
+                base = np.asarray([mesh, dilution, pigment_id, material], dtype=np.float32)
         else:
             one_hot = np.zeros(len(self.pigment_base_ids), dtype=np.float32)
             try:
                 one_hot[self._pigment_base_to_index[pigment_id]] = 1.0
             except KeyError as exc:
                 raise KeyError(f"Pigment base C{pigment_id} is missing from pigment_base_ids") from exc
-            continuous = np.asarray([lab[0], lab[1], lab[2], mesh, dilution, material], dtype=np.float32)
+            if self.use_lab_features:
+                continuous = np.asarray([lab[0], lab[1], lab[2], mesh, dilution, material], dtype=np.float32)
+            else:
+                continuous = np.asarray([mesh, dilution, material], dtype=np.float32)
             base = np.concatenate([continuous, one_hot], axis=0)
         if not self.use_spectrum:
             return base
@@ -229,6 +245,7 @@ class PigmentFeatureEncoder:
             "pigment_base_ids": self.pigment_base_ids,
             "use_legacy_pigment_id": self.use_legacy_pigment_id,
             "use_spectrum": self.use_spectrum,
+            "use_lab_features": self.use_lab_features,
             "numeric_scaler": self.numeric_scaler.to_dict(),
             "feature_names": self.feature_names,
         }
@@ -254,6 +271,7 @@ class PigmentFeatureEncoder:
             pigment_base_ids=[int(v) for v in payload.get("pigment_base_ids", [])] or None,
             use_legacy_pigment_id=bool(use_legacy_pigment_id),
             use_spectrum=bool(use_spectrum),
+            use_lab_features=bool(payload.get("use_lab_features", True)),
         )
 
     def _derive_pigment_base_ids(self) -> list[int]:

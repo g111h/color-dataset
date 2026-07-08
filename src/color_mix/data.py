@@ -28,6 +28,7 @@ class MixRecord:
     color_b: str
     target_lab: np.ndarray
     label: str
+    target_spectrum: np.ndarray | None = None
 
     @property
     def pair_key(self) -> tuple[str, str]:
@@ -70,6 +71,10 @@ def load_mix_records(
     spectrum_max: float | None = None,
     spectrum_step: float | None = 1.0,
     use_spectrum: bool = True,
+    include_target_spectrum: bool = False,
+    target_spectrum_min: float | None = 340.0,
+    target_spectrum_max: float | None = 780.0,
+    target_spectrum_step: float | None = 10.0,
 ) -> tuple[list[MixRecord], dict[str, dict[str, Any]], dict[str, np.ndarray], dict[str, np.ndarray], list[float]]:
     """Load a Lab table and separate single-pigment rows from mix rows.
 
@@ -82,9 +87,10 @@ def load_mix_records(
     if missing:
         raise ValueError(f"{lab_csv} is missing required columns: {sorted(missing)}")
 
-    reflectance_columns = _find_reflectance_columns(df.columns) if use_spectrum else []
-    has_spectrum_json = use_spectrum and "Spectrum" in df.columns
-    if use_spectrum and not has_spectrum_json and not reflectance_columns:
+    needs_any_spectrum = use_spectrum or include_target_spectrum
+    reflectance_columns = _find_reflectance_columns(df.columns) if needs_any_spectrum else []
+    has_spectrum_json = needs_any_spectrum and "Spectrum" in df.columns
+    if needs_any_spectrum and not has_spectrum_json and not reflectance_columns:
         raise ValueError(
             f"{lab_csv} must include either a Spectrum JSON column or *_reflectance wavelength columns"
         )
@@ -93,6 +99,19 @@ def load_mix_records(
     metadata: dict[str, dict[str, Any]] = {}
     lab_by_code: dict[str, np.ndarray] = {}
     spectrum_maps_by_code: dict[str, dict[float, float]] = {}
+    target_wavelengths: list[float] | None = None
+    if include_target_spectrum and reflectance_columns:
+        target_wavelengths = _filter_wavelengths(
+            [wavelength for wavelength, _ in reflectance_columns],
+            spectrum_min=target_spectrum_min,
+            spectrum_max=target_spectrum_max,
+            spectrum_step=target_spectrum_step,
+        )
+        if not target_wavelengths:
+            raise ValueError(
+                f"No target spectrum wavelengths were found in {lab_csv} "
+                f"for range {target_spectrum_min}..{target_spectrum_max} with step {target_spectrum_step}"
+            )
 
     for _, row in df.iterrows():
         label = str(row["Label"]).strip()
@@ -114,7 +133,33 @@ def load_mix_records(
                     spectrum_maps_by_code[label] = _wide_spectrum_to_corrected_reflectance_map(row, reflectance_columns)
             continue
 
-        records.append(MixRecord(color_a=code_a, color_b=code_b, target_lab=target, label=label))
+        target_spectrum = None
+        if include_target_spectrum:
+            if has_spectrum_json and not reflectance_columns:
+                wave_map = _spectrum_to_reflectance_map(row["Spectrum"])
+                if target_wavelengths is None:
+                    target_wavelengths = _filter_wavelengths(
+                        sorted(wave_map),
+                        spectrum_min=target_spectrum_min,
+                        spectrum_max=target_spectrum_max,
+                        spectrum_step=target_spectrum_step,
+                    )
+                    if not target_wavelengths:
+                        raise ValueError(
+                            f"No target spectrum wavelengths were found in {lab_csv} "
+                            f"for range {target_spectrum_min}..{target_spectrum_max} with step {target_spectrum_step}"
+                        )
+            else:
+                wave_map = _wide_spectrum_to_corrected_reflectance_map(row, reflectance_columns)
+            missing_target_waves = [wavelength for wavelength in target_wavelengths or [] if wavelength not in wave_map]
+            if missing_target_waves:
+                examples = ", ".join(f"{w:g}" for w in missing_target_waves[:8])
+                raise ValueError(f"Missing target spectrum values for {label!r} at wavelengths: {examples}")
+            target_spectrum = np.asarray([wave_map[w] for w in target_wavelengths or []], dtype=np.float32)
+
+        records.append(
+            MixRecord(color_a=code_a, color_b=code_b, target_lab=target, label=label, target_spectrum=target_spectrum)
+        )
 
     if not use_spectrum:
         return records, metadata, lab_by_code, {}, []
@@ -226,6 +271,7 @@ def build_feature_encoder(
     train_records: list[MixRecord] | None = None,
     use_legacy_pigment_id: bool = False,
     use_spectrum: bool = True,
+    use_lab_features: bool = True,
     spectrum_min: float | None = None,
     spectrum_max: float | None = None,
     spectrum_step: float | None = 1.0,
@@ -277,6 +323,7 @@ def build_feature_encoder(
         spectrum_wavelengths=spectrum_wavelengths or [],
         use_legacy_pigment_id=use_legacy_pigment_id,
         use_spectrum=use_spectrum,
+        use_lab_features=use_lab_features,
     )
     encoder.fit_numeric_scaler(used_codes)
     return encoder
@@ -325,11 +372,13 @@ class MixDataset(Dataset[dict[str, torch.Tensor]]):
         records: list[MixRecord],
         encoder: PigmentFeatureEncoder,
         target_scaler: StandardScaler,
+        target_spectrum_scaler: StandardScaler | None = None,
         augment_swap: bool = False,
     ) -> None:
         self.records = records
         self.encoder = encoder
         self.target_scaler = target_scaler
+        self.target_spectrum_scaler = target_spectrum_scaler
         self.augment_swap = augment_swap
 
     def __len__(self) -> int:
@@ -342,10 +391,16 @@ class MixDataset(Dataset[dict[str, torch.Tensor]]):
         feat_a = self.encoder.encode_one(code_a)
         feat_b = self.encoder.encode_one(code_b)
         target = self.target_scaler.transform(rec.target_lab)
-        return {
+        item = {
             "numeric": torch.tensor(np.stack([feat_a["numeric"], feat_b["numeric"]]), dtype=torch.float32),
             "target": torch.tensor(target, dtype=torch.float32),
         }
+        if self.target_spectrum_scaler is not None:
+            if rec.target_spectrum is None:
+                raise KeyError(f"Missing target spectrum for mix record {rec.label!r}")
+            target_spectrum = self.target_spectrum_scaler.transform(rec.target_spectrum)
+            item["target_spectrum"] = torch.tensor(target_spectrum, dtype=torch.float32)
+        return item
 
 
 def make_loader(
@@ -354,8 +409,15 @@ def make_loader(
     target_scaler: StandardScaler,
     batch_size: int,
     shuffle: bool,
+    target_spectrum_scaler: StandardScaler | None = None,
     augment_swap: bool = False,
     num_workers: int = 0,
 ) -> DataLoader:
-    dataset = MixDataset(records, encoder=encoder, target_scaler=target_scaler, augment_swap=augment_swap)
+    dataset = MixDataset(
+        records,
+        encoder=encoder,
+        target_scaler=target_scaler,
+        target_spectrum_scaler=target_spectrum_scaler,
+        augment_swap=augment_swap,
+    )
     return DataLoader(dataset, batch_size=batch_size, shuffle=shuffle, num_workers=num_workers)

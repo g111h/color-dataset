@@ -9,6 +9,7 @@ import torch
 
 from .features import PigmentFeatureEncoder, StandardScaler
 from .model import SymmetricMixNet
+from .spectrum_lab import reflectance_to_lab, resample_spectrum_for_lab
 
 
 def build_single_batch(
@@ -45,10 +46,18 @@ def predict_lab(
     spectrum_b: list[float] | None = None,
     device: str = "",
 ) -> np.ndarray:
-    ckpt = torch.load(checkpoint_path, map_location="cpu")
+    ckpt = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
     encoder = PigmentFeatureEncoder.from_dict(ckpt["encoder"])
     target_scaler = StandardScaler.from_dict(ckpt["target_scaler"])
-    config = ckpt["model_config"]
+    target_spectrum_scaler = (
+        StandardScaler.from_dict(ckpt["target_spectrum_scaler"])
+        if ckpt.get("target_spectrum_scaler") is not None
+        else None
+    )
+    config = dict(ckpt["model_config"])
+    if "head_type" not in config and any(key.startswith("head.") for key in ckpt["model_state"]):
+        config["head_type"] = "single"
+    config.setdefault("pigment_encoder_type", "flat")
     model = SymmetricMixNet(**config)
     model.load_state_dict(ckpt["model_state"])
 
@@ -57,7 +66,17 @@ def predict_lab(
     batch = build_single_batch(encoder, color_a, color_b, lab_a, lab_b, spectrum_a, spectrum_b)
     batch = {key: value.to(dev) for key, value in batch.items()}
     pred_norm = model(batch).cpu().numpy()
-    return target_scaler.inverse_transform(pred_norm)[0]
+    if config.get("head_type") == "spectrum":
+        if target_spectrum_scaler is None:
+            raise RuntimeError("Spectrum-only checkpoint is missing target_spectrum_scaler")
+        wavelengths = ckpt.get("target_spectrum_wavelengths") or []
+        if not wavelengths:
+            raise RuntimeError("Spectrum-only checkpoint is missing target_spectrum_wavelengths")
+        pred_spectrum = target_spectrum_scaler.inverse_transform(pred_norm)[0]
+        lab_wavelengths, lab_spectrum = resample_spectrum_for_lab(wavelengths, pred_spectrum)
+        return reflectance_to_lab(lab_wavelengths, lab_spectrum)
+
+    return target_scaler.inverse_transform(pred_norm[:, :3])[0]
 
 
 def build_arg_parser() -> argparse.ArgumentParser:
