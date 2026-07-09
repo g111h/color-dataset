@@ -21,6 +21,7 @@ from matplotlib.figure import Figure
 from matplotlib.gridspec import GridSpec
 from matplotlib.text import Text
 from matplotlib.ticker import FixedFormatter, FixedLocator
+from matplotlib.transforms import Bbox
 
 FIGURE_LANGUAGE = "en"
 _CJK_PATTERN = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
@@ -36,6 +37,15 @@ FONT_WEIGHT_PANEL_TITLE = "normal"    # 子图/面板标题字重
 FONT_SIZE_SUPTITLE = 20               # 整张组合图总标题字号
 FONT_WEIGHT_SUPTITLE = "bold"         # 整张组合图总标题字重
 FONT_SIZE_LEGEND = 8                  # 图例文字字号
+LEGEND_AXES_LOCATION = "best"        # 图例保持轴内，并自动选择遮挡最少的位置
+LEGEND_FRAME_ALPHA = 0.88             # 轴内图例白色背景透明度
+LEGEND_FRAME_EDGE_COLOR = "#C8C8C8"  # 轴内图例浅灰边框颜色
+LEGEND_FRAME_LINEWIDTH = 0.7          # 轴内图例边框线宽
+LEGEND_HANDLE_LENGTH = 1.7            # 图例线段长度
+LEGEND_HANDLE_TEXT_PAD = 0.55         # 图例符号与文字间距
+LEGEND_COLUMN_SPACING = 1.25          # 多列图例列间距
+LEGEND_LABEL_SPACING = 0.35           # 图例各行间距
+LEGEND_BORDER_PAD = 0.50              # 轴内图例边框与内容间距
 FONT_SIZE_COLORBAR_TICK = 8           # 色条刻度数字字号
 FONT_SIZE_COLORBAR_LABEL = 12         # 色条标签字号
 FONT_SIZE_FIGURE_SUBTITLE = 12        # 整图副标题或顶部补充说明字号
@@ -65,12 +75,13 @@ SCATTER_SIZE_MIN = 12.0               # 自适应散点最小面积（pt²）
 SCATTER_SIZE_MAX = 80.0               # 自适应散点最大面积（pt²）
 HALF_STACK_MARGIN_TOP = 0.90          # 半栏双面板顶部边界，预留两行面板标题
 HALF_STACK_MARGIN_BOTTOM = 0.06       # 半栏双面板底部边界
-HALF_STACK_HSPACE = 0.52              # 半栏双面板上下安全间距
+HALF_STACK_HSPACE = 0.36              # 半栏多排图统一紧凑行距，仍保留标题/轴标签安全区
 MAX_LEGEND_HEIGHT_FRACTION = 0.36     # 图例高度最多占主图高度的比例
 LEGEND_HEIGHT_GROWTH = 1.15           # 图例过大时每轮增加的画布高度倍率
 LEGEND_HEIGHT_MAX_PASSES = 6          # 自动拉高画布的最大迭代次数
 LEGEND_DATA_PAD_FRACTION = 0.06       # 图例与数据最高点之间的最小纵向留白比例
 PAPER_SAVE_DPI = 600                  # 论文 PNG 的统一输出分辨率
+EXPORT_CONTENT_PAD_IN = 0.06          # 可见内容四周统一保留 0.06 inch 安全留白
 
 mpl.rcParams.update({
     "font.family": "sans-serif",
@@ -80,7 +91,7 @@ mpl.rcParams.update({
 
 PANEL_COL_RATIOS = [1, 1, 1]
 PANEL_WSPACE = 0.18
-PANEL_HSPACE = 0.38
+PANEL_HSPACE = 0.24                   # 整栏多排图统一紧凑行距，避免浪费纵向版面
 MARGIN_LEFT = 0.06
 MARGIN_RIGHT = 0.98
 ATLAS_MARGIN_TOP = 0.90
@@ -100,7 +111,7 @@ ATLAS_FIG_H = canonical_full_panel_width_inches() * (2 + PANEL_HSPACE) / (
 
 # 坐标轴标签使用 axes 坐标固定占位，不依赖刻度文字的实际宽度。
 # 例如 0–90 的两位数刻度与 0–100 的三位数刻度不会再推移 Y 轴标签。
-Y_AXIS_LABEL_X = -0.075
+Y_AXIS_LABEL_X = -0.09                # 比旧值增加标签—刻度间隔，并兼顾三列安全区
 Y_AXIS_LABEL_Y = 0.50
 
 # Lab 综合图：外层 3 个 bundle 等宽；色条只占用所属 bundle 的内部空间。
@@ -354,6 +365,100 @@ def apply_flexible_panel_box(ax: Axes, *, data_aspect_equal: bool = False) -> No
         ax.set_aspect("auto", adjustable="box")
 
 
+def _nice_axis_limits_and_ticks(
+    values,
+    *,
+    pad_fraction: float = 0.08,
+    target_tick_count: int = 6,
+) -> tuple[tuple[float, float], np.ndarray]:
+    """Return padded, rounded axis limits and tick positions for shared axes."""
+    arr = np.asarray(values, dtype=float)
+    arr = arr[np.isfinite(arr)]
+    if arr.size == 0:
+        raise ValueError("Cannot compute shared axis scale from empty/non-finite values.")
+    low = float(np.min(arr))
+    high = float(np.max(arr))
+    span = max(high - low, 1.0)
+    padded_low = low - span * pad_fraction
+    padded_high = high + span * pad_fraction
+    padded_span = max(padded_high - padded_low, 1.0)
+    raw_step = padded_span / max(target_tick_count - 1, 1)
+    exponent = np.floor(np.log10(raw_step))
+    base = 10.0 ** exponent
+    fraction = raw_step / base
+    if fraction <= 1.0:
+        nice_fraction = 1.0
+    elif fraction <= 2.0:
+        nice_fraction = 2.0
+    elif fraction <= 5.0:
+        nice_fraction = 5.0
+    else:
+        nice_fraction = 10.0
+    step = nice_fraction * base
+    limit_low = float(np.floor(padded_low / step) * step)
+    limit_high = float(np.ceil(padded_high / step) * step)
+    ticks = np.arange(limit_low, limit_high + step * 0.5, step)
+    return (limit_low, limit_high), ticks
+
+
+def validate_shared_xy_axis_scale(
+    axes: list[Axes] | tuple[Axes, ...],
+    *,
+    tolerance: float = 1e-9,
+) -> None:
+    """Ensure side-by-side panels use identical x/y limits and major ticks."""
+    if len(axes) < 2:
+        return
+    first = axes[0]
+    expected_xlim = np.asarray(first.get_xlim(), dtype=float)
+    expected_ylim = np.asarray(first.get_ylim(), dtype=float)
+    expected_xticks = np.asarray(first.get_xticks(), dtype=float)
+    expected_yticks = np.asarray(first.get_yticks(), dtype=float)
+    for index, ax in enumerate(axes[1:], start=2):
+        if not np.allclose(np.asarray(ax.get_xlim(), dtype=float), expected_xlim, atol=tolerance):
+            raise ValueError(f"Panel {index} x-axis limits are not aligned with panel 1.")
+        if not np.allclose(np.asarray(ax.get_ylim(), dtype=float), expected_ylim, atol=tolerance):
+            raise ValueError(f"Panel {index} y-axis limits are not aligned with panel 1.")
+        if not np.array_equal(np.asarray(ax.get_xticks(), dtype=float), expected_xticks):
+            raise ValueError(f"Panel {index} x-axis ticks are not aligned with panel 1.")
+        if not np.array_equal(np.asarray(ax.get_yticks(), dtype=float), expected_yticks):
+            raise ValueError(f"Panel {index} y-axis ticks are not aligned with panel 1.")
+
+
+def apply_shared_xy_axis_scale(
+    axes: list[Axes] | tuple[Axes, ...],
+    x_values,
+    y_values,
+    *,
+    pad_fraction: float = 0.08,
+    target_tick_count: int = 6,
+) -> tuple[tuple[float, float], tuple[float, float]]:
+    """Apply one shared XY scale to panels drawn in the same coordinate space.
+
+    Use this only when side-by-side panels encode the same x/y dimensions
+    (for example, CIELAB a* versus b* in multiple pigment-family panels).
+    """
+    x_limits, x_ticks = _nice_axis_limits_and_ticks(
+        x_values,
+        pad_fraction=pad_fraction,
+        target_tick_count=target_tick_count,
+    )
+    y_limits, y_ticks = _nice_axis_limits_and_ticks(
+        y_values,
+        pad_fraction=pad_fraction,
+        target_tick_count=target_tick_count,
+    )
+    for ax in axes:
+        ax.set_xlim(*x_limits)
+        ax.set_ylim(*y_limits)
+        ax.xaxis.set_major_locator(FixedLocator(x_ticks))
+        ax.xaxis.set_major_formatter(FixedFormatter([f"{tick:g}" for tick in x_ticks]))
+        ax.yaxis.set_major_locator(FixedLocator(y_ticks))
+        ax.yaxis.set_major_formatter(FixedFormatter([f"{tick:g}" for tick in y_ticks]))
+    validate_shared_xy_axis_scale(axes)
+    return x_limits, y_limits
+
+
 def apply_fixed_y_label_position(
     ax: Axes,
     *,
@@ -379,20 +484,86 @@ def apply_axis_typography(ax: Axes) -> None:
     ax.xaxis.labelpad = AXIS_LABEL_PAD_X
 
 
-def apply_legend_typography(ax: Axes) -> None:
-    """Style an existing axes legend with the shared legend size."""
+def _style_legend_artist(legend, *, framed: bool) -> None:
+    """Apply the shared typography, spacing, and frame style to a legend."""
+    if legend is None:
+        return
+    legend.set_frame_on(framed)
+    legend.handlelength = LEGEND_HANDLE_LENGTH
+    legend.handletextpad = LEGEND_HANDLE_TEXT_PAD
+    legend.columnspacing = LEGEND_COLUMN_SPACING
+    legend.labelspacing = LEGEND_LABEL_SPACING
+    legend.borderpad = LEGEND_BORDER_PAD
+    frame = legend.get_frame()
+    frame.set_facecolor("white")
+    frame.set_edgecolor(LEGEND_FRAME_EDGE_COLOR)
+    frame.set_linewidth(LEGEND_FRAME_LINEWIDTH)
+    frame.set_alpha(LEGEND_FRAME_ALPHA if framed else 0.0)
+    for text_artist in legend.get_texts():
+        text_artist.set_fontfamily(FONT_FAMILY)
+        text_artist.set_fontsize(FONT_SIZE_LEGEND)
+        text_artist.set_fontweight("normal")
+
+
+def apply_legend_typography(
+    ax: Axes, *, loc: str | None = LEGEND_AXES_LOCATION,
+) -> None:
+    """Style an axes legend and keep it inside the least-obstructive slot.
+
+    Pass ``loc=None`` only when a specific plot has a documented reason to retain
+    a nonstandard location.
+    """
     legend = ax.get_legend()
     if legend is None:
         return
-    for text_artist in legend.get_texts():
-        text_artist.set_fontsize(FONT_SIZE_LEGEND)
+    if loc is not None:
+        legend.set_loc(loc)
+    _style_legend_artist(legend, framed=True)
+
+
+def add_axes_legend(ax: Axes, *, handles=None, labels=None, ncol: int = 1, **kwargs):
+    """Create a standard framed legend automatically placed inside the axes."""
+    defaults = {
+        "loc": LEGEND_AXES_LOCATION,
+        "ncol": ncol,
+        "frameon": True,
+        "framealpha": LEGEND_FRAME_ALPHA,
+        "fancybox": False,
+        "fontsize": FONT_SIZE_LEGEND,
+        "handlelength": LEGEND_HANDLE_LENGTH,
+        "handletextpad": LEGEND_HANDLE_TEXT_PAD,
+        "columnspacing": LEGEND_COLUMN_SPACING,
+        "labelspacing": LEGEND_LABEL_SPACING,
+        "borderpad": LEGEND_BORDER_PAD,
+    }
+    defaults.update(kwargs)
+    if handles is None:
+        legend = ax.legend(**defaults)
+    elif labels is None:
+        legend = ax.legend(handles=handles, **defaults)
+    else:
+        legend = ax.legend(handles=handles, labels=labels, **defaults)
+    _style_legend_artist(legend, framed=True)
+    return legend
 
 
 def apply_colorbar_typography(cbar) -> None:
-    """Apply shared label and tick sizes to a Matplotlib colorbar."""
+    """Apply shared vertical-colorbar typography and side assignments.
+
+    The paper convention is fixed: label on the left, tick marks and tick text
+    on the right.  Reapply it after every ``set_label`` call so Matplotlib
+    defaults cannot move both into the same slot.
+    """
+    cbar.ax.yaxis.set_label_position("left")
+    cbar.ax.yaxis.set_ticks_position("right")
     cbar.ax.yaxis.label.set_fontsize(FONT_SIZE_COLORBAR_LABEL)
     cbar.ax.yaxis.label.set_fontweight("normal")
-    cbar.ax.tick_params(axis="y", labelsize=FONT_SIZE_COLORBAR_TICK)
+    cbar.ax.tick_params(
+        axis="y",
+        labelsize=FONT_SIZE_COLORBAR_TICK,
+        labelleft=False,
+        labelright=True,
+    )
 
 
 def add_figure_suptitle(fig: Figure, text: str, *, y: float = 0.98, **kwargs) -> Text:
@@ -608,10 +779,25 @@ def validate_text_within_canvas(fig: Figure, *, tolerance_px: float = 1.0) -> No
 
 
 def save_svg_png(fig: Figure, svg_path, png_path, *, dpi: int = PAPER_SAVE_DPI) -> None:
-    """Validate and save the standard SVG/PNG pair without tight-bbox recropping."""
+    """Save SVG/PNG cropped to visible content with a fixed four-side pad."""
     validate_english_figure(fig)
     validate_text_within_canvas(fig)
-    save_kwargs = {"facecolor": "white", "edgecolor": "none"}
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    tight = fig.get_tightbbox(renderer)
+    crop_left = max(0.0, float(tight.x0) - EXPORT_CONTENT_PAD_IN)
+    crop_right = min(float(fig.get_figwidth()), float(tight.x1) + EXPORT_CONTENT_PAD_IN)
+    crop_bottom = max(0.0, float(tight.y0) - EXPORT_CONTENT_PAD_IN)
+    crop_top = min(float(fig.get_figheight()), float(tight.y1) + EXPORT_CONTENT_PAD_IN)
+    content_bbox = Bbox.from_extents(
+        crop_left, crop_bottom, crop_right, crop_top,
+    )
+    save_kwargs = {
+        "facecolor": "white",
+        "edgecolor": "none",
+        "bbox_inches": content_bbox,
+        "pad_inches": 0,
+    }
     fig.savefig(svg_path, format="svg", **save_kwargs)
     fig.savefig(png_path, format="png", dpi=dpi, **save_kwargs)
 
