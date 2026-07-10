@@ -10,7 +10,7 @@ __pycache__/
 build/
 dist/
 
-outputs/
+outputs/trying
 
 .venv/
 venv/

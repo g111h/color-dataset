@@ -8,7 +8,7 @@ import numpy as np
 import torch
 
 from .features import PigmentFeatureEncoder, StandardScaler
-from .model import SymmetricMixNet
+from .model import ConcatMixMLP, DeltaSymmetricMixNet, ResidualSymmetricMixNet, SpectrumConcatMLP, SymmetricMixNet
 from .spectrum_lab import reflectance_to_lab, resample_spectrum_for_lab
 
 
@@ -55,10 +55,57 @@ def predict_lab(
         else None
     )
     config = dict(ckpt["model_config"])
-    if "head_type" not in config and any(key.startswith("head.") for key in ckpt["model_state"]):
-        config["head_type"] = "single"
-    config.setdefault("pigment_encoder_type", "flat")
-    model = SymmetricMixNet(**config)
+    model_type = config.pop("model", "symmetric")
+    config.pop("lab_target_mode", None)
+    config.pop("loss_fn", None)
+    config.pop("huber_beta", None)
+    config.pop("spectrum_feature_mode", None)
+    config.pop("delta_e_loss_weight", None)
+    config.pop("drop_input_features", None)
+    if model_type == "concat-mlp":
+        model = ConcatMixMLP(
+            numeric_dim=config["numeric_dim"],
+            pair_hidden_dim=config.get("pair_hidden_dim", 128),
+            dropout=config.get("dropout", 0.05),
+            output_dim=config.get("output_dim", 3),
+        )
+    elif model_type == "spectrum-concat-mlp":
+        model = SpectrumConcatMLP(
+            spectrum_dim=config["spectrum_dim"],
+            pair_hidden_dim=config.get("pair_hidden_dim", 128),
+            dropout=config.get("dropout", 0.05),
+            output_dim=config.get("output_dim"),
+        )
+    elif model_type == "residual-symmetric":
+        model = ResidualSymmetricMixNet(
+            numeric_dim=config["numeric_dim"],
+            pigment_hidden_dim=config.get("pigment_hidden_dim", 64),
+            pigment_output_dim=config.get("pigment_output_dim", 64),
+            pair_hidden_dim=config.get("pair_hidden_dim", 128),
+            dropout=config.get("dropout", 0.05),
+            output_dim=config.get("output_dim", 3),
+            head_type=config.get("head_type", "split"),
+            residual_blocks=config.get("residual_blocks", 2),
+        )
+    elif model_type == "delta-symmetric":
+        model = DeltaSymmetricMixNet(
+            numeric_dim=config["numeric_dim"],
+            pigment_hidden_dim=config.get("pigment_hidden_dim", 64),
+            pigment_output_dim=config.get("pigment_output_dim", 64),
+            pair_hidden_dim=config.get("pair_hidden_dim", 128),
+            dropout=config.get("dropout", 0.05),
+            output_dim=config.get("output_dim", 3),
+            encoder_type=config.get("pigment_encoder_type", "flat"),
+            metadata_dim=config.get("metadata_dim"),
+            spectrum_dim=config.get("spectrum_dim", 0),
+        )
+    else:
+        if "head_type" not in config and any(key.startswith("head.") for key in ckpt["model_state"]):
+            config["head_type"] = "single"
+        config.setdefault("pigment_encoder_type", "flat")
+        config.pop("residual_blocks", None)
+        config.pop("drop_input_features", None)
+        model = SymmetricMixNet(**config)
     model.load_state_dict(ckpt["model_state"])
 
     dev = torch.device(device if device else ("cuda" if torch.cuda.is_available() else "cpu"))

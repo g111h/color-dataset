@@ -1,0 +1,10 @@
+{
+  "input_csv": "outputs/aaa_final/generated_interpolated_mix_table_simple.csv",
+  "output_csv": "outputs/aaa_final/generated_interpolated_mix_table_delta_e_lt5_pairs.csv",
+  "threshold": 5.0,
+  "rows": 5460,
+  "candidate_unordered_pairs": 14903070,
+  "matching_pairs": 110155,
+  "min_delta_e76": 0.022558,
+  "max_delta_e76": 4.999998
+}

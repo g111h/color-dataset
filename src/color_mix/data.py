@@ -275,6 +275,8 @@ def build_feature_encoder(
     spectrum_min: float | None = None,
     spectrum_max: float | None = None,
     spectrum_step: float | None = 1.0,
+    drop_input_features: list[str] | None = None,
+    spectrum_feature_mode: str = "reflectance",
 ) -> PigmentFeatureEncoder:
     metadata = load_rules(rules_csv)
     all_records: list[MixRecord] = []
@@ -324,6 +326,8 @@ def build_feature_encoder(
         use_legacy_pigment_id=use_legacy_pigment_id,
         use_spectrum=use_spectrum,
         use_lab_features=use_lab_features,
+        drop_input_features=drop_input_features,
+        spectrum_feature_mode=spectrum_feature_mode,
     )
     encoder.fit_numeric_scaler(used_codes)
     return encoder
@@ -374,12 +378,16 @@ class MixDataset(Dataset[dict[str, torch.Tensor]]):
         target_scaler: StandardScaler,
         target_spectrum_scaler: StandardScaler | None = None,
         augment_swap: bool = False,
+        lab_target_mode: str = "direct",
     ) -> None:
+        if lab_target_mode not in {"direct", "residual-mean"}:
+            raise ValueError(f"Unsupported lab_target_mode: {lab_target_mode!r}")
         self.records = records
         self.encoder = encoder
         self.target_scaler = target_scaler
         self.target_spectrum_scaler = target_spectrum_scaler
         self.augment_swap = augment_swap
+        self.lab_target_mode = lab_target_mode
 
     def __len__(self) -> int:
         return len(self.records) * (2 if self.augment_swap else 1)
@@ -390,10 +398,16 @@ class MixDataset(Dataset[dict[str, torch.Tensor]]):
         code_a, code_b = (rec.color_b, rec.color_a) if swapped else (rec.color_a, rec.color_b)
         feat_a = self.encoder.encode_one(code_a)
         feat_b = self.encoder.encode_one(code_b)
-        target = self.target_scaler.transform(rec.target_lab)
+        lab_a = np.asarray(self.encoder.lab_by_code[code_a], dtype=np.float32)
+        lab_b = np.asarray(self.encoder.lab_by_code[code_b], dtype=np.float32)
+        baseline_lab = (lab_a + lab_b) * 0.5
+        target_raw = rec.target_lab - baseline_lab if self.lab_target_mode == "residual-mean" else rec.target_lab
+        target = self.target_scaler.transform(target_raw)
         item = {
             "numeric": torch.tensor(np.stack([feat_a["numeric"], feat_b["numeric"]]), dtype=torch.float32),
             "target": torch.tensor(target, dtype=torch.float32),
+            "target_lab": torch.tensor(rec.target_lab, dtype=torch.float32),
+            "baseline_lab": torch.tensor(baseline_lab, dtype=torch.float32),
         }
         if self.target_spectrum_scaler is not None:
             if rec.target_spectrum is None:
@@ -412,6 +426,7 @@ def make_loader(
     target_spectrum_scaler: StandardScaler | None = None,
     augment_swap: bool = False,
     num_workers: int = 0,
+    lab_target_mode: str = "direct",
 ) -> DataLoader:
     dataset = MixDataset(
         records,
@@ -419,5 +434,6 @@ def make_loader(
         target_scaler=target_scaler,
         target_spectrum_scaler=target_spectrum_scaler,
         augment_swap=augment_swap,
+        lab_target_mode=lab_target_mode,
     )
     return DataLoader(dataset, batch_size=batch_size, shuffle=shuffle, num_workers=num_workers)
