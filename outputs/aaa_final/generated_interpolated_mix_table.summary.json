@@ -1,0 +1,195 @@
+{
+  "output_csv": "outputs/aaa_final/generated_interpolated_mix_table.csv",
+  "checkpoint": "outputs/aaa_final/best.pt",
+  "lab_csv": "data/Lab训练总表.csv",
+  "pigment_points": 104,
+  "rows": 5460,
+  "training_table_rows": 626,
+  "model_prediction_rows": 4834,
+  "ordered": false,
+  "color_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C11",
+    "C12"
+  ],
+  "generation_rules": {
+    "C1-C7": "mesh integer interpolation between each color ID's min and max mesh",
+    "C8-C10": "dilution interpolation at 0.02,0.03,0.04,0.05,0.06,0.07,0.08",
+    "C11-C12": "formula-ratio interpolation at 20/80 through 80/20 in 10% steps"
+  },
+  "parameter_ranges": {
+    "C1": {
+      "axis": "mesh",
+      "values": [
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        14.0
+      ]
+    },
+    "C2": {
+      "axis": "mesh",
+      "values": [
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        13.0
+      ]
+    },
+    "C3": {
+      "axis": "mesh",
+      "values": [
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0
+      ]
+    },
+    "C4": {
+      "axis": "mesh",
+      "values": [
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0
+      ]
+    },
+    "C5": {
+      "axis": "mesh",
+      "values": [
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        13.0
+      ]
+    },
+    "C6": {
+      "axis": "mesh",
+      "values": [
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        13.0
+      ]
+    },
+    "C7": {
+      "axis": "mesh",
+      "values": [
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        13.0
+      ]
+    },
+    "C8": {
+      "axis": "dilution",
+      "values": [
+        0.02,
+        0.03,
+        0.04,
+        0.05,
+        0.06,
+        0.07,
+        0.08
+      ]
+    },
+    "C9": {
+      "axis": "dilution",
+      "values": [
+        0.02,
+        0.03,
+        0.04,
+        0.05,
+        0.06,
+        0.07,
+        0.08
+      ]
+    },
+    "C10": {
+      "axis": "dilution",
+      "values": [
+        0.02,
+        0.03,
+        0.04,
+        0.05,
+        0.06,
+        0.07,
+        0.08
+      ]
+    },
+    "C11": {
+      "axis": "ratio",
+      "values": [
+        20.0,
+        30.0,
+        40.0,
+        50.0,
+        60.0,
+        70.0,
+        80.0
+      ]
+    },
+    "C12": {
+      "axis": "ratio",
+      "values": [
+        20.0,
+        30.0,
+        40.0,
+        50.0,
+        60.0,
+        70.0,
+        80.0
+      ]
+    }
+  }
+}

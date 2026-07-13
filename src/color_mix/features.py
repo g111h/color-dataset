@@ -19,6 +19,34 @@ def parse_code(code: str) -> tuple[int, float]:
     return int(match.group("base")), float(match.group("kind"))
 
 
+def parse_pigment_formula(value: Any) -> dict[str, float]:
+    """Parse a formula such as 曙红20%+花青80% into normalized weights."""
+    if value is None or (isinstance(value, float) and np.isnan(value)):
+        raise ValueError("Pigment formula is empty")
+    text = str(value).strip()
+    if not text:
+        raise ValueError("Pigment formula is empty")
+
+    composition: dict[str, float] = {}
+    for raw_term in re.split(r"[+＋]", text):
+        match = re.fullmatch(
+            r"[ ]*(?P<name>.+?)[ ]*(?P<percent>[0-9]+(?:[.][0-9]+)?)[ ]*[%％][ ]*",
+            raw_term,
+        )
+        if not match:
+            raise ValueError(f"Invalid pigment formula term {raw_term!r} in {text!r}")
+        name = match.group("name").strip()
+        weight = float(match.group("percent")) / 100.0
+        composition[name] = composition.get(name, 0.0) + weight
+
+    total = sum(composition.values())
+    if not np.isclose(total, 1.0, atol=1e-6):
+        raise ValueError(
+            f"Pigment formula percentages must sum to 100%, got {total * 100:g}% in {text!r}"
+        )
+    return composition
+
+
 def pigment_property(category: str) -> float:
     """Encode pigment material property as requested: plant=1, mineral=0."""
     text = str(category)
@@ -27,6 +55,16 @@ def pigment_property(category: str) -> float:
     if "矿物" in text:
         return 0.0
     return 0.0
+
+
+SPECTRUM_FEATURE_MODES = {"reflectance", "km", "reflectance-km"}
+
+
+def reflectance_percent_to_kubelka_munk(reflectance_percent: np.ndarray, epsilon: float = 1e-4) -> np.ndarray:
+    """Convert percent reflectance to Kubelka-Munk K/S values."""
+    reflectance = np.asarray(reflectance_percent, dtype=np.float32) / 100.0
+    reflectance = np.clip(reflectance, epsilon, None)
+    return np.square(1.0 - reflectance) / (2.0 * reflectance)
 
 
 def parse_color_json(value: Any) -> dict[str, Any]:
@@ -106,8 +144,10 @@ class StandardScaler:
 class PigmentFeatureEncoder:
     """Encode each pigment as Lab/metadata numeric features plus reflectance spectrum."""
 
-    continuous_feature_names = ["L", "a", "b", "mesh", "dilution", "pigment_property"]
+    lab_feature_names = ["L", "a", "b"]
+    non_lab_continuous_feature_names = ["mesh", "dilution", "pigment_property"]
     legacy_base_feature_names = ["L", "a", "b", "mesh", "dilution", "pigment_id", "pigment_property"]
+    legacy_no_lab_base_feature_names = ["mesh", "dilution", "pigment_id", "pigment_property"]
 
     def __init__(
         self,
@@ -117,9 +157,24 @@ class PigmentFeatureEncoder:
         spectrum_wavelengths: list[float],
         numeric_scaler: StandardScaler | None = None,
         pigment_base_ids: list[int] | None = None,
+        pigment_component_names: list[str] | None = None,
         use_legacy_pigment_id: bool = False,
         use_spectrum: bool = True,
+        use_lab_features: bool = True,
+        drop_input_features: list[str] | None = None,
+        spectrum_feature_mode: str = "reflectance",
     ) -> None:
+        if spectrum_feature_mode not in SPECTRUM_FEATURE_MODES:
+            raise ValueError(
+                f"spectrum_feature_mode must be one of {sorted(SPECTRUM_FEATURE_MODES)}, "
+                f"got {spectrum_feature_mode!r}"
+            )
+        self.spectrum_feature_mode = spectrum_feature_mode
+        valid_drop_features = set(self.non_lab_continuous_feature_names)
+        self.drop_input_features = sorted(set(drop_input_features or []))
+        unknown_drop_features = set(self.drop_input_features) - valid_drop_features
+        if unknown_drop_features:
+            raise ValueError(f"Unsupported drop_input_features: {sorted(unknown_drop_features)}")
         self.metadata_by_code = metadata_by_code
         self.lab_by_code = lab_by_code
         self.spectrum_by_code = spectrum_by_code
@@ -127,26 +182,83 @@ class PigmentFeatureEncoder:
         self.numeric_scaler = numeric_scaler
         self.use_legacy_pigment_id = use_legacy_pigment_id
         self.use_spectrum = use_spectrum
-        self.pigment_base_ids = pigment_base_ids or self._derive_pigment_base_ids()
+        self.use_lab_features = use_lab_features
+        if pigment_base_ids is not None and pigment_component_names is not None:
+            raise ValueError("Specify either pigment_base_ids or pigment_component_names, not both")
+        if self.use_legacy_pigment_id:
+            self.pigment_base_ids = pigment_base_ids or self._derive_pigment_base_ids()
+            self.pigment_component_names: list[str] = []
+        elif pigment_component_names is not None:
+            self.pigment_base_ids = []
+            self.pigment_component_names = list(pigment_component_names)
+        elif pigment_base_ids is not None:
+            # Backward-compatible C-number one-hot mode for old checkpoints.
+            self.pigment_base_ids = list(pigment_base_ids)
+            self.pigment_component_names = []
+        else:
+            # Default training uses the original C-number one-hot encoding.
+            self.pigment_base_ids = self._derive_pigment_base_ids()
+            self.pigment_component_names = []
         self._pigment_base_to_index = {base_id: idx for idx, base_id in enumerate(self.pigment_base_ids)}
+        self._pigment_component_to_index = {
+            name: idx for idx, name in enumerate(self.pigment_component_names)
+        }
+
+    @property
+    def metadata_feature_names(self) -> list[str]:
+        return [
+            name
+            for name in self.non_lab_continuous_feature_names
+            if name not in self.drop_input_features
+        ]
+
+    @property
+    def continuous_feature_names(self) -> list[str]:
+        if self.use_lab_features:
+            return self.lab_feature_names + self.metadata_feature_names
+        return self.metadata_feature_names
 
     @property
     def pigment_feature_names(self) -> list[str]:
         if self.use_legacy_pigment_id:
             return ["pigment_id"]
+        if self.pigment_component_names:
+            return [f"pigment_{name}" for name in self.pigment_component_names]
         return [f"pigment_C{base_id}" for base_id in self.pigment_base_ids]
+
+    @property
+    def pigment_id_dim(self) -> int:
+        if self.use_legacy_pigment_id:
+            return 1
+        return len(self.pigment_component_names) or len(self.pigment_base_ids)
 
     @property
     def base_feature_names(self) -> list[str]:
         if self.use_legacy_pigment_id:
-            return self.legacy_base_feature_names
+            return self.legacy_base_feature_names if self.use_lab_features else self.legacy_no_lab_base_feature_names
         return self.continuous_feature_names + self.pigment_feature_names
+
+    @property
+    def spectrum_feature_names(self) -> list[str]:
+        if not self.use_spectrum:
+            return []
+        reflectance_names = [f"reflectance_{w:g}nm" for w in self.spectrum_wavelengths]
+        km_names = [f"km_{w:g}nm" for w in self.spectrum_wavelengths]
+        if self.spectrum_feature_mode == "reflectance":
+            return reflectance_names
+        if self.spectrum_feature_mode == "km":
+            return km_names
+        return reflectance_names + km_names
+
+    @property
+    def spectrum_feature_dim(self) -> int:
+        return len(self.spectrum_feature_names)
 
     @property
     def feature_names(self) -> list[str]:
         if not self.use_spectrum:
             return self.base_feature_names
-        return self.base_feature_names + [f"reflectance_{w:g}nm" for w in self.spectrum_wavelengths]
+        return self.base_feature_names + self.spectrum_feature_names
 
     @property
     def numeric_dim(self) -> int:
@@ -157,15 +269,24 @@ class PigmentFeatureEncoder:
         if self.use_legacy_pigment_id:
             return np.ones(self.numeric_dim, dtype=bool)
         mask = [True] * len(self.continuous_feature_names)
-        mask.extend([False] * len(self.pigment_base_ids))
+        mask.extend([False] * self.pigment_id_dim)
         if self.use_spectrum:
-            mask.extend([True] * len(self.spectrum_wavelengths))
+            mask.extend([True] * self.spectrum_feature_dim)
         return np.asarray(mask, dtype=bool)
 
     def fit_numeric_scaler(self, codes: list[str] | None = None) -> None:
         codes = codes or sorted(self.metadata_by_code)
         values = [self.raw_numeric_features(code) for code in codes]
         self.numeric_scaler = StandardScaler.fit(np.stack(values, axis=0), scale_mask=self.feature_scale_mask)
+
+    def transform_spectrum_features(self, spectrum_percent: np.ndarray) -> np.ndarray:
+        reflectance = np.asarray(spectrum_percent, dtype=np.float32)
+        km = reflectance_percent_to_kubelka_munk(reflectance)
+        if self.spectrum_feature_mode == "reflectance":
+            return reflectance
+        if self.spectrum_feature_mode == "km":
+            return km.astype(np.float32)
+        return np.concatenate([reflectance, km.astype(np.float32)], axis=0)
 
     def raw_numeric_features(
         self,
@@ -175,26 +296,41 @@ class PigmentFeatureEncoder:
     ) -> np.ndarray:
         meta = self.metadata_by_code[code]
         lab = np.asarray(lab_override if lab_override is not None else self.lab_by_code[code], dtype=np.float32)
-        mesh = float(meta.get("目数", 0.0))
-        dilution = float(meta.get("稀释度", 0.0))
+        metadata_values = {
+            "mesh": float(meta.get("目数", 0.0)),
+            "dilution": float(meta.get("稀释度", 0.0)),
+            "pigment_property": pigment_property(meta.get("颜料类别", "")),
+        }
         pigment_id, _ = parse_code(code)
-        material = pigment_property(meta.get("颜料类别", ""))
+        metadata_features = [metadata_values[name] for name in self.metadata_feature_names]
         if self.use_legacy_pigment_id:
-            base = np.asarray([lab[0], lab[1], lab[2], mesh, dilution, pigment_id, material], dtype=np.float32)
+            legacy_features = []
+            if self.use_lab_features:
+                legacy_features.extend([lab[0], lab[1], lab[2]])
+            legacy_features.extend(metadata_features)
+            legacy_features.append(pigment_id)
+            base = np.asarray(legacy_features, dtype=np.float32)
         else:
-            one_hot = np.zeros(len(self.pigment_base_ids), dtype=np.float32)
-            try:
-                one_hot[self._pigment_base_to_index[pigment_id]] = 1.0
-            except KeyError as exc:
-                raise KeyError(f"Pigment base C{pigment_id} is missing from pigment_base_ids") from exc
-            continuous = np.asarray([lab[0], lab[1], lab[2], mesh, dilution, material], dtype=np.float32)
-            base = np.concatenate([continuous, one_hot], axis=0)
+            if self.pigment_component_names:
+                pigment_features = self._formula_composition_features(code)
+            else:
+                pigment_features = np.zeros(len(self.pigment_base_ids), dtype=np.float32)
+                try:
+                    pigment_features[self._pigment_base_to_index[pigment_id]] = 1.0
+                except KeyError as exc:
+                    raise KeyError(f"Pigment base C{pigment_id} is missing from pigment_base_ids") from exc
+            continuous_features = []
+            if self.use_lab_features:
+                continuous_features.extend([lab[0], lab[1], lab[2]])
+            continuous_features.extend(metadata_features)
+            continuous = np.asarray(continuous_features, dtype=np.float32)
+            base = np.concatenate([continuous, pigment_features], axis=0)
         if not self.use_spectrum:
             return base
         spectrum = np.asarray(
             spectrum_override if spectrum_override is not None else self.spectrum_by_code[code], dtype=np.float32
         )
-        return np.concatenate([base, spectrum.astype(np.float32)], axis=0)
+        return np.concatenate([base, self.transform_spectrum_features(spectrum)], axis=0)
 
     def encode_one(
         self,
@@ -227,8 +363,16 @@ class PigmentFeatureEncoder:
             "spectrum_by_code": {code: np.asarray(spec).tolist() for code, spec in self.spectrum_by_code.items()},
             "spectrum_wavelengths": self.spectrum_wavelengths,
             "pigment_base_ids": self.pigment_base_ids,
+            **(
+                {"pigment_component_names": self.pigment_component_names}
+                if self.pigment_component_names
+                else {}
+            ),
             "use_legacy_pigment_id": self.use_legacy_pigment_id,
             "use_spectrum": self.use_spectrum,
+            "use_lab_features": self.use_lab_features,
+            "drop_input_features": self.drop_input_features,
+            "spectrum_feature_mode": self.spectrum_feature_mode,
             "numeric_scaler": self.numeric_scaler.to_dict(),
             "feature_names": self.feature_names,
         }
@@ -251,9 +395,17 @@ class PigmentFeatureEncoder:
             spectrum_by_code={k: np.asarray(v, dtype=np.float32) for k, v in payload["spectrum_by_code"].items()},
             spectrum_wavelengths=[float(v) for v in payload["spectrum_wavelengths"]],
             numeric_scaler=StandardScaler.from_dict(payload["numeric_scaler"]),
-            pigment_base_ids=[int(v) for v in payload.get("pigment_base_ids", [])] or None,
+            pigment_base_ids=(
+                None
+                if payload.get("pigment_component_names")
+                else [int(v) for v in payload.get("pigment_base_ids", [])] or None
+            ),
+            pigment_component_names=[str(v) for v in payload.get("pigment_component_names", [])] or None,
             use_legacy_pigment_id=bool(use_legacy_pigment_id),
             use_spectrum=bool(use_spectrum),
+            use_lab_features=bool(payload.get("use_lab_features", True)),
+            drop_input_features=list(payload.get("drop_input_features", [])),
+            spectrum_feature_mode=str(payload.get("spectrum_feature_mode", _infer_spectrum_feature_mode(feature_names))),
         )
 
     def _derive_pigment_base_ids(self) -> list[int]:
@@ -265,6 +417,53 @@ class PigmentFeatureEncoder:
                 continue
             base_ids.add(base_id)
         return sorted(base_ids)
+
+    def _derive_pigment_component_names(self) -> list[str]:
+        """Order base ingredients by C number, then append ingredients first seen in blends."""
+        components: list[str] = []
+        sortable_codes: list[tuple[int, float, str]] = []
+        for code in self.metadata_by_code:
+            try:
+                base_id, kind_id = parse_code(code)
+            except ValueError:
+                continue
+            sortable_codes.append((base_id, kind_id, code))
+
+        for _, _, code in sorted(sortable_codes):
+            formula = self.metadata_by_code[code].get("颜料配方")
+            for name in parse_pigment_formula(formula):
+                if name not in components:
+                    components.append(name)
+        if not components:
+            raise ValueError("No pigment components could be derived from 颜料配方")
+
+        # Keep the user-defined composite basis at the end: 曙红, then 花青.
+        composite_tail = [name for name in ("曙红", "花青") if name in components]
+        components = [name for name in components if name not in composite_tail] + composite_tail
+        return components
+
+    def _formula_composition_features(self, code: str) -> np.ndarray:
+        composition = parse_pigment_formula(self.metadata_by_code[code].get("颜料配方"))
+        features = np.zeros(len(self.pigment_component_names), dtype=np.float32)
+        for name, weight in composition.items():
+            try:
+                features[self._pigment_component_to_index[name]] = weight
+            except KeyError as exc:
+                raise KeyError(
+                    f"Pigment component {name!r} for {code!r} is missing from pigment_component_names"
+                ) from exc
+        return features
+
+
+def _infer_spectrum_feature_mode(feature_names: list[Any]) -> str:
+    names = [str(name) for name in feature_names]
+    has_reflectance = any(name.startswith("reflectance_") for name in names)
+    has_km = any(name.startswith("km_") for name in names)
+    if has_reflectance and has_km:
+        return "reflectance-km"
+    if has_km:
+        return "km"
+    return "reflectance"
 
 
 def _json_safe(value: Any) -> Any:
