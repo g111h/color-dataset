@@ -42,8 +42,10 @@ PROJECT_ROOT = CURRENT_DIR.parent
 
 DATA_ANALYSIS_DIR = PROJECT_ROOT / "data_analysis"
 DATA_IMAGE_DIR = PROJECT_ROOT / "data_image"
+DATA_DESIGN_DIR = PROJECT_ROOT / "data_design"
 DATA_ANALYSIS_DIR.mkdir(parents=True, exist_ok=True)
 DATA_IMAGE_DIR.mkdir(parents=True, exist_ok=True)
+DATA_DESIGN_DIR.mkdir(parents=True, exist_ok=True)
 
 INPUT_FILE = DATA_ANALYSIS_DIR / "Lab基底总表.csv"
 
@@ -51,7 +53,7 @@ SPECTRUM_STATS_FILE = DATA_ANALYSIS_DIR / "method_silk_substrate_spectral_consis
 DELTA_E_DETAIL_FILE = DATA_ANALYSIS_DIR / "method_silk_substrate_pairwise_delta_e_details.csv"
 DELTA_E_STATS_FILE = DATA_ANALYSIS_DIR / "method_silk_substrate_pairwise_delta_e_summary.csv"
 
-COMBINED_FIG_SVG = DATA_IMAGE_DIR / "method_silk_substrate_consistency.svg"
+COMBINED_FIG_SVG = DATA_DESIGN_DIR / "method_silk_substrate_consistency.svg"
 COMBINED_FIG_PNG = DATA_IMAGE_DIR / "method_silk_substrate_consistency.png"
 
 SPECTRUM_WAVELENGTHS = list(range(380, 781))

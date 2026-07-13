@@ -26,10 +26,11 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
 ANALYSIS_DIR = ROOT / "data_analysis"
 IMAGE_DIR = ROOT / "data_image"
+DESIGN_DIR = ROOT / "data_design"
 LAB_FILE = DATA_DIR / "Lab训练总表.csv"
 RULE_FILE = DATA_DIR / "编号规则.csv"
 OUTPUT_CSV = ANALYSIS_DIR / "analysis_representative_reflectance_evidence_stats.csv"
-OUTPUT_SVG = IMAGE_DIR / "analysis_representative_reflectance_evidence.svg"
+OUTPUT_SVG = DESIGN_DIR / "analysis_representative_reflectance_evidence.svg"
 OUTPUT_PNG = IMAGE_DIR / "analysis_representative_reflectance_evidence.png"
 
 WAVELENGTHS = np.arange(380, 781)
@@ -131,6 +132,7 @@ def evidence_text(group: str, spectra: np.ndarray) -> tuple[str, dict]:
 def main() -> None:
     ANALYSIS_DIR.mkdir(parents=True, exist_ok=True)
     IMAGE_DIR.mkdir(parents=True, exist_ok=True)
+    DESIGN_DIR.mkdir(parents=True, exist_ok=True)
     df, spectra = load_data()
     fig, axes = make_full_width_three_panel_figure()
     evidence_rows = []

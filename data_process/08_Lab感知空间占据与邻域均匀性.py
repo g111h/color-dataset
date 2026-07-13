@@ -50,9 +50,11 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJECT_ROOT / "data"
 DATA_ANALYSIS_DIR = PROJECT_ROOT / "data_analysis"
 DATA_IMAGE_DIR = PROJECT_ROOT / "data_image"
+DATA_DESIGN_DIR = PROJECT_ROOT / "data_design"
 
 DATA_ANALYSIS_DIR.mkdir(parents=True, exist_ok=True)
 DATA_IMAGE_DIR.mkdir(parents=True, exist_ok=True)
+DATA_DESIGN_DIR.mkdir(parents=True, exist_ok=True)
 
 LAB_TABLE = DATA_DIR / "Lab训练总表.csv"
 OUTPUT_STATS = DATA_ANALYSIS_DIR / "dataset_lab_coverage_spacing_connectivity_stats.csv"
@@ -366,7 +368,7 @@ def prepare_display_density(
 
 def save_combined_figure(fig: plt.Figure) -> None:
     """按统一模板保存，并仅压缩上下多余画布。"""
-    svg_path = DATA_IMAGE_DIR / f"{OUTPUT_STEM}.svg"
+    svg_path = DATA_DESIGN_DIR / f"{OUTPUT_STEM}.svg"
     png_path = DATA_IMAGE_DIR / f"{OUTPUT_STEM}.png"
     save_svg_png(fig, svg_path, png_path, dpi=SAVE_DPI)
     print(f"  已保存: {svg_path}")
@@ -377,7 +379,7 @@ KDE_CBAR_DISPLAY_SCALE = 1e4  # 综合图 colorbar 刻度显示为原始值 ×10
 
 
 def _kde_cbar_tick_scaled(value: float, _pos: int) -> str:
-    return f"{value * KDE_CBAR_DISPLAY_SCALE:.4f}"
+    return f"{value * KDE_CBAR_DISPLAY_SCALE:.2f}"
 
 
 def style_kde_colorbar(cbar, *, compact: bool = False) -> None:
@@ -531,6 +533,38 @@ def draw_connectivity_curve_on_ax(
         zorder=3,
     )
     ax.fill_between(thresholds, ratios, 0, color="#DEEBF7", alpha=0.65, zorder=1)
+    if 5 in set(thresholds.astype(int)):
+        ratio_at_5 = float(connectivity.loc[
+            connectivity["threshold_de00"] == 5,
+            "largest_component_ratio",
+        ].iloc[0])
+        ax.axvline(5, color="#08306B", linestyle="--", linewidth=1.2, alpha=0.55, zorder=2)
+        ax.scatter(
+            [5], [ratio_at_5],
+            s=58,
+            color="#08306B",
+            edgecolors="white",
+            linewidths=0.8,
+            zorder=5,
+        )
+        ax.annotate(
+            f"τ=5: {ratio_at_5 * 100:.1f}%",
+            xy=(5, ratio_at_5),
+            xytext=(5.25, max(0.08, ratio_at_5 - 0.16)),
+            textcoords="data",
+            ha="left",
+            va="center",
+            fontsize=12,
+            arrowprops={
+                "arrowstyle": "->",
+                "color": "#08306B",
+                "lw": 1.0,
+                "shrinkA": 2,
+                "shrinkB": 4,
+            },
+            color="#08306B",
+            zorder=6,
+        )
     ax.set_xlabel("ΔE00 threshold τ")
     ax.set_ylabel("Largest connected component ratio")
     apply_fixed_y_label_position(ax)

@@ -2,7 +2,8 @@
 """Compound plant-pigment formula-ratio trajectory analysis for C11 and C12.
 
 输出：
-  · data_image/analysis_compound_plant_formula_trajectory.{png,svg}
+  · data_design/analysis_compound_plant_formula_trajectory.svg
+  · data_image/analysis_compound_plant_formula_trajectory.png
   · data_analysis/analysis_compound_plant_formula_trajectory_points.csv
   · data_analysis/analysis_compound_plant_formula_trajectory_summary.csv
 """
@@ -37,10 +38,12 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJECT_ROOT / "data"
 DATA_ANALYSIS_DIR = PROJECT_ROOT / "data_analysis"
 DATA_IMAGE_DIR = PROJECT_ROOT / "data_image"
+DATA_DESIGN_DIR = PROJECT_ROOT / "data_design"
 INPUT_PATH = DATA_DIR / "Lab训练总表.csv"
 
 DATA_ANALYSIS_DIR.mkdir(parents=True, exist_ok=True)
 DATA_IMAGE_DIR.mkdir(parents=True, exist_ok=True)
+DATA_DESIGN_DIR.mkdir(parents=True, exist_ok=True)
 COLUMN_MAP = {
     "sample_id": "Label",  # Change to "sample_id" for a generic input table.
     "L": "L",
@@ -53,7 +56,7 @@ USE_DELTA_E = "deltaE00"  # Retained as a configurable plotting metric.
 OUTPUT_STEM = "analysis_compound_plant_formula_trajectory"
 OUTPUT_POINTS_CSV = DATA_ANALYSIS_DIR / f"{OUTPUT_STEM}_points.csv"
 OUTPUT_SUMMARY_CSV = DATA_ANALYSIS_DIR / f"{OUTPUT_STEM}_summary.csv"
-OUTPUT_SVG = DATA_IMAGE_DIR / f"{OUTPUT_STEM}.svg"
+OUTPUT_SVG = DATA_DESIGN_DIR / f"{OUTPUT_STEM}.svg"
 OUTPUT_PNG = DATA_IMAGE_DIR / f"{OUTPUT_STEM}.png"
 PREPARED_RATIOS = {1: 20.0, 2: 40.0, 3: 60.0, 4: 80.0}
 PIGMENT_INFO = {

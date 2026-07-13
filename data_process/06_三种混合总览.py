@@ -50,15 +50,17 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJECT_ROOT / "data"
 DATA_ANALYSIS_DIR = PROJECT_ROOT / "data_analysis"
 DATA_IMAGE_DIR = PROJECT_ROOT / "data_image"
+DATA_DESIGN_DIR = PROJECT_ROOT / "data_design"
 
 DATA_ANALYSIS_DIR.mkdir(parents=True, exist_ok=True)
 DATA_IMAGE_DIR.mkdir(parents=True, exist_ok=True)
+DATA_DESIGN_DIR.mkdir(parents=True, exist_ok=True)
 
 LAB_TABLE = DATA_DIR / "Lab训练总表.csv"
 RULE_FILE = DATA_DIR / "编号规则.csv"
 
 OUTPUT_STEM = "dataset_mixture_atlas_overview"
-OUTPUT_SVG = DATA_IMAGE_DIR / f"{OUTPUT_STEM}.svg"
+OUTPUT_SVG = DATA_DESIGN_DIR / f"{OUTPUT_STEM}.svg"
 OUTPUT_PNG = DATA_IMAGE_DIR / f"{OUTPUT_STEM}.png"
 OUTPUT_MANIFEST = DATA_ANALYSIS_DIR / f"{OUTPUT_STEM}_manifest.csv"
 
@@ -555,11 +557,13 @@ def plot_six_panel_figure(
 
     top_axes = []
     bottom_axes = []
+    top_labels = ("(a)", "(b)", "(c)")
+    bottom_labels = ("(d)", "(e)", "(f)")
     for col, (spec, rgb, spec_g, manifest) in enumerate(zip(specs, rgb_grids, spec_grids, manifests)):
         n_meas = int((manifest["Status"] == "measured").sum())
         n_slots = len(manifest)
-        color_title = f"{spec.title}\n({spec.n_rows}×{spec.n_cols}, {n_meas}/{n_slots} measured)"
-        spec_title = f"R(λ) · {spec.matrix_type}"
+        color_title = f"{top_labels[col]} {spec.title}\n({spec.n_rows}×{spec.n_cols}, {n_meas}/{n_slots} measured)"
+        spec_title = f"{bottom_labels[col]} R(λ) · {spec.matrix_type}"
 
         ax_top = fig.add_subplot(gs[0, col])
         plot_color_panel(ax_top, rgb, spec, color_title)

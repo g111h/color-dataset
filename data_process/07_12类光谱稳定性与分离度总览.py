@@ -47,7 +47,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_CSV = ROOT / "data" / "Lab训练总表.csv"
 ANALYSIS_DIR = ROOT / "data_analysis"
 IMAGE_DIR = ROOT / "data_image"
-OUTPUT_SVG = IMAGE_DIR / "dataset_class_spectral_stability_separation_overview.svg"
+DESIGN_DIR = ROOT / "data_design"
+OUTPUT_SVG = DESIGN_DIR / "dataset_class_spectral_stability_separation_overview.svg"
 OUTPUT_PNG = IMAGE_DIR / "dataset_class_spectral_stability_separation_overview.png"
 OUTPUT_MEMBERS = ANALYSIS_DIR / "dataset_class_stability_members.csv"
 OUTPUT_CENTROIDS = ANALYSIS_DIR / "dataset_class_centroid_delta_e_matrix.csv"
@@ -271,6 +272,7 @@ def make_local_three_panel_layout(fig):
 def main() -> None:
     ANALYSIS_DIR.mkdir(parents=True, exist_ok=True)
     IMAGE_DIR.mkdir(parents=True, exist_ok=True)
+    DESIGN_DIR.mkdir(parents=True, exist_ok=True)
     data, spectral_columns = load_class_data()
     members, centroid_matrix, mean_spectra = compute_class_statistics(data, spectral_columns)
     members[["Sample_ID", "Group", "L", "a", "b", "Delta_E00_to_class_centroid"]].to_csv(

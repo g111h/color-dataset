@@ -2,7 +2,7 @@
 """Combined CIELAB trajectory and perceptual response overview for C1-C12.
 
 Output:
-  - data_image/analysis_cielab_trajectory_response_overview.svg
+  - data_design/analysis_cielab_trajectory_response_overview.svg
   - data_image/analysis_cielab_trajectory_response_overview.png
 """
 
@@ -39,7 +39,8 @@ from paper_figure_layout import (
 ROOT = Path(__file__).resolve().parents[1]
 LAB_FILE = ROOT / "data" / "Lab训练总表.csv"
 IMAGE_DIR = ROOT / "data_image"
-OUTPUT_SVG = IMAGE_DIR / "analysis_cielab_trajectory_response_overview.svg"
+DESIGN_DIR = ROOT / "data_design"
+OUTPUT_SVG = DESIGN_DIR / "analysis_cielab_trajectory_response_overview.svg"
 OUTPUT_PNG = IMAGE_DIR / "analysis_cielab_trajectory_response_overview.png"
 
 CLASS_NAMES = {
@@ -248,6 +249,7 @@ def draw_response_panel(
 
 def main() -> None:
     IMAGE_DIR.mkdir(parents=True, exist_ok=True)
+    DESIGN_DIR.mkdir(parents=True, exist_ok=True)
     df = read_lab_samples()
     summary = summarize_response(df)
     y_upper, y_ticks = common_response_y_scale(summary)

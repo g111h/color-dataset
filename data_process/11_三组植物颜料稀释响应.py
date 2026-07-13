@@ -32,14 +32,15 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
 ANALYSIS_DIR = ROOT / "data_analysis"
 IMAGE_DIR = ROOT / "data_image"
+DESIGN_DIR = ROOT / "data_design"
 
 FULL_MEASURED_LAB_CSV = DATA_DIR / "Lab训练总表.csv"
 OUTPUT_RESPONSE_CSV = ANALYSIS_DIR / "analysis_plant_dilution_response_raw_metrics.csv"
 OUTPUT_NORMALIZED_CSV = ANALYSIS_DIR / "analysis_plant_dilution_response_normalized_metrics.csv"
 OUTPUT_RESIDUAL_CSV = ANALYSIS_DIR / "analysis_plant_same_pigment_interpolation_residuals.csv"
-OUTPUT_RAW_SVG = IMAGE_DIR / "analysis_plant_dilution_response_raw.svg"
+OUTPUT_RAW_SVG = DESIGN_DIR / "analysis_plant_dilution_response_raw.svg"
 OUTPUT_RAW_PNG = IMAGE_DIR / "analysis_plant_dilution_response_raw.png"
-OUTPUT_NORMALIZED_SVG = IMAGE_DIR / "analysis_plant_dilution_response_normalized.svg"
+OUTPUT_NORMALIZED_SVG = DESIGN_DIR / "analysis_plant_dilution_response_normalized.svg"
 OUTPUT_NORMALIZED_PNG = IMAGE_DIR / "analysis_plant_dilution_response_normalized.png"
 
 BASE_DILUTIONS = {
@@ -414,6 +415,7 @@ def render_response_figure(
 def main() -> None:
     ANALYSIS_DIR.mkdir(parents=True, exist_ok=True)
     IMAGE_DIR.mkdir(parents=True, exist_ok=True)
+    DESIGN_DIR.mkdir(parents=True, exist_ok=True)
     data, full_data, delta_metric, delta_label = load_direct_dilution_response_data(
         FULL_MEASURED_LAB_CSV
     )

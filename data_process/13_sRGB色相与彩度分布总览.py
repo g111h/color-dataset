@@ -30,8 +30,9 @@ from paper_figure_layout import (
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJECT_ROOT / "data"
 DATA_IMAGE_DIR = PROJECT_ROOT / "data_image"
+DATA_DESIGN_DIR = PROJECT_ROOT / "data_design"
 LAB_TABLE = DATA_DIR / "Lab训练总表.csv"
-OUTPUT_SVG = DATA_IMAGE_DIR / "findings_srgb_hue_chroma_distribution.svg"
+OUTPUT_SVG = DATA_DESIGN_DIR / "findings_srgb_hue_chroma_distribution.svg"
 OUTPUT_PNG = DATA_IMAGE_DIR / "findings_srgb_hue_chroma_distribution.png"
 
 CLASS_COLORS = {
@@ -192,6 +193,7 @@ def draw_chroma_distribution(ax, df: pd.DataFrame) -> None:
 
 def main() -> None:
     DATA_IMAGE_DIR.mkdir(parents=True, exist_ok=True)
+    DATA_DESIGN_DIR.mkdir(parents=True, exist_ok=True)
     df = add_color_coordinates(read_lab_table())
     fig, axes = make_full_width_three_panel_figure()
     draw_lab_gamut(axes[0], df); draw_hue_histogram(axes[1], df); draw_chroma_distribution(axes[2], df)
