@@ -17,6 +17,7 @@ from paper_figure_layout import (
     apply_legend_typography,
     apply_square_panel_box,
     make_full_width_three_panel_figure,
+    place_legend_avoiding_content,
     save_svg_png,
     thin_overlapping_ticks,
     validate_panel_geometry,
@@ -31,15 +32,15 @@ LAB_FILE = DATA_DIR / "Lab训练总表.csv"
 RULE_FILE = DATA_DIR / "编号规则.csv"
 OUTPUT_CSV = ANALYSIS_DIR / "analysis_representative_reflectance_evidence_stats.csv"
 OUTPUT_SVG = DESIGN_DIR / "analysis_representative_reflectance_evidence.svg"
-OUTPUT_PNG = IMAGE_DIR / "analysis_representative_reflectance_evidence.png"
+OUTPUT_PDF = IMAGE_DIR / "analysis_representative_reflectance_evidence.pdf"
 
 WAVELENGTHS = np.arange(380, 781)
 GROUPS = ["C6", "C9", "C12"]
 LABEL_PATTERN = re.compile(r"^(C(?:6|9|12))-([1-4])$")
 PANEL_TITLES = {
-    "C6": "(a) C6 Azurite\nMineral Peak Enhancement",
-    "C9": "(b) C9 Indigo\nReflectance Lift after Dilution",
-    "C12": "(c) C12 Sap Green\nFormula-Driven Spectral-Shape Change",
+    "C6": "(a) C6 Azurite Peak",
+    "C9": "(b) C9 Indigo Lift",
+    "C12": "(c) C12 Sap Green Response",
 }
 LINE_COLORS = {
     "C6": ["#BFD4ED", "#86ACD5", "#4E7FB7", "#244F87"],
@@ -97,12 +98,7 @@ def load_data() -> tuple[pd.DataFrame, np.ndarray]:
 
 
 def legend_label(row: pd.Series) -> str:
-    gradient = int(row["Gradient"])
-    if row["Group"] == "C6":
-        return f"G{gradient}: {int(row['Mesh'])}#, glue {row['Glue_ratio']:.1f}"
-    if row["Group"] == "C9":
-        return f"G{gradient}: {row['Pigment_fraction_pct']:.2f}%"
-    return f"G{gradient}: {row['First_component_pct']:.0f}% first component"
+    return f"G{int(row['Gradient'])}"
 
 
 def evidence_text(group: str, spectra: np.ndarray) -> tuple[str, dict]:
@@ -110,23 +106,115 @@ def evidence_text(group: str, spectra: np.ndarray) -> tuple[str, dict]:
     if group == "C6":
         mask = (WAVELENGTHS >= 420) & (WAVELENGTHS <= 560)
         first_peak, last_peak = float(np.max(first[mask])), float(np.max(last[mask]))
-        return f"Peak R: {first_peak:.1f}% → {last_peak:.1f}%", {
+        return f"Peak reflectance:\n{first_peak:.1f}% → {last_peak:.1f}%", {
             "Metric": "Peak reflectance (420–560 nm)", "G1": first_peak, "G4": last_peak,
             "Change": last_peak - first_peak,
         }
     if group == "C9":
         first_mean, last_mean = float(np.mean(first)), float(np.mean(last))
-        return f"Mean R: {first_mean:.1f}% → {last_mean:.1f}%", {
+        return f"Mean reflectance:\n{first_mean:.1f}% → {last_mean:.1f}%", {
             "Metric": "Mean visible reflectance", "G1": first_mean, "G4": last_mean,
             "Change": last_mean - first_mean,
         }
     z1 = (first - first.mean()) / max(first.std(), 1e-12)
     z4 = (last - last.mean()) / max(last.std(), 1e-12)
     shape_rmse = float(np.sqrt(np.mean((z4 - z1) ** 2)))
-    return f"G1–G4 shape RMSE: {shape_rmse:.2f}", {
+    return f"Spectral-shape change:\nG1 → G4 RMSE = {shape_rmse:.2f}", {
         "Metric": "Normalized spectral-shape RMSE", "G1": 0.0, "G4": shape_rmse,
         "Change": shape_rmse,
     }
+
+
+def _bbox_overlap_area(a, b) -> float:
+    overlap_x = min(a.x1, b.x1) - max(a.x0, b.x0)
+    overlap_y = min(a.y1, b.y1) - max(a.y0, b.y0)
+    return max(0.0, overlap_x) * max(0.0, overlap_y)
+
+
+def _curve_overlap_score(ax: plt.Axes, bbox) -> float:
+    score = 0.0
+    for line in ax.lines:
+        x = np.asarray(line.get_xdata(), dtype=float)
+        y = np.asarray(line.get_ydata(), dtype=float)
+        if x.size < 2 or y.size < 2:
+            continue
+        points = ax.transData.transform(np.column_stack([x, y]))
+        x0 = np.minimum(points[:-1, 0], points[1:, 0])
+        x1 = np.maximum(points[:-1, 0], points[1:, 0])
+        y0 = np.minimum(points[:-1, 1], points[1:, 1])
+        y1 = np.maximum(points[:-1, 1], points[1:, 1])
+        expanded_line_boxes = [
+            type(bbox).from_extents(left - 3, bottom - 3, right + 3, top + 3)
+            for left, bottom, right, top in zip(x0, y0, x1, y1)
+        ]
+        score += sum(_bbox_overlap_area(bbox, line_box) for line_box in expanded_line_boxes)
+    return score
+
+
+def _legend_anchor_name(legend) -> str:
+    if legend is None:
+        return ""
+    return str(getattr(legend, "_loc", ""))
+
+
+def add_evidence_note(ax: plt.Axes, text: str, legend=None, *, color: str = "#222222"):
+    """Place evidence note last, avoiding both reflectance curves and legend."""
+    # Prefer the lower area because the reflectance curves and legends usually
+    # occupy the upper half. Try both sides and center before allowing upper slots.
+    candidates = [
+        (0.03, 0.05, "left", "bottom"),
+        (0.97, 0.05, "right", "bottom"),
+        (0.50, 0.05, "center", "bottom"),
+        (0.03, 0.34, "left", "bottom"),
+        (0.97, 0.34, "right", "bottom"),
+        (0.03, 0.95, "left", "top"),
+        (0.97, 0.95, "right", "top"),
+    ]
+    # If the legend is deliberately placed in the lower right, avoid that corner
+    # until other candidates fail.
+    if legend is not None and _legend_anchor_name(legend) in {"4", "lower right"}:
+        candidates = [c for c in candidates if c[:2] != (0.97, 0.05)] + [(0.97, 0.05, "right", "bottom")]
+
+    best_note = None
+    best_score = float("inf")
+    for x, y, ha, va in candidates:
+        note = ax.text(
+            x,
+            y,
+            text,
+            transform=ax.transAxes,
+            ha=ha,
+            va=va,
+            fontsize=FONT_SIZE_ANNOTATION,
+            color=color,
+            bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.78, "pad": 2.0},
+            zorder=30,
+        )
+        ax.figure.canvas.draw()
+        renderer = ax.figure.canvas.get_renderer()
+        note_bbox = note.get_window_extent(renderer).expanded(1.08, 1.16)
+        curve_score = _curve_overlap_score(ax, note_bbox) * 20
+        legend_score = 0.0
+        if legend is not None:
+            legend_bbox = legend.get_window_extent(renderer).expanded(1.10, 1.15)
+            legend_score = _bbox_overlap_area(note_bbox, legend_bbox) * 100
+        # Penalize very low labels if they cover dense bottom ticks/axis area.
+        axis_bbox = ax.get_window_extent(renderer)
+        border_penalty = 0.0
+        if note_bbox.y0 < axis_bbox.y0 + 8:
+            border_penalty += 3000
+        score = curve_score + legend_score
+        score += border_penalty
+        if score < best_score:
+            if best_note is not None:
+                best_note.remove()
+            best_note = note
+            best_score = score
+        else:
+            note.remove()
+        if score == 0:
+            break
+    return best_note
 
 
 def main() -> None:
@@ -144,31 +232,30 @@ def main() -> None:
             ax.plot(WAVELENGTHS, spectrum, color=color, linewidth=2.1, label=legend_label(row))
         annotation, evidence = evidence_text(group, group_spectra)
         evidence_rows.append({"Group": group, **evidence})
-        ax.text(
-            0.97, 0.05, annotation, transform=ax.transAxes, ha="right", va="bottom",
-            fontsize=FONT_SIZE_ANNOTATION,
-            bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.75, "pad": 2.0},
-        )
         ax.set_xlim(380, 780)
         ax.set_ylim(bottom=0)
         ax.set_xlabel("Wavelength (nm)")
         ax.set_ylabel("Reflectance (%)")
         ax.set_title(PANEL_TITLES[group], pad=9)
         ax.grid(True, linestyle=":", linewidth=0.7, alpha=0.32)
-        ax.legend(loc="best", framealpha=0.88)
         apply_axis_typography(ax)
         apply_fixed_y_label_position(ax)
         thin_overlapping_ticks(fig, ax)
         apply_square_panel_box(ax)
-        apply_legend_typography(ax)
+        if group == "C12":
+            legend = ax.legend(loc="lower right", frameon=False, ncol=1)
+        else:
+            legend = place_legend_avoiding_content(ax, framealpha=0.88)
+        apply_legend_typography(ax, loc=None)
+        add_evidence_note(ax, annotation, legend=legend, color=LINE_COLORS[group][-1])
 
     validate_panel_geometry(fig, [(ax, None) for ax in axes])
     pd.DataFrame(evidence_rows).to_csv(OUTPUT_CSV, index=False, encoding="utf-8-sig")
-    save_svg_png(fig, OUTPUT_SVG, OUTPUT_PNG)
+    save_svg_png(fig, OUTPUT_SVG, OUTPUT_PDF)
     plt.close(fig)
     print(f"Saved: {OUTPUT_CSV}")
     print(f"Saved: {OUTPUT_SVG}")
-    print(f"Saved: {OUTPUT_PNG}")
+    print(f"Saved: {OUTPUT_PDF}")
 
 
 if __name__ == "__main__":

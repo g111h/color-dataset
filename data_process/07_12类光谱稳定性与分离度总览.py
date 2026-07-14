@@ -18,6 +18,7 @@ import colour
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap, PowerNorm
 from matplotlib.gridspec import GridSpec
+from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 import numpy as np
 import pandas as pd
@@ -49,7 +50,7 @@ ANALYSIS_DIR = ROOT / "data_analysis"
 IMAGE_DIR = ROOT / "data_image"
 DESIGN_DIR = ROOT / "data_design"
 OUTPUT_SVG = DESIGN_DIR / "dataset_class_spectral_stability_separation_overview.svg"
-OUTPUT_PNG = IMAGE_DIR / "dataset_class_spectral_stability_separation_overview.png"
+OUTPUT_PDF = IMAGE_DIR / "dataset_class_spectral_stability_separation_overview.pdf"
 OUTPUT_MEMBERS = ANALYSIS_DIR / "dataset_class_stability_members.csv"
 OUTPUT_CENTROIDS = ANALYSIS_DIR / "dataset_class_centroid_delta_e_matrix.csv"
 OUTPUT_MEAN_SPECTRA = ANALYSIS_DIR / "dataset_class_mean_reflectance_spectra.csv"
@@ -63,7 +64,12 @@ GROUP_COLORS = {
 COMPONENT_RE = re.compile(r"^(C(?:[1-9]|1[0-2]))-[1-4]$", re.IGNORECASE)
 WL_MIN, WL_MAX = 380, 700
 JITTER_WIDTH = 0.18
-LOCAL_PANEL_WIDTH_RATIOS = [1.00, 0.82, 1.18]
+LOCAL_PANEL_WIDTH_RATIOS = [1.12, 0.82, 1.20]
+LOCAL_PANEL_WSPACE = 0.28
+LOCAL_Y_LABEL_X = -0.115
+LOCAL_HEATMAP_Y_LABEL_X = -0.150
+LOCAL_HEATMAP_CBAR_WIDTH_RATIOS = [1.00, 0.060, 0.060, 0.055]
+LOCAL_HEATMAP_CBAR_WSPACE = 0.095
 
 
 def parse_exclusive_class(sample_id: object) -> str | None:
@@ -161,10 +167,24 @@ def draw_mean_spectra(ax, spectra: pd.DataFrame) -> None:
     ax.set_ylabel("Mean reflectance (%)")
     ax.set_title("(a) Mean Reflectance Spectra", pad=8)
     ax.grid(True, linestyle=":", linewidth=0.6, alpha=0.24)
-    handles, labels = ax.get_legend_handles_labels()
+    legend_labels = list(GROUPS)
+    handles = [
+        Line2D(
+            [0], [0],
+            marker="o",
+            linestyle="None",
+            markersize=6.2,
+            markerfacecolor=GROUP_COLORS[group],
+            markeredgecolor=GROUP_COLORS[group],
+            label=group,
+        )
+        for group in legend_labels
+    ]
+    labels = legend_labels
     handles.append(Patch(facecolor="#8FA3B8", edgecolor="none", alpha=0.25))
-    labels.append("P25–P75 class range")
-    add_axes_legend(ax, handles=handles, labels=labels, ncol=2, loc="best")
+    labels.append("P25–P75 range")
+    ax._class_spectra_legend_handles = handles
+    ax._class_spectra_legend_labels = labels
 
 
 def draw_intra_class_distribution(ax, members: pd.DataFrame) -> None:
@@ -239,6 +259,46 @@ def draw_centroid_heatmap(ax, cbar_ax, centroid_matrix: pd.DataFrame) -> None:
     cbar = ax.figure.colorbar(image, cax=cbar_ax)
     cbar.set_label("Centroid ΔE00 (P95 cap)")
     apply_colorbar_typography(cbar)
+    cbar.ax.yaxis.labelpad = 0
+    cbar.ax.tick_params(axis="y", pad=5)
+
+
+def center_heatmap_colorbar_label(fig, ax_heatmap, cbar_ax) -> None:
+    """Center the colorbar label visually between heatmap and colorbar."""
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    heatmap_bbox = ax_heatmap.get_window_extent(renderer)
+    cbar_bbox = cbar_ax.get_window_extent(renderer)
+    label = cbar_ax.yaxis.label
+    if not label.get_text():
+        return
+
+    target_center_x = (heatmap_bbox.x1 + cbar_bbox.x0) / 2
+    x_axes = (target_center_x - cbar_bbox.x0) / cbar_bbox.width
+    cbar_ax.yaxis.set_label_coords(x_axes, 0.5)
+
+    # Refine using the rendered label bbox, so the visible text—not just the
+    # label anchor—is centered in the inter-slot gap.
+    for _ in range(4):
+        fig.canvas.draw()
+        renderer = fig.canvas.get_renderer()
+        label_bbox = label.get_window_extent(renderer)
+        label_center_x = (label_bbox.x0 + label_bbox.x1) / 2
+        x_axes += (target_center_x - label_center_x) / cbar_bbox.width
+        cbar_ax.yaxis.set_label_coords(x_axes, 0.5)
+
+
+def align_xaxis_labels(fig, axes, *, figure_y: float = 0.175) -> None:
+    """Force x-axis label anchors onto the same horizontal figure line."""
+    for ax in axes:
+        label = ax.xaxis.label
+        if not label.get_text():
+            continue
+        ax_box = ax.get_position()
+        axes_y = (figure_y - ax_box.y0) / ax_box.height
+        ax.xaxis.set_label_coords(0.5, axes_y)
+        label.set_horizontalalignment("center")
+        label.set_verticalalignment("center")
 
 
 def make_local_three_panel_layout(fig):
@@ -249,19 +309,20 @@ def make_local_three_panel_layout(fig):
     has approximately the same physical width as panel (a).
     """
     visible_left, visible_right = lab_visible_x_bounds()
+    local_bottom = 0.26
     outer = GridSpec(
         1, 3, figure=fig,
         width_ratios=LOCAL_PANEL_WIDTH_RATIOS,
-        wspace=LAB_COMBINED_PANEL_WSPACE,
+        wspace=LOCAL_PANEL_WSPACE,
         left=visible_left, right=visible_right,
-        top=LAB_COMBINED_MARGIN_TOP, bottom=LAB_COMBINED_MARGIN_BOTTOM,
+        top=LAB_COMBINED_MARGIN_TOP, bottom=local_bottom,
     )
     ax_spectra = fig.add_subplot(outer[0, 0])
     ax_distribution = fig.add_subplot(outer[0, 1])
     heatmap_bundle = outer[0, 2].subgridspec(
         1, 4,
-        width_ratios=PANEL_CBAR_WIDTH_RATIOS,
-        wspace=PANEL_CBAR_WSPACE,
+        width_ratios=LOCAL_HEATMAP_CBAR_WIDTH_RATIOS,
+        wspace=LOCAL_HEATMAP_CBAR_WSPACE,
     )
     ax_heatmap = fig.add_subplot(heatmap_bundle[0, 0])
     cbar_ax = fig.add_subplot(heatmap_bundle[0, 2])
@@ -292,19 +353,55 @@ def main() -> None:
 
     for ax in (ax_spectra, ax_distribution):
         apply_axis_typography(ax)
-        apply_fixed_y_label_position(ax)
+        apply_fixed_y_label_position(ax, x=LOCAL_Y_LABEL_X)
         apply_flexible_panel_box(ax)
     apply_axis_typography(ax_heatmap)
-    apply_fixed_y_label_position(ax_heatmap)
+    apply_fixed_y_label_position(ax_heatmap, x=LOCAL_HEATMAP_Y_LABEL_X)
     apply_square_panel_box(ax_heatmap)
-    ax_heatmap.set_anchor("W")
+    ax_heatmap.set_anchor("E")
+    center_heatmap_colorbar_label(fig, ax_heatmap, cbar_ax)
     thin_overlapping_ticks(fig, ax_spectra)
+    fig.canvas.draw()
+    legend_handles = ax_spectra._class_spectra_legend_handles
+    legend_labels = ax_spectra._class_spectra_legend_labels
+    class_legend = ax_spectra.legend(
+        handles=legend_handles[:-1],
+        labels=legend_labels[:-1],
+        loc="upper left",
+        bbox_to_anchor=(0.00, 1.00),
+        ncol=4,
+        frameon=False,
+        fancybox=False,
+        fontsize=14,
+        handlelength=0.7,
+        handletextpad=0.25,
+        columnspacing=0.48,
+        labelspacing=0.18,
+        borderpad=0.15,
+    )
+    ax_spectra.add_artist(class_legend)
+    ax_spectra.legend(
+        handles=legend_handles[-1:],
+        labels=legend_labels[-1:],
+        loc="upper left",
+        bbox_to_anchor=(0.56, 1.00),
+        ncol=1,
+        frameon=False,
+        fancybox=False,
+        fontsize=14,
+        handlelength=0.7,
+        handletextpad=0.25,
+        columnspacing=0.5,
+        labelspacing=0.18,
+        borderpad=0.15,
+    )
+    align_xaxis_labels(fig, (ax_spectra, ax_distribution, ax_heatmap))
     validate_panel_geometry(fig, panels[:2])
-    save_svg_png(fig, OUTPUT_SVG, OUTPUT_PNG)
+    save_svg_png(fig, OUTPUT_SVG, OUTPUT_PDF)
     plt.close(fig)
 
     print(f"Saved: {OUTPUT_SVG}")
-    print(f"Saved: {OUTPUT_PNG}")
+    print(f"Saved: {OUTPUT_PDF}")
     print(f"Saved: {OUTPUT_MEMBERS}")
     print(f"Saved: {OUTPUT_CENTROIDS}")
     print(f"Saved: {OUTPUT_MEAN_SPECTRA}")

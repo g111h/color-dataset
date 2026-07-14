@@ -39,9 +39,9 @@ OUTPUT_RESPONSE_CSV = ANALYSIS_DIR / "analysis_plant_dilution_response_raw_metri
 OUTPUT_NORMALIZED_CSV = ANALYSIS_DIR / "analysis_plant_dilution_response_normalized_metrics.csv"
 OUTPUT_RESIDUAL_CSV = ANALYSIS_DIR / "analysis_plant_same_pigment_interpolation_residuals.csv"
 OUTPUT_RAW_SVG = DESIGN_DIR / "analysis_plant_dilution_response_raw.svg"
-OUTPUT_RAW_PNG = IMAGE_DIR / "analysis_plant_dilution_response_raw.png"
+OUTPUT_RAW_PDF = IMAGE_DIR / "analysis_plant_dilution_response_raw.pdf"
 OUTPUT_NORMALIZED_SVG = DESIGN_DIR / "analysis_plant_dilution_response_normalized.svg"
-OUTPUT_NORMALIZED_PNG = IMAGE_DIR / "analysis_plant_dilution_response_normalized.png"
+OUTPUT_NORMALIZED_PDF = IMAGE_DIR / "analysis_plant_dilution_response_normalized.pdf"
 
 BASE_DILUTIONS = {
     group: {1: 0.0833333333333333, 2: 0.0612, 3: 0.04, 4: 0.0196}
@@ -389,7 +389,7 @@ def render_response_figure(
     *,
     normalized: bool,
     svg_path: Path,
-    png_path: Path,
+    pdf_path: Path,
 ) -> None:
     """Render one three-panel response variant with identical paper geometry."""
     fig, axes = make_full_width_three_panel_figure()
@@ -408,7 +408,7 @@ def render_response_figure(
         thin_overlapping_ticks(fig, ax)
         apply_square_panel_box(ax)
     validate_panel_geometry(fig, [(ax, None) for ax in axes])
-    save_svg_png(fig, svg_path, png_path)
+    save_svg_png(fig, svg_path, pdf_path)
     plt.close(fig)
 
 
@@ -438,20 +438,20 @@ def main() -> None:
     )
     render_response_figure(
         data, metric_styles, normalized=False,
-        svg_path=OUTPUT_RAW_SVG, png_path=OUTPUT_RAW_PNG,
+        svg_path=OUTPUT_RAW_SVG, pdf_path=OUTPUT_RAW_PDF,
     )
     render_response_figure(
         normalized_data, metric_styles, normalized=True,
-        svg_path=OUTPUT_NORMALIZED_SVG, png_path=OUTPUT_NORMALIZED_PNG,
+        svg_path=OUTPUT_NORMALIZED_SVG, pdf_path=OUTPUT_NORMALIZED_PDF,
     )
 
     print(f"Saved: {OUTPUT_RESPONSE_CSV}")
     print(f"Saved: {OUTPUT_NORMALIZED_CSV}")
     print(f"Saved: {OUTPUT_RESIDUAL_CSV}")
     print(f"Saved: {OUTPUT_RAW_SVG}")
-    print(f"Saved: {OUTPUT_RAW_PNG}")
+    print(f"Saved: {OUTPUT_RAW_PDF}")
     print(f"Saved: {OUTPUT_NORMALIZED_SVG}")
-    print(f"Saved: {OUTPUT_NORMALIZED_PNG}")
+    print(f"Saved: {OUTPUT_NORMALIZED_PDF}")
     print(f"Colour-difference metric: {delta_metric}")
     for group in ("C8", "C9", "C10"):
         print(f"{group} prepared n={int((data['Group'] == group).sum())}")

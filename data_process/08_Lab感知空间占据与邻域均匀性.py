@@ -8,7 +8,8 @@ Lab 感知空间：CIELAB 占据密度与邻域 ΔE00 均匀性
   · 保留全部配方（单色 / 自混 / 跨类混色），去重后约 897 点
 
 输出：
-  · data_image/dataset_lab_coverage_spacing_connectivity.{svg,png}
+  · data_design/dataset_lab_coverage_spacing_connectivity.svg
+  · data_image/dataset_lab_coverage_spacing_connectivity.pdf
     （整栏 3 等宽 bundle：panel+cbar | panel | panel）
   · data_analysis/dataset_lab_coverage_spacing_connectivity_stats.csv
 """
@@ -24,6 +25,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap, PowerNorm
+from matplotlib.gridspec import GridSpec
 from matplotlib.ticker import FuncFormatter
 from scipy.ndimage import binary_fill_holes, binary_propagation
 from scipy.spatial import cKDTree
@@ -38,8 +40,11 @@ from paper_figure_layout import (
     apply_flexible_panel_box,
     apply_legend_typography,
     apply_square_panel_box,
+    LAB_COMBINED_MARGIN_BOTTOM,
+    LAB_COMBINED_MARGIN_TOP,
     lab_combined_fig_height,
-    make_lab_combined_gridspec,
+    PANEL_CBAR_WIDTH_RATIOS,
+    PANEL_CBAR_WSPACE,
     save_svg_png,
     thin_overlapping_ticks,
     validate_english_figure,
@@ -61,6 +66,11 @@ OUTPUT_STATS = DATA_ANALYSIS_DIR / "dataset_lab_coverage_spacing_connectivity_st
 OUTPUT_STEM = "dataset_lab_coverage_spacing_connectivity"
 SAMPLING_NOTE = "5nm"
 SAVE_DPI = 600
+LOCAL_LAYOUT_LEFT = 0.085
+LOCAL_LAYOUT_RIGHT = 0.955
+LOCAL_PANEL_WSPACE = 0.42
+LOCAL_CBAR_WIDTH_RATIOS = [1, 0.085, 0.060, 0.105]
+LOCAL_CBAR_WSPACE = 0.08
 
 CODE_PATTERN = re.compile(r"^C(\d+)-(\d+)$", re.IGNORECASE)
 KNN_K = 5
@@ -80,6 +90,32 @@ FILL_DISPLAY_HOLES = False  # 关闭支撑域延拓，避免干扰高密度核�
 
 plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "Arial Unicode MS"]
 plt.rcParams["axes.unicode_minus"] = False
+
+
+def make_local_lab_spacing_gridspec(fig: plt.Figure):
+    """Create a slightly narrower, wider-spaced layout for the large-font Lab figure."""
+    gs_outer = GridSpec(
+        1,
+        3,
+        figure=fig,
+        width_ratios=[1, 1, 1],
+        wspace=LOCAL_PANEL_WSPACE,
+        left=LOCAL_LAYOUT_LEFT,
+        right=LOCAL_LAYOUT_RIGHT,
+        top=LAB_COMBINED_MARGIN_TOP,
+        bottom=LAB_COMBINED_MARGIN_BOTTOM,
+    )
+    panels = []
+    gs_occ = gs_outer[0].subgridspec(
+        1,
+        4,
+        width_ratios=LOCAL_CBAR_WIDTH_RATIOS,
+        wspace=LOCAL_CBAR_WSPACE,
+    )
+    panels.append((fig.add_subplot(gs_occ[0, 0]), fig.add_subplot(gs_occ[0, 2])))
+    panels.append((fig.add_subplot(gs_outer[1]), None))
+    panels.append((fig.add_subplot(gs_outer[2]), None))
+    return gs_outer, panels
 
 
 @dataclass
@@ -369,10 +405,10 @@ def prepare_display_density(
 def save_combined_figure(fig: plt.Figure) -> None:
     """按统一模板保存，并仅压缩上下多余画布。"""
     svg_path = DATA_DESIGN_DIR / f"{OUTPUT_STEM}.svg"
-    png_path = DATA_IMAGE_DIR / f"{OUTPUT_STEM}.png"
-    save_svg_png(fig, svg_path, png_path, dpi=SAVE_DPI)
+    pdf_path = DATA_IMAGE_DIR / f"{OUTPUT_STEM}.pdf"
+    save_svg_png(fig, svg_path, pdf_path, dpi=SAVE_DPI)
     print(f"  已保存: {svg_path}")
-    print(f"  已保存: {png_path}")
+    print(f"  已保存: {pdf_path}")
 
 
 KDE_CBAR_DISPLAY_SCALE = 1e4  # 综合图 colorbar 刻度显示为原始值 ×10⁴，保留精度
@@ -392,6 +428,8 @@ def style_kde_colorbar(cbar, *, compact: bool = False) -> None:
     else:
         cbar.set_label("KDE density")
     apply_colorbar_typography(cbar)
+    cbar.ax.yaxis.labelpad = 2
+    cbar.ax.tick_params(axis="y", pad=4)
 
 
 def draw_occupancy_on_ax(
@@ -433,9 +471,9 @@ def draw_occupancy_on_ax(
     )
 
     cbar = (
-        ax.figure.colorbar(cf, cax=cbar_ax, extend="both")
+        ax.figure.colorbar(cf, cax=cbar_ax, extend="both", extendrect=True)
         if cbar_ax is not None
-        else ax.figure.colorbar(cf, ax=ax, fraction=cbar_fraction, pad=cbar_pad, extend="both")
+        else ax.figure.colorbar(cf, ax=ax, fraction=cbar_fraction, pad=cbar_pad, extend="both", extendrect=True)
     )
     style_kde_colorbar(cbar, compact=cbar_ax is not None)
 
@@ -501,9 +539,21 @@ def draw_knn_hist_on_ax(
     ax.set_ylabel("Sample count")
     apply_fixed_y_label_position(ax)
     ax.set_title("Neighborhood ΔE00 distribution", pad=8)
-    ax.legend(framealpha=0.9)
+    legend = ax.legend(
+        loc="upper right",
+        frameon=True,
+        fancybox=False,
+        framealpha=0.78,
+        facecolor="white",
+        edgecolor="none",
+    )
     apply_axis_typography(ax)
-    apply_legend_typography(ax)
+    apply_legend_typography(ax, loc=None)
+    if legend is not None:
+        legend.set_frame_on(True)
+        legend.get_frame().set_facecolor("white")
+        legend.get_frame().set_alpha(0.78)
+        legend.get_frame().set_edgecolor("none")
     ax.grid(axis="y", linestyle=":", alpha=0.35)
     if square_panel:
         apply_square_panel_box(ax, data_aspect_equal=False)
@@ -567,7 +617,7 @@ def draw_connectivity_curve_on_ax(
         )
     ax.set_xlabel("ΔE00 threshold τ")
     ax.set_ylabel("Largest connected component ratio")
-    apply_fixed_y_label_position(ax)
+    apply_fixed_y_label_position(ax, x=-0.115)
     ax.set_ylim(0, 1.04)
     ax.set_yticks(np.linspace(0, 1.0, 6))
     ax.set_xticks(thresholds)
@@ -589,7 +639,7 @@ def plot_combined_results(
     """生成唯一整栏总图，并返回 KDE、kNN 与连通性统计。"""
     fig_h = lab_combined_fig_height()
     fig = plt.figure(figsize=(FIG_W, fig_h), facecolor="white")
-    gs_outer, panels = make_lab_combined_gridspec(fig, has_cbar=(True, False, False))
+    gs_outer, panels = make_local_lab_spacing_gridspec(fig)
     (ax_occ, cbar_occ), (ax_hist, _), (ax_conn, _) = panels
 
     kde_meta = draw_occupancy_on_ax(
@@ -601,21 +651,24 @@ def plot_combined_results(
         square_panel=False,
     )
     ax_occ.set_title("")
+    ax_occ.set_title("", loc="left")
     p5, p50, p95, cv = draw_knn_hist_on_ax(ax_hist, knn_de, square_panel=False)
     ax_hist.set_title("")
+    ax_hist.set_title("", loc="left")
 
     draw_connectivity_curve_on_ax(ax_conn, connectivity, square_panel=False)
     ax_conn.set_title("")
+    ax_conn.set_title("", loc="left")
 
     # 标题以完整 bundle（主图 + 可选色条）为基准居中，而不是以压缩后的主图居中。
     add_bundle_title(
         fig,
         gs_outer,
         0,
-        f"(a) CIELAB coverage density\nN={len(sample_set.df)} · Sampling={SAMPLING_NOTE}",
+        f"(a) CIELAB Gamut Occupancy\nN={len(sample_set.df)} · Sampling={SAMPLING_NOTE}",
     )
-    add_bundle_title(fig, gs_outer, 1, "(b) Neighborhood ΔE00 distribution")
-    add_bundle_title(fig, gs_outer, 2, "(c) Perceptual connectivity\nunder ΔE00 thresholds")
+    add_bundle_title(fig, gs_outer, 1, "(b) Neighborhood ΔE00\nDistribution")
+    add_bundle_title(fig, gs_outer, 2, "(c) Connectivity\nunder ΔE00 thresholds")
 
     # 模板硬约束：三张主图等高、上下边界一致，色条仅压缩所属主图宽度。
     validate_panel_geometry(fig, panels)

@@ -33,7 +33,7 @@ DATA_IMAGE_DIR = PROJECT_ROOT / "data_image"
 DATA_DESIGN_DIR = PROJECT_ROOT / "data_design"
 LAB_TABLE = DATA_DIR / "Lab训练总表.csv"
 OUTPUT_SVG = DATA_DESIGN_DIR / "findings_srgb_hue_chroma_distribution.svg"
-OUTPUT_PNG = DATA_IMAGE_DIR / "findings_srgb_hue_chroma_distribution.png"
+OUTPUT_PDF = DATA_IMAGE_DIR / "findings_srgb_hue_chroma_distribution.pdf"
 
 CLASS_COLORS = {
     "C1": "#845A33", "C2": "#BD1E15", "C3": "#F36B1D", "C4": "#FACF1E",
@@ -201,8 +201,8 @@ def main() -> None:
         apply_axis_typography(ax); apply_fixed_y_label_position(ax)
         thin_overlapping_ticks(fig, ax); apply_square_panel_box(ax)
     validate_panel_geometry(fig, [(ax, None) for ax in axes])
-    save_svg_png(fig, OUTPUT_SVG, OUTPUT_PNG); plt.close(fig)
-    print(f"Rows: {len(df):,}"); print(f"Saved: {OUTPUT_SVG}"); print(f"Saved: {OUTPUT_PNG}")
+    save_svg_png(fig, OUTPUT_SVG, OUTPUT_PDF); plt.close(fig)
+    print(f"Rows: {len(df):,}"); print(f"Saved: {OUTPUT_SVG}"); print(f"Saved: {OUTPUT_PDF}")
 
 
 if __name__ == "__main__":

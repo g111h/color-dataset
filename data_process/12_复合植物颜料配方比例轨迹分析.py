@@ -3,7 +3,7 @@
 
 输出：
   · data_design/analysis_compound_plant_formula_trajectory.svg
-  · data_image/analysis_compound_plant_formula_trajectory.png
+  · data_image/analysis_compound_plant_formula_trajectory.pdf
   · data_analysis/analysis_compound_plant_formula_trajectory_points.csv
   · data_analysis/analysis_compound_plant_formula_trajectory_summary.csv
 """
@@ -57,7 +57,7 @@ OUTPUT_STEM = "analysis_compound_plant_formula_trajectory"
 OUTPUT_POINTS_CSV = DATA_ANALYSIS_DIR / f"{OUTPUT_STEM}_points.csv"
 OUTPUT_SUMMARY_CSV = DATA_ANALYSIS_DIR / f"{OUTPUT_STEM}_summary.csv"
 OUTPUT_SVG = DATA_DESIGN_DIR / f"{OUTPUT_STEM}.svg"
-OUTPUT_PNG = DATA_IMAGE_DIR / f"{OUTPUT_STEM}.png"
+OUTPUT_PDF = DATA_IMAGE_DIR / f"{OUTPUT_STEM}.pdf"
 PREPARED_RATIOS = {1: 20.0, 2: 40.0, 3: 60.0, 4: 80.0}
 PIGMENT_INFO = {
     "C11": {"name": "Tengzi", "component": "eosin_fraction", "color": "#8D5AA6", "marker": "o"},
@@ -400,9 +400,9 @@ def plot_compound_trajectory(df: pd.DataFrame) -> None:
         thin_overlapping_ticks(fig, ax)
 
     validate_panel_geometry(fig, [(ax, None) for ax in axes])
-    save_svg_png(fig, OUTPUT_SVG, OUTPUT_PNG)
+    save_svg_png(fig, OUTPUT_SVG, OUTPUT_PDF)
     print(f"  已保存: {OUTPUT_SVG}")
-    print(f"  已保存: {OUTPUT_PNG}")
+    print(f"  已保存: {OUTPUT_PDF}")
     plt.close(fig)
 
 

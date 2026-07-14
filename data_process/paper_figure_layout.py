@@ -29,14 +29,14 @@ FIG_W = 16.0                           # 双栏整宽图画布宽度（inch）
 
 # Paper typography: all values are final exported point sizes.
 FONT_FAMILY = "Arial"                 # 全局英文字体名称
-FONT_SIZE_AXIS_LABEL = 16             # 坐标轴标签字号（如 Wavelength、Reflectance）
+FONT_SIZE_AXIS_LABEL = 20             # 坐标轴标签字号（如 Wavelength、Reflectance）
 FONT_WEIGHT_AXIS_LABEL = "bold"       # 坐标轴标签字重：normal 常规，bold 粗体
-FONT_SIZE_TICK = 12                   # 主坐标轴刻度文字字号
-FONT_SIZE_PANEL_TITLE = 16            # 子图/面板标题字号（如 (a)、Mineral × Plant）
+FONT_SIZE_TICK = 18                   # 主坐标轴刻度文字字号
+FONT_SIZE_PANEL_TITLE = 20            # 子图/面板标题字号（如 (a)、Mineral × Plant）
 FONT_WEIGHT_PANEL_TITLE = "normal"    # 子图/面板标题字重
-FONT_SIZE_SUPTITLE = 20               # 整张组合图总标题字号
+FONT_SIZE_SUPTITLE = 24               # 整张组合图总标题字号
 FONT_WEIGHT_SUPTITLE = "bold"         # 整张组合图总标题字重
-FONT_SIZE_LEGEND = 8                  # 图例文字字号
+FONT_SIZE_LEGEND = 18                 # 图例文字字号
 LEGEND_AXES_LOCATION = "best"        # 图例保持轴内，并自动选择遮挡最少的位置
 LEGEND_FRAME_ALPHA = 0.88             # 轴内图例白色背景透明度
 LEGEND_FRAME_EDGE_COLOR = "#C8C8C8"  # 轴内图例浅灰边框颜色
@@ -46,11 +46,11 @@ LEGEND_HANDLE_TEXT_PAD = 0.55         # 图例符号与文字间距
 LEGEND_COLUMN_SPACING = 1.25          # 多列图例列间距
 LEGEND_LABEL_SPACING = 0.35           # 图例各行间距
 LEGEND_BORDER_PAD = 0.50              # 轴内图例边框与内容间距
-FONT_SIZE_COLORBAR_TICK = 8           # 色条刻度数字字号
-FONT_SIZE_COLORBAR_LABEL = 12         # 色条标签字号
-FONT_SIZE_FIGURE_SUBTITLE = 12        # 整图副标题或顶部补充说明字号
-FONT_SIZE_FOOTNOTE = 10               # 图片底部脚注或技术说明字号
-FONT_SIZE_ANNOTATION = 12             # 主图内部注释文字字号
+FONT_SIZE_COLORBAR_TICK = 18          # 色条刻度数字字号
+FONT_SIZE_COLORBAR_LABEL = 18         # 色条标签字号
+FONT_SIZE_FIGURE_SUBTITLE = 18        # 整图副标题或顶部补充说明字号
+FONT_SIZE_FOOTNOTE = 14               # 图片底部脚注或技术说明字号
+FONT_SIZE_ANNOTATION = 18             # 主图内部注释文字字号
 AXIS_LABEL_PAD_X = 9                  # X 轴标签与刻度的垂直距离（pt）
 PANEL_TEXT_CLEARANCE_PT = 8           # 相邻子图与对方轴标签之间的最小安全距离（pt）
 
@@ -65,7 +65,7 @@ HALF_MARGIN_LEFT = 0.16               # 半栏普通图主图左边界；可见�
 HALF_MARGIN_RIGHT = 0.95              # 半栏普通图主图右边界；与左侧可见内容留白平衡
 HALF_MARGIN_TOP = 0.88                # 半栏图主图顶部，预留 16 pt 面板标题
 HALF_MARGIN_BOTTOM = 0.13             # 半栏图主图底部，保留标签安全区并减少空白
-HALF_Y_AXIS_LABEL_X = -0.11           # 半栏图 Y 标签固定槽（axes 坐标）
+HALF_Y_AXIS_LABEL_X = -0.14           # 半栏图 Y 标签固定槽（axes 坐标；适配 20/18 pt 字体）
 HALF_CBAR_AXES_RIGHT = 0.82           # 带色条半栏图的主图右边界
 HALF_CBAR_LEFT = 0.85                 # 半栏色条固定槽左边界
 HALF_CBAR_WIDTH = 0.025               # 半栏色条固定宽度
@@ -80,7 +80,7 @@ MAX_LEGEND_HEIGHT_FRACTION = 0.36     # 图例高度最多占主图高度的比�
 LEGEND_HEIGHT_GROWTH = 1.15           # 图例过大时每轮增加的画布高度倍率
 LEGEND_HEIGHT_MAX_PASSES = 6          # 自动拉高画布的最大迭代次数
 LEGEND_DATA_PAD_FRACTION = 0.06       # 图例与数据最高点之间的最小纵向留白比例
-PAPER_SAVE_DPI = 600                  # 论文 PNG 的统一输出分辨率
+PAPER_SAVE_DPI = 600                  # 论文位图兼容输出分辨率（PDF/SVG 不依赖该值）
 EXPORT_CONTENT_PAD_IN = 0.06          # 可见内容四周统一保留 0.06 inch 安全留白
 
 mpl.rcParams.update({
@@ -111,7 +111,7 @@ ATLAS_FIG_H = canonical_full_panel_width_inches() * (2 + PANEL_HSPACE) / (
 
 # 坐标轴标签使用 axes 坐标固定占位，不依赖刻度文字的实际宽度。
 # 例如 0–90 的两位数刻度与 0–100 的三位数刻度不会再推移 Y 轴标签。
-Y_AXIS_LABEL_X = -0.09                # 比旧值增加标签—刻度间隔，并兼顾三列安全区
+Y_AXIS_LABEL_X = -0.09                # 整栏三列默认 Y 标签槽；避免侵入相邻 panel
 Y_AXIS_LABEL_Y = 0.50
 
 # Lab 综合图：外层 3 个 bundle 等宽；色条只占用所属 bundle 的内部空间。
@@ -123,7 +123,7 @@ PANEL_CBAR_WSPACE = 0.08
 LAB_COMBINED_PANEL_WSPACE = PANEL_WSPACE
 # 仅为面板标题和坐标轴标签保留边界；整图说明放入论文 caption。
 LAB_COMBINED_MARGIN_TOP = 0.85
-LAB_COMBINED_MARGIN_BOTTOM = 0.14
+LAB_COMBINED_MARGIN_BOTTOM = 0.18
 
 # 双栏整宽、单行三面板（无色条）布局。
 FULL_THREE_PANEL_MARGIN_TOP = 0.90     # 面板顶部边界
@@ -480,15 +480,57 @@ def apply_axis_typography(ax: Axes) -> None:
         label.set_fontweight(FONT_WEIGHT_AXIS_LABEL)
     ax.title.set_fontsize(FONT_SIZE_PANEL_TITLE)
     ax.title.set_fontweight(FONT_WEIGHT_PANEL_TITLE)
+    apply_panel_title_style(ax)
     ax.tick_params(axis="both", which="major", labelsize=FONT_SIZE_TICK)
     ax.xaxis.labelpad = AXIS_LABEL_PAD_X
+
+
+PANEL_TITLE_LABEL_GAP = "  "
+PANEL_TITLE_HANGING_INDENT = "      "
+
+
+def format_panel_title(text: str) -> str:
+    """Bold panel labels and add hanging indent for wrapped panel titles.
+
+    Example:
+        (a)  First line
+             second line
+    """
+    text = str(text)
+    match = re.match(r"^\(([a-f])\)\s*(.*)$", text, flags=re.DOTALL)
+    if not match:
+        return text
+
+    label, title_body = match.groups()
+    lines = title_body.splitlines()
+    if not lines:
+        return rf"$\bf{{({label})}}$"
+    first_line = lines[0]
+    continuation = [
+        f"{PANEL_TITLE_HANGING_INDENT}{line}" if line.strip() else line
+        for line in lines[1:]
+    ]
+    return "\n".join([rf"$\bf{{({label})}}${PANEL_TITLE_LABEL_GAP}{first_line}", *continuation])
+
+
+def apply_panel_title_style(ax: Axes) -> None:
+    """Left-align panel titles and emphasize the leading (a)/(b)/... label."""
+    current = ax.get_title()
+    if current:
+        ax.set_title("", loc="center")
+        ax.set_title(
+            format_panel_title(current),
+            loc="left",
+            fontsize=FONT_SIZE_PANEL_TITLE,
+            fontweight=FONT_WEIGHT_PANEL_TITLE,
+        )
 
 
 def _style_legend_artist(legend, *, framed: bool) -> None:
     """Apply the shared typography, spacing, and frame style to a legend."""
     if legend is None:
         return
-    legend.set_frame_on(framed)
+    legend.set_frame_on(False)
     legend.handlelength = LEGEND_HANDLE_LENGTH
     legend.handletextpad = LEGEND_HANDLE_TEXT_PAD
     legend.columnspacing = LEGEND_COLUMN_SPACING
@@ -498,7 +540,7 @@ def _style_legend_artist(legend, *, framed: bool) -> None:
     frame.set_facecolor("white")
     frame.set_edgecolor(LEGEND_FRAME_EDGE_COLOR)
     frame.set_linewidth(LEGEND_FRAME_LINEWIDTH)
-    frame.set_alpha(LEGEND_FRAME_ALPHA if framed else 0.0)
+    frame.set_alpha(0.0)
     for text_artist in legend.get_texts():
         text_artist.set_fontfamily(FONT_FAMILY)
         text_artist.set_fontsize(FONT_SIZE_LEGEND)
@@ -518,7 +560,7 @@ def apply_legend_typography(
         return
     if loc is not None:
         legend.set_loc(loc)
-    _style_legend_artist(legend, framed=True)
+    _style_legend_artist(legend, framed=False)
 
 
 def add_axes_legend(ax: Axes, *, handles=None, labels=None, ncol: int = 1, **kwargs):
@@ -526,8 +568,8 @@ def add_axes_legend(ax: Axes, *, handles=None, labels=None, ncol: int = 1, **kwa
     defaults = {
         "loc": LEGEND_AXES_LOCATION,
         "ncol": ncol,
-        "frameon": True,
-        "framealpha": LEGEND_FRAME_ALPHA,
+        "frameon": False,
+        "framealpha": 0.0,
         "fancybox": False,
         "fontsize": FONT_SIZE_LEGEND,
         "handlelength": LEGEND_HANDLE_LENGTH,
@@ -543,8 +585,130 @@ def add_axes_legend(ax: Axes, *, handles=None, labels=None, ncol: int = 1, **kwa
         legend = ax.legend(handles=handles, **defaults)
     else:
         legend = ax.legend(handles=handles, labels=labels, **defaults)
-    _style_legend_artist(legend, framed=True)
+    _style_legend_artist(legend, framed=False)
     return legend
+
+
+def _artist_display_bbox(artist, renderer):
+    """Return a finite display-coordinate bbox for overlap checks, if possible."""
+    if artist is None or not getattr(artist, "get_visible", lambda: True)():
+        return None
+    try:
+        bbox = artist.get_window_extent(renderer)
+    except Exception:
+        return None
+    if bbox is None:
+        return None
+    points = np.asarray(bbox.get_points(), dtype=float)
+    if not np.isfinite(points).all():
+        return None
+    if bbox.width <= 0 or bbox.height <= 0:
+        return None
+    return bbox
+
+
+def _legend_overlap_score(legend, targets, renderer) -> float:
+    legend_box = _artist_display_bbox(legend, renderer)
+    if legend_box is None:
+        return 0.0
+    score = 0.0
+    for target in targets:
+        target_box = _artist_display_bbox(target, renderer)
+        if target_box is None:
+            continue
+        overlap = Bbox.intersection(legend_box, target_box)
+        if overlap is not None:
+            score += float(overlap.width * overlap.height)
+    return score
+
+
+def place_legend_avoiding_content(
+    ax: Axes,
+    *,
+    handles=None,
+    labels=None,
+    avoid_artists=None,
+    locs: tuple[str, ...] = (
+        "upper right", "upper left", "lower left", "lower right",
+        "center right", "center left",
+    ),
+    split_if_needed: bool = False,
+    ncol: int = 1,
+    framealpha: float = LEGEND_FRAME_ALPHA,
+):
+    """Place an in-axes legend where it least overlaps data/annotations.
+
+    If all candidate positions still overlap and ``split_if_needed`` is true,
+    the legend is split into two smaller legends placed at the two best
+    candidate slots.  Markers/lines remain untouched; only legend artists move.
+    """
+    if handles is None or labels is None:
+        handles, labels = ax.get_legend_handles_labels()
+    handles = list(handles)
+    labels = list(labels)
+    if not handles:
+        return None
+
+    targets = list(ax.lines) + list(ax.collections)
+    if avoid_artists is not None:
+        targets.extend(list(avoid_artists))
+    targets = [target for target in targets if target not in handles]
+
+    base_kwargs = {
+        "ncol": ncol,
+        "frameon": False,
+        "framealpha": 0.0,
+        "fancybox": False,
+        "fontsize": FONT_SIZE_LEGEND,
+        "handlelength": LEGEND_HANDLE_LENGTH,
+        "handletextpad": LEGEND_HANDLE_TEXT_PAD,
+        "columnspacing": LEGEND_COLUMN_SPACING,
+        "labelspacing": LEGEND_LABEL_SPACING,
+        "borderpad": LEGEND_BORDER_PAD,
+    }
+
+    scored: list[tuple[float, str]] = []
+    best_loc = locs[0]
+    best_score = float("inf")
+    for loc in locs:
+        legend = ax.legend(handles=handles, labels=labels, loc=loc, **base_kwargs)
+        _style_legend_artist(legend, framed=False)
+        ax.figure.canvas.draw()
+        renderer = ax.figure.canvas.get_renderer()
+        score = _legend_overlap_score(legend, targets, renderer)
+        scored.append((score, loc))
+        if score < best_score:
+            best_score = score
+            best_loc = loc
+        if score == 0:
+            return legend
+        legend.remove()
+
+    if not split_if_needed or len(handles) < 3:
+        legend = ax.legend(handles=handles, labels=labels, loc=best_loc, **base_kwargs)
+        _style_legend_artist(legend, framed=False)
+        return legend
+
+    scored.sort(key=lambda item: item[0])
+    loc_a = scored[0][1]
+    loc_b = next((loc for _, loc in scored if loc != loc_a), scored[1][1])
+    split_at = int(np.ceil(len(handles) / 2))
+    legend_a = ax.legend(
+        handles=handles[:split_at],
+        labels=labels[:split_at],
+        loc=loc_a,
+        **base_kwargs,
+    )
+    _style_legend_artist(legend_a, framed=False)
+    ax.add_artist(legend_a)
+    legend_b = ax.legend(
+        handles=handles[split_at:],
+        labels=labels[split_at:],
+        loc=loc_b,
+        **base_kwargs,
+    )
+    _style_legend_artist(legend_b, framed=False)
+    return legend_b
 
 
 def apply_colorbar_typography(cbar) -> None:
@@ -688,14 +852,14 @@ def add_bundle_title(
     """在完整 bundle（主图 + 可选色条）上方居中放置面板标题。"""
     bbox = gs_outer[col].get_position(fig)
     defaults = {
-        "ha": "center",
+        "ha": "left",
         "va": "bottom",
         "clip_on": False,
         "fontsize": FONT_SIZE_PANEL_TITLE,
         "fontweight": FONT_WEIGHT_PANEL_TITLE,
     }
     defaults.update(kwargs)
-    return fig.text((bbox.x0 + bbox.x1) / 2, bbox.y1 + y_pad, text, **defaults)
+    return fig.text(bbox.x0, bbox.y1 + y_pad, format_panel_title(text), **defaults)
 
 
 def validate_panel_geometry(
@@ -779,7 +943,7 @@ def validate_text_within_canvas(fig: Figure, *, tolerance_px: float = 1.0) -> No
 
 
 def save_svg_png(fig: Figure, svg_path, png_path, *, dpi: int = PAPER_SAVE_DPI) -> None:
-    """Save SVG/PNG cropped to visible content with a fixed four-side pad."""
+    """Save SVG plus a PDF/PNG companion cropped to visible content with fixed padding."""
     validate_english_figure(fig)
     validate_text_within_canvas(fig)
     fig.canvas.draw()
@@ -799,7 +963,17 @@ def save_svg_png(fig: Figure, svg_path, png_path, *, dpi: int = PAPER_SAVE_DPI) 
         "pad_inches": 0,
     }
     fig.savefig(svg_path, format="svg", **save_kwargs)
-    fig.savefig(png_path, format="png", dpi=dpi, **save_kwargs)
+
+    companion_suffix = str(png_path).lower().rsplit(".", 1)[-1]
+    if companion_suffix == "pdf":
+        fig.savefig(png_path, format="pdf", **save_kwargs)
+    elif companion_suffix == "png":
+        fig.savefig(png_path, format="png", dpi=dpi, **save_kwargs)
+    else:
+        raise ValueError(
+            "save_svg_png only supports a .pdf or .png companion output; "
+            f"got: {png_path}"
+        )
 
 
 def make_lab_combined_gridspec(

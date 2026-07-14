@@ -3,7 +3,7 @@
 
 Output:
   - data_design/analysis_cielab_trajectory_response_overview.svg
-  - data_image/analysis_cielab_trajectory_response_overview.png
+  - data_image/analysis_cielab_trajectory_response_overview.pdf
 """
 
 from __future__ import annotations
@@ -16,6 +16,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib.gridspec import GridSpec
+from matplotlib.lines import Line2D
 
 from paper_figure_layout import (
     FIG_W,
@@ -24,11 +25,12 @@ from paper_figure_layout import (
     PANEL_WSPACE,
     apply_axis_typography,
     apply_fixed_y_label_position,
-    apply_legend_typography,
     apply_shared_xy_axis_scale,
     apply_square_panel_box,
     atlas_visible_x_bounds,
     canonical_full_panel_width_inches,
+    FONT_SIZE_LEGEND,
+    add_axes_legend,
     save_svg_png,
     thin_overlapping_ticks,
     validate_panel_geometry,
@@ -41,7 +43,7 @@ LAB_FILE = ROOT / "data" / "Lab训练总表.csv"
 IMAGE_DIR = ROOT / "data_image"
 DESIGN_DIR = ROOT / "data_design"
 OUTPUT_SVG = DESIGN_DIR / "analysis_cielab_trajectory_response_overview.svg"
-OUTPUT_PNG = IMAGE_DIR / "analysis_cielab_trajectory_response_overview.png"
+OUTPUT_PDF = IMAGE_DIR / "analysis_cielab_trajectory_response_overview.pdf"
 
 CLASS_NAMES = {
     "C1": "Ochre", "C2": "Cinnabar", "C3": "Realgar", "C4": "Orpiment",
@@ -58,20 +60,20 @@ CLASS_COLORS = {
 PANEL_SPECS = [
     {
         "groups": [f"C{i}" for i in range(1, 8)],
-        "path_title": "(a) Mineral: CIELAB Trajectories",
-        "bar_title": "(d) Mineral: Total Response",
+        "path_title": "(a) Mineral trajectories",
+        "bar_title": "(d) Mineral response",
         "direction": "G1 \u2192 G4",
     },
     {
         "groups": ["C8", "C9", "C10"],
-        "path_title": "(b) Plant: CIELAB Trajectories",
-        "bar_title": "(e) Plant: Total Response",
+        "path_title": "(b) Plant trajectories",
+        "bar_title": "(e) Plant response",
         "direction": "8.33% \u2192 1.96%",
     },
     {
         "groups": ["C11", "C12"],
-        "path_title": "(c) Composite Plant: CIELAB Trajectories",
-        "bar_title": "(f) Composite Plant: Total Response",
+        "path_title": "(c) Composite plant trajectories",
+        "bar_title": "(f) Composite response",
         "direction": "20% \u2192 80%",
     },
 ]
@@ -136,10 +138,12 @@ def summarize_response(df: pd.DataFrame) -> pd.DataFrame:
 
 def common_response_y_scale(summary: pd.DataFrame) -> tuple[float, np.ndarray]:
     max_response = float(summary["Response_intensity"].max())
-    y_upper = float(np.ceil(max_response * 1.18 / 5.0) * 5.0)
+    y_upper = float(np.ceil(max_response * 1.15 / 5.0) * 5.0)
     y_upper = max(5.0, y_upper)
-    tick_step = 5.0 if y_upper <= 45 else 10.0
+    tick_step = max(5.0, float(np.ceil((y_upper / 3.0) / 5.0) * 5.0))
     y_ticks = np.arange(0, y_upper + tick_step * 0.5, tick_step)
+    if y_ticks[-1] < y_upper:
+        y_ticks = np.append(y_ticks, y_upper)
     return y_upper, y_ticks
 
 
@@ -147,9 +151,12 @@ def make_combined_figure() -> tuple[plt.Figure, tuple[plt.Axes, ...], tuple[plt.
     """Create a 2×3 layout where the response row is half-height."""
     visible_left, visible_right = atlas_visible_x_bounds()
     top_panel_width_in = canonical_full_panel_width_inches()
-    usable_height_fraction = 0.90 - 0.08
+    top = 0.80
+    bottom = 0.08
+    usable_height_fraction = top - bottom
     fig_h = top_panel_width_in * (1.0 + 0.50 + PANEL_HSPACE) / usable_height_fraction
     fig = plt.figure(figsize=(FIG_W, fig_h), facecolor="white")
+    local_wspace = 0.24
     gs = GridSpec(
         2,
         3,
@@ -157,11 +164,11 @@ def make_combined_figure() -> tuple[plt.Figure, tuple[plt.Axes, ...], tuple[plt.
         height_ratios=[1.0, 0.50],
         width_ratios=[1, 1, 1],
         hspace=PANEL_HSPACE,
-        wspace=PANEL_WSPACE,
+        wspace=local_wspace,
         left=visible_left,
         right=visible_right,
-        top=0.90,
-        bottom=0.08,
+        top=top,
+        bottom=bottom,
     )
     path_axes = tuple(fig.add_subplot(gs[0, col]) for col in range(3))
     response_axes = tuple(fig.add_subplot(gs[1, col]) for col in range(3))
@@ -181,24 +188,45 @@ def draw_trajectory_panel(ax: plt.Axes, df: pd.DataFrame, groups: list[str], tit
             linewidth=2.0,
             marker="o",
             markersize=4.5,
-            label=f"{group} {CLASS_NAMES[group]}",
         )
         ax.scatter(a[0], b[0], color=color, marker="o", s=34,
                    edgecolors="white", linewidths=0.5, zorder=4)
         ax.scatter(a[-1], b[-1], color=color, marker="D", s=38,
                    edgecolors="white", linewidths=0.5, zorder=4)
-        ax.annotate("1", (a[0], b[0]), xytext=(3, 3), textcoords="offset points", fontsize=8)
-        ax.annotate("4", (a[-1], b[-1]), xytext=(3, 3), textcoords="offset points", fontsize=8)
 
     ax.set_xlabel("a*")
     ax.set_ylabel("b*")
-    ax.set_title(f"{title}\n{direction}", pad=10)
+    ax.set_title(title, pad=10)
+    ax.text(
+        0.03, 0.97, direction,
+        transform=ax.transAxes,
+        ha="left",
+        va="top",
+        fontsize=FONT_SIZE_ANNOTATION,
+        color="#444444",
+    )
     ax.grid(True, alpha=0.28)
-    ax.legend(loc="best", framealpha=0.86)
     apply_axis_typography(ax)
     apply_fixed_y_label_position(ax)
     apply_square_panel_box(ax)
-    apply_legend_typography(ax)
+    handles = [
+        Line2D(
+            [0], [0],
+            color=CLASS_COLORS[group],
+            marker="o",
+            linewidth=1.7,
+            markersize=5,
+            label=group,
+        )
+        for group in groups
+    ]
+    legend = add_axes_legend(
+        ax,
+        handles=handles,
+        ncol=1,
+        loc="upper right",
+    )
+    legend.set_frame_on(False)
 
 
 def draw_response_panel(
@@ -243,7 +271,7 @@ def draw_response_panel(
         )
 
     apply_axis_typography(ax)
-    apply_fixed_y_label_position(ax, x=-0.07)
+    apply_fixed_y_label_position(ax, x=-0.09)
     thin_overlapping_ticks(ax.figure, ax)
 
 
@@ -283,12 +311,12 @@ def main() -> None:
 
     validate_panel_geometry(fig, [(ax, None) for ax in path_axes])
     validate_panel_geometry(fig, [(ax, None) for ax in response_axes])
-    save_svg_png(fig, OUTPUT_SVG, OUTPUT_PNG)
+    save_svg_png(fig, OUTPUT_SVG, OUTPUT_PDF)
     plt.close(fig)
 
     print(f"Samples: {len(df)} (12 classes × 4 gradients)")
     print(f"Saved: {OUTPUT_SVG}")
-    print(f"Saved: {OUTPUT_PNG}")
+    print(f"Saved: {OUTPUT_PDF}")
 
 
 if __name__ == "__main__":

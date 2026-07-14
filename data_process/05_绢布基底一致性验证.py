@@ -22,7 +22,10 @@ from matplotlib.patches import Rectangle
 from paper_figure_layout import (
     adaptive_scatter_size,
     FIG_W,
+    FONT_SIZE_ANNOTATION,
+    FONT_SIZE_PANEL_TITLE,
     FONT_SIZE_TICK,
+    FONT_WEIGHT_PANEL_TITLE,
     FULL_THREE_PANEL_FIG_H,
     FULL_THREE_PANEL_MARGIN_BOTTOM,
     FULL_THREE_PANEL_MARGIN_TOP,
@@ -31,6 +34,8 @@ from paper_figure_layout import (
     apply_flexible_panel_box,
     apply_legend_typography,
     atlas_visible_x_bounds,
+    format_panel_title,
+    place_legend_avoiding_content,
     save_svg_png,
     thin_overlapping_ticks,
     validate_panel_geometry,
@@ -54,7 +59,7 @@ DELTA_E_DETAIL_FILE = DATA_ANALYSIS_DIR / "method_silk_substrate_pairwise_delta_
 DELTA_E_STATS_FILE = DATA_ANALYSIS_DIR / "method_silk_substrate_pairwise_delta_e_summary.csv"
 
 COMBINED_FIG_SVG = DATA_DESIGN_DIR / "method_silk_substrate_consistency.svg"
-COMBINED_FIG_PNG = DATA_IMAGE_DIR / "method_silk_substrate_consistency.png"
+COMBINED_FIG_PDF = DATA_IMAGE_DIR / "method_silk_substrate_consistency.pdf"
 
 SPECTRUM_WAVELENGTHS = list(range(380, 781))
 EXPECTED_SILK_SAMPLE_COUNT = 7
@@ -138,9 +143,9 @@ def draw_spectrum_panel(ax: plt.Axes, corrected: pd.DataFrame, stats: pd.DataFra
         ax.plot(
             SPECTRUM_WAVELENGTHS,
             curve,
-            color="#9A9A9A",
-            linewidth=0.9,
-            alpha=0.42,
+            color="#6F6F6F",
+            linewidth=1.15,
+            alpha=0.58,
             label=f"Individual spectra (n={len(labels)})" if index == 0 else "_nolegend_",
         )
 
@@ -153,14 +158,14 @@ def draw_spectrum_panel(ax: plt.Axes, corrected: pd.DataFrame, stats: pd.DataFra
         zorder=10,
     )
 
-    ax.set_title("(b) Reflectance-Curve\nConsistency", pad=8)
+    ax.set_title("")
     ax.set_xlabel("Wavelength (nm)")
     ax.set_ylabel("Reflectance (%)")
     ax.set_xlim(380, 780)
     ax.set_ylim(0, 100)
     ax.set_yticks(np.arange(0, 101, 10))
     ax.grid(True, linestyle=":", linewidth=0.8, alpha=0.35)
-    ax.legend(loc="lower right", framealpha=0.92)
+    place_legend_avoiding_content(ax, split_if_needed=True, framealpha=0.92)
 
 
 def compute_pairwise_delta_e(df: pd.DataFrame):
@@ -229,22 +234,65 @@ def draw_delta_e_panel(ax: plt.Axes, detail: pd.DataFrame, stats: pd.DataFrame):
         linewidths=0.8,
         alpha=0.86,
         zorder=4,
-        label=f"Pairwise values (n={pairwise_count})",
     )
 
-    ax.axhline(mean_delta_e, color="#C92A2A", linestyle="-", linewidth=2.0, alpha=0.82, label=f"Mean = {mean_delta_e:.4f}")
-    ax.axhline(min_delta_e, color="#495057", linestyle="--", linewidth=1.9, alpha=0.82, label=f"Min = {min_delta_e:.4f}")
-    ax.axhline(max_delta_e, color="#F08C00", linestyle="--", linewidth=2.0, alpha=0.82, label=f"Max = {max_delta_e:.4f}")
+    summary_lines = [
+        ("Mean", mean_delta_e, "#C92A2A", "-", 2.0),
+        ("Min", min_delta_e, "#495057", "--", 1.9),
+        ("Max", max_delta_e, "#F08C00", "--", 2.0),
+    ]
+    for name, value, color, linestyle, linewidth in summary_lines:
+        ax.axhline(
+            value,
+            color=color,
+            linestyle=linestyle,
+            linewidth=linewidth,
+            alpha=0.82,
+            zorder=2,
+        )
 
-    ax.set_title("(c) Pairwise ΔE*ab\nDistribution", pad=8)
+    ax.set_title("")
     ax.set_xlim(0.55, 1.45)
     y_upper = max(1.08, max_delta_e * 1.18)
     ax.set_ylim(0, y_upper)
+    line_label_offsets = {
+        "Mean": 0.052,
+        "Min": 0.040,
+        "Max": -0.035,
+    }
+    for name, value, color, _linestyle, _linewidth in summary_lines:
+        ax.annotate(
+            f"{name} = {value:.4f}",
+            xy=(0.57, value),
+            xytext=(0.57, value + y_upper * line_label_offsets[name]),
+            ha="left",
+            va="center",
+            fontsize=FONT_SIZE_ANNOTATION,
+            color=color,
+            bbox={
+                "facecolor": "white",
+                "edgecolor": "none",
+                "alpha": 0.72,
+                "pad": 1.6,
+            },
+            zorder=6,
+        )
+    point_note_index = int(np.argmax(jitter_x))
+    ax.annotate(
+        f"Pairwise values\n(n={pairwise_count})",
+        xy=(jitter_x[point_note_index], values[point_note_index]),
+        xytext=(5, -14),
+        textcoords="offset points",
+        ha="left",
+        va="top",
+        fontsize=FONT_SIZE_ANNOTATION,
+        color="#4D95C7",
+        zorder=6,
+    )
     ax.set_xticks([1])
     ax.set_xticklabels(["Silk substrates"])
     ax.set_ylabel("Pairwise ΔE*ab")
     ax.grid(axis="y", linestyle=":", linewidth=0.8, alpha=0.35)
-    ax.legend(loc="upper right", framealpha=0.93)
 
 
 def draw_sample_color_panel(ax: plt.Axes, df: pd.DataFrame):
@@ -263,8 +311,31 @@ def draw_sample_color_panel(ax: plt.Axes, df: pd.DataFrame):
 
     ax.set_xlim(0, 1)
     ax.set_ylim(0, n_rows)
-    ax.set_title("(a) Silk Sample\nColor Matrix", pad=8)
+    ax.set_title("")
     ax.set_axis_off()
+
+
+def add_aligned_panel_titles(fig, ax_colors, ax_spectrum, ax_delta_e):
+    """Use one figure-level title baseline so panel titles are horizontally aligned."""
+    fig.canvas.draw()
+    axes = (ax_colors, ax_spectrum, ax_delta_e)
+    title_y = max(ax.get_position().y1 for ax in axes) + 0.012
+    title_specs = [
+        (ax_colors, "(a) Silk Sample Color Matrix", 0.02),
+        (ax_spectrum, "(b) Reflectance-Curve Consistency", 0.00),
+        (ax_delta_e, "(c) Pairwise ΔE*ab Distribution", 0.00),
+    ]
+    for ax, title, x_fraction in title_specs:
+        bbox = ax.get_position()
+        fig.text(
+            bbox.x0 + bbox.width * x_fraction,
+            title_y,
+            format_panel_title(title),
+            ha="left",
+            va="bottom",
+            fontsize=FONT_SIZE_PANEL_TITLE,
+            fontweight=FONT_WEIGHT_PANEL_TITLE,
+        )
 
 
 def plot_combined_figure(
@@ -278,10 +349,10 @@ def plot_combined_figure(
     visible_left, visible_right = atlas_visible_x_bounds()
     grid = GridSpec(
         1, 3, figure=fig,
-        width_ratios=[0.60, 1.00, 1.40],
+        width_ratios=[0.82, 1.00, 1.28],
         wspace=0.26,
         left=visible_left, right=visible_right,
-        top=FULL_THREE_PANEL_MARGIN_TOP,
+        top=0.84,
         bottom=FULL_THREE_PANEL_MARGIN_BOTTOM,
     )
     ax_colors = fig.add_subplot(grid[0, 0])
@@ -299,11 +370,16 @@ def plot_combined_figure(
             apply_fixed_y_label_position(ax)
         thin_overlapping_ticks(fig, ax)
         apply_flexible_panel_box(ax)
-        apply_legend_typography(ax)
+        apply_legend_typography(ax, loc=None)
+
+    for ax in (ax_colors, ax_spectrum, ax_delta_e):
+        ax.set_title("", loc="center")
+        ax.set_title("", loc="left")
+    add_aligned_panel_titles(fig, ax_colors, ax_spectrum, ax_delta_e)
 
     validate_panel_geometry(fig, [(ax, None) for ax in (ax_colors, ax_spectrum, ax_delta_e)])
 
-    save_svg_png(fig, COMBINED_FIG_SVG, COMBINED_FIG_PNG)
+    save_svg_png(fig, COMBINED_FIG_SVG, COMBINED_FIG_PDF)
     plt.close(fig)
 
 
@@ -327,7 +403,7 @@ def main():
     print(f"  {DELTA_E_DETAIL_FILE.name}")
     print(f"  {DELTA_E_STATS_FILE.name}")
     print(f"  {COMBINED_FIG_SVG.name}")
-    print(f"  {COMBINED_FIG_PNG.name}")
+    print(f"  {COMBINED_FIG_PDF.name}")
 
 
 if __name__ == "__main__":

@@ -39,6 +39,9 @@ from paper_figure_layout import (
     apply_fixed_y_label_position,
     apply_flexible_panel_box,
     apply_square_panel_box,
+    canonical_full_panel_width_inches,
+    FONT_SIZE_LEGEND,
+    place_legend_avoiding_content,
     save_svg_png,
     thin_overlapping_ticks,
     validate_english_figure,
@@ -61,7 +64,7 @@ RULE_FILE = DATA_DIR / "编号规则.csv"
 
 OUTPUT_STEM = "dataset_mixture_atlas_overview"
 OUTPUT_SVG = DATA_DESIGN_DIR / f"{OUTPUT_STEM}.svg"
-OUTPUT_PNG = DATA_IMAGE_DIR / f"{OUTPUT_STEM}.png"
+OUTPUT_PDF = DATA_IMAGE_DIR / f"{OUTPUT_STEM}.pdf"
 OUTPUT_MANIFEST = DATA_ANALYSIS_DIR / f"{OUTPUT_STEM}_manifest.csv"
 
 N_TABLE_ROWS = 944
@@ -80,6 +83,8 @@ SAVE_DPI = 600
 EXCLUDED_RGB = np.array([240, 240, 240], dtype=float) / 255.0
 PANEL_SIZE_RATIOS = PANEL_COL_RATIOS  # 模板外层三列等宽
 ATLAS_ROW_HEIGHT_RATIOS = [0.58, 0.42]  # 上排色块矩阵为视觉核心，下排光谱更紧凑
+ATLAS_LOCAL_HSPACE = 0.30  # 字体放大后，上排 x 轴标签与下排标题需要更大行距
+ATLAS_LOCAL_BOTTOM = 0.16  # 预留整图底部共享光谱图例
 SPECTRUM_P5_P95_COLOR = "#DCE6F0"
 SPECTRUM_IQR_COLOR = "#9FBAD1"
 SPECTRUM_ALL_CURVE_COLOR = "#355C7D"
@@ -418,6 +423,40 @@ def draw_matrix_grid_lines(ax, n_rows: int, n_cols: int, row_vpg: int, col_vpg: 
     )
 
 
+def spectrum_legend_handles() -> list:
+    return [
+        Line2D(
+            [0], [0],
+            color=SPECTRUM_ALL_CURVE_COLOR,
+            alpha=0.85,
+            linewidth=0.8,
+            label="Measured spectra",
+        ),
+        Patch(
+            facecolor=SPECTRUM_P5_P95_COLOR,
+            edgecolor="none",
+            alpha=0.72,
+            label="P5–P95 reflectance range",
+        ),
+        Patch(
+            facecolor=SPECTRUM_IQR_COLOR,
+            edgecolor="none",
+            alpha=0.78,
+            label="P25–P75 interquartile range",
+        ),
+    ]
+
+
+def spectrum_line_legend_handles() -> tuple[list, list[str]]:
+    handles = spectrum_legend_handles()[:1]
+    return handles, [handle.get_label() for handle in handles]
+
+
+def spectrum_band_legend_handles() -> tuple[list, list[str]]:
+    handles = spectrum_legend_handles()[1:]
+    return handles, [handle.get_label() for handle in handles]
+
+
 def plot_spectrum_panel(ax, spec_grid: np.ndarray, spec: MatrixSpec, subtitle: str):
     """横轴 λ、纵轴 R(%)，叠加该矩阵全部实测 R(λ) 曲线。"""
     spectra = collect_unique_spectra(spec_grid, spec)
@@ -461,38 +500,10 @@ def plot_spectrum_panel(ax, spec_grid: np.ndarray, spec: MatrixSpec, subtitle: s
             zorder=3,
             **line_style,
         )
-    legend_handles = [
-        Line2D(
-            [0], [0],
-            color=SPECTRUM_ALL_CURVE_COLOR,
-            alpha=0.85,
-            linewidth=0.8,
-            label="Measured spectra",
-        ),
-        Patch(
-            facecolor=SPECTRUM_P5_P95_COLOR,
-            edgecolor="none",
-            alpha=0.72,
-            label="P5–P95 reflectance range",
-        ),
-        Patch(
-            facecolor=SPECTRUM_IQR_COLOR,
-            edgecolor="none",
-            alpha=0.78,
-            label="P25–P75 interquartile range",
-        ),
-    ]
-    add_axes_legend(
-        ax,
-        handles=legend_handles,
-        ncol=1,
-        loc="upper right",
-    )
-
     ax.set_xlabel("Wavelength (nm)")
     ax.set_ylabel("Reflectance (%)")
     apply_fixed_y_label_position(ax)
-    ax.set_title(f"{subtitle}\n(n = {len(spectra)} curves)", pad=6)
+    ax.set_title(f"{subtitle} (n = {len(spectra)} curves)", pad=6)
     apply_axis_typography(ax)
     apply_flexible_panel_box(ax, data_aspect_equal=False)
 
@@ -541,18 +552,23 @@ def plot_six_panel_figure(
     spec_grids: list[np.ndarray],
     manifests: list[pd.DataFrame],
 ) -> plt.Figure:
-    fig = plt.figure(figsize=(FIG_W, ATLAS_FIG_H), facecolor="white")
+    atlas_fig_h = (
+        canonical_full_panel_width_inches()
+        * (sum(ATLAS_ROW_HEIGHT_RATIOS) + ATLAS_LOCAL_HSPACE)
+        / ((ATLAS_MARGIN_TOP - ATLAS_LOCAL_BOTTOM) * ATLAS_ROW_HEIGHT_RATIOS[0])
+    )
+    fig = plt.figure(figsize=(FIG_W, atlas_fig_h), facecolor="white")
     gs = GridSpec(
         2, 3,
         figure=fig,
         width_ratios=PANEL_SIZE_RATIOS,
         height_ratios=ATLAS_ROW_HEIGHT_RATIOS,
-        hspace=PANEL_HSPACE,
+        hspace=ATLAS_LOCAL_HSPACE,
         wspace=PANEL_WSPACE,
         left=MARGIN_LEFT,
         right=MARGIN_RIGHT,
         top=ATLAS_MARGIN_TOP,
-        bottom=ATLAS_MARGIN_BOTTOM,
+        bottom=ATLAS_LOCAL_BOTTOM,
     )
 
     top_axes = []
@@ -580,6 +596,24 @@ def plot_six_panel_figure(
     for ax in [*top_axes, *bottom_axes]:
         thin_overlapping_ticks(fig, ax)
 
+    fig.canvas.draw()
+    line_handles, line_labels = spectrum_line_legend_handles()
+    place_legend_avoiding_content(
+        bottom_axes[1],
+        handles=line_handles,
+        labels=line_labels,
+        locs=("upper right", "upper left", "lower right", "lower left", "center right", "center left"),
+        ncol=1,
+    )
+    band_handles, band_labels = spectrum_band_legend_handles()
+    place_legend_avoiding_content(
+        bottom_axes[2],
+        handles=band_handles,
+        labels=band_labels,
+        locs=("lower left", "upper left", "lower right", "upper right", "center left", "center right"),
+        ncol=1,
+    )
+
     # 两排必须共享完全相同的三列边界，防止某个面板因标题或标签发生横向漂移。
     for col, (ax_top, ax_bottom) in enumerate(zip(top_axes, bottom_axes), start=1):
         top_box = ax_top.get_position()
@@ -594,7 +628,7 @@ def plot_six_panel_figure(
 
 
 def save_figure(fig: plt.Figure):
-    save_svg_png(fig, OUTPUT_SVG, OUTPUT_PNG, dpi=SAVE_DPI)
+    save_svg_png(fig, OUTPUT_SVG, OUTPUT_PDF, dpi=SAVE_DPI)
     plt.close(fig)
 
 
@@ -646,7 +680,7 @@ def main():
 
     print("\n输出文件:")
     print(f"  SVG: {OUTPUT_SVG}")
-    print(f"  PNG: {OUTPUT_PNG} ({SAVE_DPI} dpi)")
+    print(f"  PDF: {OUTPUT_PDF}")
     print(f"  排序清单: {OUTPUT_MANIFEST}")
     print("处理完成。")
 
