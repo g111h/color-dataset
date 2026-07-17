@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import re
+from pathlib import Path
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
@@ -943,7 +944,12 @@ def validate_text_within_canvas(fig: Figure, *, tolerance_px: float = 1.0) -> No
 
 
 def save_svg_png(fig: Figure, svg_path, png_path, *, dpi: int = PAPER_SAVE_DPI) -> None:
-    """Save SVG plus a PDF/PNG companion cropped to visible content with fixed padding."""
+    """Save SVG and its companion with fixed padding.
+
+    A PDF companion is treated as the formal paper output.  In that case an
+    additional same-stem PNG preview is written beside the SVG, so data_image
+    remains PDF-only while data_design contains both editable and preview files.
+    """
     validate_english_figure(fig)
     validate_text_within_canvas(fig)
     fig.canvas.draw()
@@ -967,6 +973,8 @@ def save_svg_png(fig: Figure, svg_path, png_path, *, dpi: int = PAPER_SAVE_DPI) 
     companion_suffix = str(png_path).lower().rsplit(".", 1)[-1]
     if companion_suffix == "pdf":
         fig.savefig(png_path, format="pdf", **save_kwargs)
+        preview_png_path = Path(svg_path).with_suffix(".png")
+        fig.savefig(preview_png_path, format="png", dpi=dpi, **save_kwargs)
     elif companion_suffix == "png":
         fig.savefig(png_path, format="png", dpi=dpi, **save_kwargs)
     else:

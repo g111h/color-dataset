@@ -19,7 +19,6 @@ from paper_figure_layout import (
     FONT_SIZE_ANNOTATION,
     FONT_SIZE_PANEL_TITLE,
     FONT_WEIGHT_AXIS_LABEL,
-    PAPER_SAVE_DPI,
     save_svg_png,
 )
 
@@ -39,8 +38,8 @@ DATA_DESIGN_DIR = PROJECT_ROOT / "data_design"
 OUTPUT_STEM = "appendix_representative_formulation_cases"
 OUTPUT_MANIFEST = DATA_ANALYSIS_DIR / f"{OUTPUT_STEM}_manifest.csv"
 OUTPUT_PDF = DATA_IMAGE_DIR / f"{OUTPUT_STEM}.pdf"
-OUTPUT_PNG = DATA_IMAGE_DIR / f"{OUTPUT_STEM}.png"
 OUTPUT_SVG = DATA_DESIGN_DIR / f"{OUTPUT_STEM}.svg"
+OUTPUT_PNG = DATA_DESIGN_DIR / f"{OUTPUT_STEM}.png"
 
 RANDOM_SEED = 20260715
 CASE_COUNT = 9
@@ -393,7 +392,6 @@ def make_figure(cases: list[Case]) -> int:
     for ax, case in zip(axes.flat, cases):
         clipped_blocks += draw_case(ax, case)
     save_svg_png(fig, OUTPUT_SVG, OUTPUT_PDF)
-    fig.savefig(OUTPUT_PNG, dpi=PAPER_SAVE_DPI, facecolor="white", edgecolor="none")
     plt.close(fig)
     return clipped_blocks
 

@@ -3,7 +3,7 @@
 944 样本 · 三类混合 Color Atlas 总览（6 面板）
 
 上排：矿物×矿物 (28×28) | 矿物×植物 (14×20) | 植物×植物 (20×20) 色块矩阵
-下排：380–700 nm 反射率曲线图（该矩阵全部实测 R(λ) 叠加）
+下排：380–780 nm 反射率曲线图（该矩阵全部实测 R(λ) 叠加）
 
 矿物×植物矩阵每类仅 2 行（实测为 Cx-3/Cx-4），不再为 Cx-1/Cx-2 留空行。
 """
@@ -76,7 +76,7 @@ BORDER_LINE = dict(color="white", linewidth=1.0)
 
 MINERAL_GROUP_RANGE = (1, 7)
 PLANT_GROUP_RANGE = (8, 12)
-WL_MIN, WL_MAX = 380, 700
+WL_MIN, WL_MAX = 380, 780
 N_WL = WL_MAX - WL_MIN + 1
 RFL_Y_MAX = 100.0
 SAVE_DPI = 600
@@ -463,6 +463,7 @@ def plot_spectrum_panel(ax, spec_grid: np.ndarray, spec: MatrixSpec, subtitle: s
     wavelengths = np.arange(WL_MIN, WL_MAX + 1, dtype=float)
 
     ax.set_xlim(WL_MIN, WL_MAX)
+    ax.set_xticks(np.arange(WL_MIN, WL_MAX + 1, 80))
     ax.set_ylim(0, RFL_Y_MAX)
     ax.set_facecolor("white")
     ax.grid(True, linestyle="--", linewidth=0.35, alpha=0.45, color="#CCCCCC")

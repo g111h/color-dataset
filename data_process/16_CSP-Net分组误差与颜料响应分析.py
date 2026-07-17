@@ -18,7 +18,6 @@ from scipy import stats
 from paper_figure_layout import (
     FONT_SIZE_ANNOTATION,
     FONT_SIZE_FOOTNOTE,
-    PAPER_SAVE_DPI,
     add_axes_legend,
     apply_axis_typography,
     apply_fixed_y_label_position,
@@ -51,8 +50,8 @@ OUTPUT_PAIR = DATA_ANALYSIS_DIR / "pigment_pair_error.csv"
 OUTPUT_WORST = DATA_ANALYSIS_DIR / "worst_10_samples.csv"
 OUTPUT_STEM = "cspnet_grouped_validation_error_analysis"
 OUTPUT_PDF = DATA_IMAGE_DIR / f"{OUTPUT_STEM}.pdf"
-OUTPUT_PNG = DATA_IMAGE_DIR / f"{OUTPUT_STEM}.png"
 OUTPUT_SVG = DATA_DESIGN_DIR / f"{OUTPUT_STEM}.svg"
+OUTPUT_PNG = DATA_DESIGN_DIR / f"{OUTPUT_STEM}.png"
 
 RANDOM_SEED = 20260715
 BOOTSTRAP_ITERATIONS = 10_000
@@ -415,7 +414,6 @@ def make_figure(df: pd.DataFrame, pigment: pd.DataFrame, worst: pd.DataFrame) ->
     apply_fixed_y_label_position(axes[1], x=-0.035)
     validate_panel_geometry(fig, [(ax, None) for ax in axes])
     save_svg_png(fig, OUTPUT_SVG, OUTPUT_PDF)
-    fig.savefig(OUTPUT_PNG, dpi=PAPER_SAVE_DPI, facecolor="white", edgecolor="none")
     plt.close(fig)
 
 
