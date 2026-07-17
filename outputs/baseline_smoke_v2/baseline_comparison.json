@@ -1,0 +1,199 @@
+{
+  "config": {
+    "train_csv": "data/Lab训练总表.csv",
+    "val_csv": "data/Lab验证总表.csv",
+    "test_csv": "",
+    "lab_csv": "data/Lab训练总表.csv",
+    "extra_lab_csv": [],
+    "rules_csv": "data/编号规则.csv",
+    "extra_rules_csv": [
+      "data/测试组编号.csv"
+    ],
+    "spectrum_min": 340.0,
+    "spectrum_max": 780.0,
+    "spectrum_step": 5.0,
+    "spectrum_feature_mode": "reflectance",
+    "no_spectrum": false,
+    "drop_input_feature": [],
+    "val_ratio": 0.15,
+    "test_ratio": 0.15,
+    "seed": 42,
+    "split_seed": null
+  },
+  "split_sizes": {
+    "train": 628,
+    "val": 134,
+    "test": 134
+  },
+  "feature_dims": {
+    "optical_only_per_pigment": 92,
+    "full_concat_per_pigment": 107
+  },
+  "train_options": {
+    "epochs": 2,
+    "batch_size": 64,
+    "lr": 0.002,
+    "weight_decay": 0.001,
+    "dropout": 0.02,
+    "hidden_dim": 128,
+    "embedding_dim": 64,
+    "patience": 2,
+    "min_delta": 0.0001,
+    "grad_clip": 5.0,
+    "loss_fn": "mse",
+    "huber_beta": 1.0,
+    "lr_scheduler_patience": 20
+  },
+  "results": [
+    {
+      "baseline": "cielab_arithmetic_mean",
+      "best_epoch": 0,
+      "val": {
+        "count": 134,
+        "mae_L": 7.155468940734863,
+        "mae_a": 6.2757568359375,
+        "mae_b": 5.510325908660889,
+        "mae_Lab": 6.313851356506348,
+        "delta_e76_mean": 12.318264961242676,
+        "delta_e76_median": 11.07059097290039,
+        "delta_e76_p95": 27.331510543823242,
+        "delta_e76_lt5_ratio": 0.21641791044776118
+      },
+      "test": {
+        "count": 134,
+        "mae_L": 7.601750373840332,
+        "mae_a": 7.353799819946289,
+        "mae_b": 5.761187553405762,
+        "mae_Lab": 6.905579566955566,
+        "delta_e76_mean": 13.631213188171387,
+        "delta_e76_median": 12.648955345153809,
+        "delta_e76_p95": 27.248897552490234,
+        "delta_e76_lt5_ratio": 0.08955223880597014
+      }
+    },
+    {
+      "baseline": "optical_only_symmetric_mlp",
+      "best_epoch": 2,
+      "trained_epochs": 2,
+      "train_options": {
+        "epochs": 2,
+        "batch_size": 64,
+        "lr": 0.002,
+        "weight_decay": 0.001,
+        "dropout": 0.02,
+        "hidden_dim": 128,
+        "embedding_dim": 64,
+        "patience": 2,
+        "min_delta": 0.0001,
+        "grad_clip": 5.0,
+        "loss_fn": "mse",
+        "huber_beta": 1.0,
+        "lr_scheduler_patience": 20
+      },
+      "val": {
+        "count": 134,
+        "mae_L": 6.482394695281982,
+        "mae_a": 8.58431339263916,
+        "mae_b": 8.216875076293945,
+        "mae_Lab": 7.761194229125977,
+        "delta_e76_mean": 15.352400779724121,
+        "delta_e76_median": 14.733890533447266,
+        "delta_e76_p95": 26.919109344482422,
+        "delta_e76_lt5_ratio": 0.029850746268656716,
+        "mse_normalized": 0.2908690095837437
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss_normalized": 0.862913355326197,
+          "val_loss_normalized": 0.5828918868036412,
+          "val_mae_Lab": 11.122371673583984,
+          "val_delta_e76_mean": 22.431917190551758,
+          "lr": 0.002
+        },
+        {
+          "epoch": 2,
+          "train_loss_normalized": 0.388522265253553,
+          "val_loss_normalized": 0.2908690095837437,
+          "val_mae_Lab": 7.761194229125977,
+          "val_delta_e76_mean": 15.352400779724121,
+          "lr": 0.002
+        }
+      ],
+      "test": {
+        "count": 134,
+        "mae_L": 6.357228755950928,
+        "mae_a": 8.549297332763672,
+        "mae_b": 8.38258171081543,
+        "mae_Lab": 7.763036251068115,
+        "delta_e76_mean": 15.691247940063477,
+        "delta_e76_median": 15.25332260131836,
+        "delta_e76_p95": 26.74542808532715,
+        "delta_e76_lt5_ratio": 0.007462686567164179,
+        "mse_normalized": 0.29432673129572795
+      }
+    },
+    {
+      "baseline": "non_symmetric_concat_mlp",
+      "best_epoch": 2,
+      "trained_epochs": 2,
+      "train_options": {
+        "epochs": 2,
+        "batch_size": 64,
+        "lr": 0.002,
+        "weight_decay": 0.001,
+        "dropout": 0.02,
+        "hidden_dim": 128,
+        "embedding_dim": 64,
+        "patience": 2,
+        "min_delta": 0.0001,
+        "grad_clip": 5.0,
+        "loss_fn": "mse",
+        "huber_beta": 1.0,
+        "lr_scheduler_patience": 20
+      },
+      "val": {
+        "count": 134,
+        "mae_L": 5.77348518371582,
+        "mae_a": 6.66489839553833,
+        "mae_b": 5.889324188232422,
+        "mae_Lab": 6.109235763549805,
+        "delta_e76_mean": 12.089975357055664,
+        "delta_e76_median": 11.035343170166016,
+        "delta_e76_p95": 24.49738121032715,
+        "delta_e76_lt5_ratio": 0.13432835820895522,
+        "mse_normalized": 0.1997257856957948
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss_normalized": 0.5724583478869906,
+          "val_loss_normalized": 0.33012099030302533,
+          "val_mae_Lab": 8.11281681060791,
+          "val_delta_e76_mean": 16.194564819335938,
+          "lr": 0.002
+        },
+        {
+          "epoch": 2,
+          "train_loss_normalized": 0.2420160163929508,
+          "val_loss_normalized": 0.1997257856957948,
+          "val_mae_Lab": 6.109235763549805,
+          "val_delta_e76_mean": 12.089975357055664,
+          "lr": 0.002
+        }
+      ],
+      "test": {
+        "count": 134,
+        "mae_L": 5.098708629608154,
+        "mae_a": 6.400936126708984,
+        "mae_b": 6.708096981048584,
+        "mae_Lab": 6.069247245788574,
+        "delta_e76_mean": 12.248985290527344,
+        "delta_e76_median": 11.773040771484375,
+        "delta_e76_p95": 21.919984817504883,
+        "delta_e76_lt5_ratio": 0.11940298507462686,
+        "mse_normalized": 0.18713666131692147
+      }
+    }
+  ]
+}
