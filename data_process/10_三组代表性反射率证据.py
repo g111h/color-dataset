@@ -47,6 +47,8 @@ LINE_COLORS = {
     "C9": ["#243A5A", "#49698E", "#7F9DBA", "#B8CAD9"],
     "C12": ["#D8E4CD", "#AFC99B", "#7FA862", "#4F7438"],
 }
+RESPONSE_ARROW_COLOR = "#111111"
+RESPONSE_ARROW_LENGTH_PT = 32
 
 
 def read_csv(path: Path) -> pd.DataFrame:
@@ -217,6 +219,106 @@ def add_evidence_note(ax: plt.Axes, text: str, legend=None, *, color: str = "#22
     return best_note
 
 
+def reflectance_at(spectra: np.ndarray, wavelength: float) -> tuple[float, float]:
+    """Return G1/G4 reflectance at the nearest wavelength."""
+    index = int(np.argmin(np.abs(WAVELENGTHS - wavelength)))
+    return float(spectra[0, index]), float(spectra[-1, index])
+
+
+def draw_vertical_arrow(
+    ax: plt.Axes,
+    x: float,
+    y_center: float,
+    *,
+    color: str,
+    direction: str = "up",
+    length_pt: float = RESPONSE_ARROW_LENGTH_PT,
+):
+    fig = ax.figure
+    fig.canvas.draw()
+    half_length_pt = length_pt / 2
+    base_display = ax.transData.transform((x, y_center))
+    half_length_px = half_length_pt * fig.dpi / 72
+    y_plus = ax.transData.inverted().transform((base_display[0], base_display[1] + half_length_px))[1]
+    half_length_data = abs(y_plus - y_center)
+
+    y_min, y_max = ax.get_ylim()
+    margin = 0.8
+    y_center = min(max(y_center, y_min + half_length_data + margin), y_max - half_length_data - margin)
+    y_tail = y_center - half_length_data
+    y_head = y_center + half_length_data
+    if direction == "down":
+        y_tail, y_head = y_head, y_tail
+
+    arrow = ax.annotate(
+        "",
+        xy=(x, y_head),
+        xycoords="data",
+        xytext=(x, y_tail),
+        textcoords="data",
+        arrowprops={
+            "arrowstyle": "-|>",
+            "color": color,
+            "linewidth": 1.7,
+            "mutation_scale": 14,
+            "shrinkA": 0,
+            "shrinkB": 0,
+        },
+        zorder=25,
+    )
+    return arrow
+
+
+def add_process_response_arrows(ax: plt.Axes, group: str, spectra: np.ndarray) -> list:
+    """Add compact visual arrows showing the dominant spectral-response pattern."""
+    color = RESPONSE_ARROW_COLOR
+    arrows = []
+    if group == "C6":
+        # Azurite: one upward arrow at the strengthened blue-green reflection peak.
+        mask = (WAVELENGTHS >= 420) & (WAVELENGTHS <= 560)
+        peak_index = int(np.argmax(spectra[-1, mask]))
+        peak_wavelength = float(WAVELENGTHS[mask][peak_index])
+        g1_peak = float(spectra[0, mask][peak_index])
+        g4_peak = float(spectra[-1, mask][peak_index])
+        arrows.append(draw_vertical_arrow(
+            ax,
+            peak_wavelength,
+            (g1_peak + g4_peak) / 2,
+            color=color,
+            direction="up",
+        ))
+    elif group == "C9":
+        # Indigo: two same-direction upward arrows to summarize broad reflectance lift.
+        for wavelength in (455, 665):
+            g1, g4 = reflectance_at(spectra, wavelength)
+            arrows.append(draw_vertical_arrow(
+                ax,
+                wavelength,
+                (g1 + g4) / 2,
+                color=color,
+                direction="up",
+            ))
+    elif group == "C12":
+        # Sap Green: opposite arrows highlight low-band decrease and high-band increase.
+        left_g1, left_g4 = reflectance_at(spectra, 455)
+        arrows.append(draw_vertical_arrow(
+            ax,
+            455,
+            (left_g1 + left_g4) / 2,
+            color=color,
+            direction="down",
+        ))
+        right_g1, right_g4 = reflectance_at(spectra, 680)
+        arrows.append(draw_vertical_arrow(
+            ax,
+            680,
+            (right_g1 + right_g4) / 2,
+            color=color,
+            direction="up",
+        ))
+    return arrows
+
+
 def main() -> None:
     ANALYSIS_DIR.mkdir(parents=True, exist_ok=True)
     IMAGE_DIR.mkdir(parents=True, exist_ok=True)
@@ -242,10 +344,11 @@ def main() -> None:
         apply_fixed_y_label_position(ax)
         thin_overlapping_ticks(fig, ax)
         apply_square_panel_box(ax)
+        arrows = add_process_response_arrows(ax, group, group_spectra)
         if group == "C12":
             legend = ax.legend(loc="lower right", frameon=False, ncol=1)
         else:
-            legend = place_legend_avoiding_content(ax, framealpha=0.88)
+            legend = place_legend_avoiding_content(ax, avoid_artists=arrows, framealpha=0.88)
         apply_legend_typography(ax, loc=None)
         add_evidence_note(ax, annotation, legend=legend, color=LINE_COLORS[group][-1])
 
