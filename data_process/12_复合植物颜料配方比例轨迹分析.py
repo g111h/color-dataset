@@ -60,7 +60,7 @@ OUTPUT_SVG = DATA_DESIGN_DIR / f"{OUTPUT_STEM}.svg"
 OUTPUT_PDF = DATA_IMAGE_DIR / f"{OUTPUT_STEM}.pdf"
 PREPARED_RATIOS = {1: 20.0, 2: 40.0, 3: 60.0, 4: 80.0}
 PIGMENT_INFO = {
-    "C11": {"name": "Tengzi", "component": "eosin_fraction", "color": "#8D5AA6", "marker": "o"},
+    "C11": {"name": "Tengzi", "component": "carmine_fraction", "color": "#8D5AA6", "marker": "o"},
     "C12": {"name": "Caolu", "component": "gamboge_fraction", "color": "#609B4F", "marker": "s"},
 }
 SAMPLE_PATTERN = re.compile(r"^(C11|C12)-([1-4])$", re.IGNORECASE)

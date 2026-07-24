@@ -125,7 +125,7 @@ def test_default_pigment_encoding_uses_original_c_number_one_hot():
     }
     metadata.update(
         {
-            "C11-1": {"颜料配方": "曙红20%+花青80%"},
+            "C11-1": {"颜料配方": "胭脂20%+花青80%"},
             "C12-1": {"颜料配方": "藤黄20%+花青80%"},
         }
     )
@@ -157,7 +157,7 @@ def test_formula_composition_encoding_still_round_trips_when_explicitly_requeste
     }
     metadata.update(
         {
-            "C11-1": {"颜料配方": "曙红20%+花青80%"},
+            "C11-1": {"颜料配方": "胭脂20%+花青80%"},
             "C12-1": {"颜料配方": "藤黄20%+花青80%"},
         }
     )
@@ -167,7 +167,7 @@ def test_formula_composition_encoding_still_round_trips_when_explicitly_requeste
     }
     component_names = [
         "赭石", "朱砂", "雄黄", "雌黄", "石绿", "石青",
-        "蛤白", "茜草", "炭黑", "藤黄", "曙红", "花青",
+        "蛤白", "茜草", "炭黑", "藤黄", "胭脂", "花青",
     ]
     encoder = PigmentFeatureEncoder(
         metadata_by_code=metadata,
@@ -179,11 +179,11 @@ def test_formula_composition_encoding_still_round_trips_when_explicitly_requeste
     )
 
     assert encoder.pigment_component_names == component_names
-    assert encoder.pigment_component_names[-2:] == ["曙红", "花青"]
+    assert encoder.pigment_component_names[-2:] == ["胭脂", "花青"]
     assert encoder.pigment_id_dim == 12
 
     c11 = dict(zip(encoder.feature_names, encoder.raw_numeric_features("C11-1")))
-    assert c11["pigment_曙红"] == np.float32(0.2)
+    assert c11["pigment_胭脂"] == np.float32(0.2)
     assert c11["pigment_花青"] == np.float32(0.8)
     assert sum(c11[name] for name in encoder.pigment_feature_names) == np.float32(1.0)
 

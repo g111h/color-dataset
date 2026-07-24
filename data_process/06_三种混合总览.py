@@ -2,10 +2,10 @@
 """
 944 样本 · 三类混合 Color Atlas 总览（6 面板）
 
-上排：矿物×矿物 (28×28) | 矿物×植物 (14×20) | 植物×植物 (20×20) 色块矩阵
+上排：MM mineral--mineral (28×28) | MN mineral--non-mineral (14×20) | NN non-mineral--non-mineral (20×20) 色块矩阵
 下排：380–780 nm 反射率曲线图（该矩阵全部实测 R(λ) 叠加）
 
-矿物×植物矩阵每类仅 2 行（实测为 Cx-3/Cx-4），不再为 Cx-1/Cx-2 留空行。
+MN 矩阵的 mineral 行轴每类仅 2 行（实测为 Cx-3/Cx-4），不再为 Cx-1/Cx-2 留空行。
 """
 
 from __future__ import annotations
@@ -69,13 +69,13 @@ OUTPUT_MANIFEST = DATA_ANALYSIS_DIR / f"{OUTPUT_STEM}_manifest.csv"
 
 N_TABLE_ROWS = 944
 VARIANTS_PER_GROUP = 4
-MP_MINERAL_VARIANTS = (3, 4)  # 跨类混色实测落在 Cx-3 / Cx-4
+MN_MINERAL_VARIANTS = (3, 4)  # MN 中 mineral 行轴实测落在 Cx-3 / Cx-4
 LINE_CLASS = dict(color="white", linewidth=1.8)
 LINE_VARIANT = dict(color="white", linewidth=0.35)
 BORDER_LINE = dict(color="white", linewidth=1.0)
 
 MINERAL_GROUP_RANGE = (1, 7)
-PLANT_GROUP_RANGE = (8, 12)
+NON_MINERAL_GROUP_RANGE = (8, 12)
 WL_MIN, WL_MAX = 380, 780
 N_WL = WL_MAX - WL_MIN + 1
 RFL_Y_MAX = 100.0
@@ -150,15 +150,15 @@ def filter_variants(all_variants: list[str], group_lo: int, group_hi: int) -> li
     return [c for c in all_variants if group_lo <= pigment_group(c) <= group_hi]
 
 
-def filter_mp_mineral_variants(all_variants: list[str]) -> list[str]:
-    """矿物×植物行轴：每类 2 格，对应实测 Cx-3 / Cx-4（不再为 Cx-1/Cx-2 留空）。"""
+def filter_mn_mineral_variants(all_variants: list[str]) -> list[str]:
+    """MN mineral 行轴：每类 2 格，对应实测 Cx-3 / Cx-4（不再为 Cx-1/Cx-2 留空）。"""
     variant_set = set(all_variants)
     codes: list[str] = []
     for group in range(MINERAL_GROUP_RANGE[0], MINERAL_GROUP_RANGE[1] + 1):
-        for variant in MP_MINERAL_VARIANTS:
+        for variant in MN_MINERAL_VARIANTS:
             code = f"C{group}-{variant}"
             if code not in variant_set:
-                raise ValueError(f"编号规则缺少矿物×植物所需代码: {code}")
+                raise ValueError(f"编号规则缺少 MN mineral 行轴所需代码: {code}")
             codes.append(code)
     return codes
 
@@ -246,20 +246,20 @@ def load_training_table() -> tuple[pd.DataFrame, dict[tuple[str, str], pd.Series
 
 def build_matrix_specs(all_variants: list[str]) -> list[MatrixSpec]:
     mineral = filter_variants(all_variants, *MINERAL_GROUP_RANGE)
-    plant = filter_variants(all_variants, *PLANT_GROUP_RANGE)
-    mp_mineral = filter_mp_mineral_variants(all_variants)
-    if len(mineral) != 28 or len(plant) != 20 or len(mp_mineral) != 14:
+    non_mineral = filter_variants(all_variants, *NON_MINERAL_GROUP_RANGE)
+    mn_mineral = filter_mn_mineral_variants(all_variants)
+    if len(mineral) != 28 or len(non_mineral) != 20 or len(mn_mineral) != 14:
         raise ValueError(
-            f"变种数量异常: 矿物 {len(mineral)}、植物 {len(plant)}、MP 矿物行 {len(mp_mineral)}"
+            f"变种数量异常: mineral {len(mineral)}、non-mineral {len(non_mineral)}、MN mineral 行 {len(mn_mineral)}"
         )
     return [
-        MatrixSpec("MM", "Mineral × Mineral", mineral, mineral, True, MINERAL_GROUP_RANGE, MINERAL_GROUP_RANGE),
+        MatrixSpec("MM", "MM: mineral--mineral", mineral, mineral, True, MINERAL_GROUP_RANGE, MINERAL_GROUP_RANGE),
         MatrixSpec(
-            "MP", "Mineral × Plant", mp_mineral, plant, False,
-            MINERAL_GROUP_RANGE, PLANT_GROUP_RANGE,
+            "MN", "MN: mineral--non-mineral", mn_mineral, non_mineral, False,
+            MINERAL_GROUP_RANGE, NON_MINERAL_GROUP_RANGE,
             row_variants_per_group=2, col_variants_per_group=VARIANTS_PER_GROUP,
         ),
-        MatrixSpec("PP", "Plant × Plant", plant, plant, True, PLANT_GROUP_RANGE, PLANT_GROUP_RANGE),
+        MatrixSpec("NN", "NN: non-mineral--non-mineral", non_mineral, non_mineral, True, NON_MINERAL_GROUP_RANGE, NON_MINERAL_GROUP_RANGE),
     ]
 
 
@@ -535,13 +535,15 @@ def plot_color_panel(ax, rgb_grid: np.ndarray, spec: MatrixSpec, subtitle: str):
     ax.set_title(subtitle, pad=6)
     if spec.matrix_type == "MM":
         ax.set_ylabel("Mineral A")
-    elif spec.matrix_type == "PP":
-        ax.set_ylabel("Plant A")
+    elif spec.matrix_type == "NN":
+        ax.set_ylabel("Non-min. A")
     else:
         ax.set_ylabel("Mineral")
     apply_fixed_y_label_position(ax)
     ax.set_xlabel(
-        "Mineral B" if spec.matrix_type == "MM" else ("Plant B" if spec.matrix_type == "PP" else "Plant"),
+        "Mineral B" if spec.matrix_type == "MM" else (
+            "Non-min. B" if spec.matrix_type == "NN" else "Non-mineral"
+        ),
     )
     apply_axis_typography(ax)
     apply_square_panel_box(ax, data_aspect_equal=False)

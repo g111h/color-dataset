@@ -20,7 +20,7 @@ def parse_code(code: str) -> tuple[int, float]:
 
 
 def parse_pigment_formula(value: Any) -> dict[str, float]:
-    """Parse a formula such as 曙红20%+花青80% into normalized weights."""
+    """Parse a formula such as 胭脂20%+花青80% into normalized weights."""
     if value is None or (isinstance(value, float) and np.isnan(value)):
         raise ValueError("Pigment formula is empty")
     text = str(value).strip()
@@ -437,8 +437,8 @@ class PigmentFeatureEncoder:
         if not components:
             raise ValueError("No pigment components could be derived from 颜料配方")
 
-        # Keep the user-defined composite basis at the end: 曙红, then 花青.
-        composite_tail = [name for name in ("曙红", "花青") if name in components]
+        # Keep the user-defined composite basis at the end: 胭脂, then 花青.
+        composite_tail = [name for name in ("胭脂", "花青") if name in components]
         components = [name for name in components if name not in composite_tail] + composite_tail
         return components
 

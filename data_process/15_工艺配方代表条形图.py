@@ -68,7 +68,7 @@ PIGMENT_NAMES = {
 }
 
 FORMULA_TOKEN_NAMES = {
-    "曙红": "Eosin",
+    "胭脂": "Carmine",
     "花青": "Indigo",
     "藤黄": "Gamboge",
     "赭石": "Ochre",
