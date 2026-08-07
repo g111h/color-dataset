@@ -40,7 +40,7 @@ LABEL_PATTERN = re.compile(r"^(C(?:6|9|12))-([1-4])$")
 PANEL_TITLES = {
     "C6": "(a) C6 Azurite Peak",
     "C9": "(b) C9 Indigo Lift",
-    "C12": "(c) C12 Sap Green Response",
+    "C12": "(c) C12 Grass Green Response",
 }
 LINE_COLORS = {
     "C6": ["#BFD4ED", "#86ACD5", "#4E7FB7", "#244F87"],
@@ -299,7 +299,7 @@ def add_process_response_arrows(ax: plt.Axes, group: str, spectra: np.ndarray) -
                 direction="up",
             ))
     elif group == "C12":
-        # Sap Green: opposite arrows highlight low-band decrease and high-band increase.
+        # Grass Green: opposite arrows highlight low-band decrease and high-band increase.
         left_g1, left_g4 = reflectance_at(spectra, 455)
         arrows.append(draw_vertical_arrow(
             ax,

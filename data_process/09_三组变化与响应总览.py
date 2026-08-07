@@ -47,9 +47,9 @@ OUTPUT_PDF = IMAGE_DIR / "analysis_cielab_trajectory_response_overview.pdf"
 
 CLASS_NAMES = {
     "C1": "Ochre", "C2": "Cinnabar", "C3": "Realgar", "C4": "Orpiment",
-    "C5": "Malachite", "C6": "Azurite", "C7": "Clam White",
-    "C8": "Madder", "C9": "Indigo", "C10": "Carbon Black",
-    "C11": "Wisteria Purple", "C12": "Sap Green",
+    "C5": "Malachite", "C6": "Azurite", "C7": "Shell White",
+    "C8": "Madder", "C9": "Indigo", "C10": "Carbon Black Ink",
+    "C11": "Wisteria Purple", "C12": "Grass Green",
 }
 CLASS_COLORS = {
     "C1": "#845A33", "C2": "#BD1E15", "C3": "#F36B1D", "C4": "#D9AE00",
@@ -60,20 +60,20 @@ CLASS_COLORS = {
 PANEL_SPECS = [
     {
         "groups": [f"C{i}" for i in range(1, 8)],
-        "path_title": "(a) Mineral trajectories",
-        "bar_title": "(d) Mineral response",
+        "path_title": "(a) Particle-size trajectories",
+        "bar_title": "(d) Particle-size response",
         "direction": "G1 \u2192 G4",
     },
     {
         "groups": ["C8", "C9", "C10"],
-        "path_title": "(b) Plant trajectories",
-        "bar_title": "(e) Plant response",
+        "path_title": "(b) Dilution trajectories",
+        "bar_title": "(e) Dilution response",
         "direction": "8.33% \u2192 1.96%",
     },
     {
         "groups": ["C11", "C12"],
-        "path_title": "(c) Composite plant trajectories",
-        "bar_title": "(f) Composite response",
+        "path_title": "(c) Formulation-ratio trajectories",
+        "bar_title": "(f) Formulation-ratio response",
         "direction": "20% \u2192 80%",
     },
 ]
@@ -117,11 +117,11 @@ def summarize_response(df: pd.DataFrame) -> pd.DataFrame:
         unwrapped_hue = np.degrees(np.unwrap(np.radians(part["Hue_deg"].to_numpy(float))))
         net_hue_rotation = float(unwrapped_hue[-1] - unwrapped_hue[0])
         if number <= 7:
-            family = "Mineral"
+            family = "Mineral pigment"
         elif number <= 10:
-            family = "Plant"
+            family = "Organic colorant" if number <= 9 else "Ink"
         else:
-            family = "Composite plant"
+            family = "Composite organic colorant"
         rows.append({
             "Group": group,
             "Pigment": CLASS_NAMES[group],

@@ -48,9 +48,9 @@ def parse_pigment_formula(value: Any) -> dict[str, float]:
 
 
 def pigment_property(category: str) -> float:
-    """Encode pigment material property as requested: plant=1, mineral=0."""
+    """Encode material category from 编号规则.csv: non-mineral=1, mineral=0."""
     text = str(category)
-    if "植物" in text:
+    if "植物" in text or "有机" in text or "墨" in text:
         return 1.0
     if "矿物" in text:
         return 0.0

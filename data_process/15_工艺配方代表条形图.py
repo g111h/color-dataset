@@ -62,9 +62,9 @@ PIGMENT_NAMES = {
     "C7": "Shell White",
     "C8": "Madder",
     "C9": "Indigo",
-    "C10": "Carbon Black",
-    "C11": "Purple Mix",
-    "C12": "Green Mix",
+    "C10": "Carbon Black Ink",
+    "C11": "Wisteria Purple",
+    "C12": "Grass Green",
 }
 
 FORMULA_TOKEN_NAMES = {
@@ -79,7 +79,7 @@ FORMULA_TOKEN_NAMES = {
     "石青": "Azurite",
     "蛤白": "Shell White",
     "茜草": "Madder",
-    "炭黑": "Carbon Black",
+    "炭黑": "Carbon Black Ink",
 }
 
 

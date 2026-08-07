@@ -93,8 +93,8 @@ PATTERN = re.compile(r"^C(\d+)-(\d+)$", re.IGNORECASE)
 
 PIGMENT_GROUP_NAMES = {
     "C1": "Ochre", "C2": "Cinnabar", "C3": "Realgar", "C4": "Orpiment",
-    "C5": "Malachite", "C6": "Azurite", "C7": "Clam white", "C8": "Madder",
-    "C9": "Indigo", "C10": "Carbon black", "C11": "Wisteria purple", "C12": "Sap green",
+    "C5": "Malachite", "C6": "Azurite", "C7": "Shell White", "C8": "Madder",
+    "C9": "Indigo", "C10": "Carbon Black Ink", "C11": "Wisteria Purple", "C12": "Grass Green",
 }
 
 

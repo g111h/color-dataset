@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Compound plant-pigment formula-ratio trajectory analysis for C11 and C12.
+"""Composite organic-colorant formula-ratio trajectory analysis for C11 and C12.
 
 输出：
   · data_design/analysis_compound_plant_formula_trajectory.svg
@@ -60,8 +60,8 @@ OUTPUT_SVG = DATA_DESIGN_DIR / f"{OUTPUT_STEM}.svg"
 OUTPUT_PDF = DATA_IMAGE_DIR / f"{OUTPUT_STEM}.pdf"
 PREPARED_RATIOS = {1: 20.0, 2: 40.0, 3: 60.0, 4: 80.0}
 PIGMENT_INFO = {
-    "C11": {"name": "Tengzi", "component": "carmine_fraction", "color": "#8D5AA6", "marker": "o"},
-    "C12": {"name": "Caolu", "component": "gamboge_fraction", "color": "#609B4F", "marker": "s"},
+    "C11": {"name": "Wisteria Purple", "component": "carmine_fraction", "color": "#8D5AA6", "marker": "o"},
+    "C12": {"name": "Grass Green", "component": "gamboge_fraction", "color": "#609B4F", "marker": "s"},
 }
 SAMPLE_PATTERN = re.compile(r"^(C11|C12)-([1-4])$", re.IGNORECASE)
 
@@ -148,7 +148,7 @@ def parse_sample_id(sample_id: Any) -> dict[str, Any] | None:
 def compute_effective_ratio(sample_id: str) -> float:
     parsed = parse_sample_id(sample_id)
     if parsed is None:
-        raise ValueError(f"Invalid compound-plant sample ID: {sample_id}")
+        raise ValueError(f"Invalid composite-organic-colorant sample ID: {sample_id}")
     ratios = [PREPARED_RATIOS[level] for level in parsed["levels"]]
     return float(np.mean(ratios))
 
@@ -156,7 +156,7 @@ def compute_effective_ratio(sample_id: str) -> float:
 def classify_pathway(sample_id: str) -> str:
     parsed = parse_sample_id(sample_id)
     if parsed is None:
-        raise ValueError(f"Invalid compound-plant sample ID: {sample_id}")
+        raise ValueError(f"Invalid composite-organic-colorant sample ID: {sample_id}")
     if parsed["sample_type"] == "prepared":
         return "direct"
     levels = set(parsed["levels"])

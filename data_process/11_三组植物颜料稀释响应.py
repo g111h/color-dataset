@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Empirical quasi-continuous dilution trajectories for C8-C10 plant pigments.
+"""Empirical quasi-continuous dilution trajectories for C8-C10 colorants.
 
 C8-C10 are the only groups interpreted here as same-pigment dilution responses.
 C1-C7 particle-size gradients and C11-C12 formulation gradients are excluded.
@@ -47,11 +47,11 @@ BASE_DILUTIONS = {
     group: {1: 0.0833333333333333, 2: 0.0612, 3: 0.04, 4: 0.0196}
     for group in ("C8", "C9", "C10")
 }
-PIGMENT_NAMES = {"C8": "Madder", "C9": "Indigo", "C10": "Carbon Black"}
+PIGMENT_NAMES = {"C8": "Madder", "C9": "Indigo", "C10": "Carbon Black Ink"}
 PANEL_TITLES = {
     "C8": "(a) C8 Madder",
     "C9": "(b) C9 Indigo",
-    "C10": "(c) C10 Carbon Black",
+    "C10": "(c) C10 Carbon Black Ink",
 }
 METRIC_STYLES = {
     "L": {"label": "L*", "color": "#D19A24", "marker": "o"},
