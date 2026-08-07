@@ -146,7 +146,7 @@ def draw_spectrum_panel(ax: plt.Axes, corrected: pd.DataFrame, stats: pd.DataFra
             color="#6F6F6F",
             linewidth=1.15,
             alpha=0.58,
-            label=f"Individual spectra (n={len(labels)})" if index == 0 else "_nolegend_",
+            label="Individual spectra" if index == 0 else "_nolegend_",
         )
 
     ax.plot(
@@ -154,7 +154,7 @@ def draw_spectrum_panel(ax: plt.Axes, corrected: pd.DataFrame, stats: pd.DataFra
         mean_curve,
         color="#C92A2A",
         linewidth=2.6,
-        label=f"Mean reflectance (n={len(labels)})",
+        label="Mean reflectance",
         zorder=10,
     )
 

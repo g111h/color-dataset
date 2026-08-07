@@ -533,18 +533,9 @@ def plot_color_panel(ax, rgb_grid: np.ndarray, spec: MatrixSpec, subtitle: str):
     ax.set_xticklabels(col_labels)
     ax.tick_params(length=0)
     ax.set_title(subtitle, pad=6)
-    if spec.matrix_type == "MM":
-        ax.set_ylabel("Mineral A")
-    elif spec.matrix_type == "NN":
-        ax.set_ylabel("Non-min. A")
-    else:
-        ax.set_ylabel("Mineral")
+    ax.set_ylabel("State A")
     apply_fixed_y_label_position(ax)
-    ax.set_xlabel(
-        "Mineral B" if spec.matrix_type == "MM" else (
-            "Non-min. B" if spec.matrix_type == "NN" else "Non-mineral"
-        ),
-    )
+    ax.set_xlabel("State B")
     apply_axis_typography(ax)
     apply_square_panel_box(ax, data_aspect_equal=False)
 
