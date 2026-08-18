@@ -13,6 +13,7 @@ dependencies = [
   "torch>=2.1",
   "tqdm>=4.66",
   "colour-science>=0.4.4",
+  "matplotlib>=3.8",
 ]
 
 [tool.setuptools.packages.find]
