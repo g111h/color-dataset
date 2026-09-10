@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Appendix figure: nine diverse low-Delta-E formulation-pair cases."""
+"""Appendix figure: nine diverse low-ΔE₀₀ formulation-pair cases."""
 
 from __future__ import annotations
 
@@ -43,6 +43,8 @@ OUTPUT_PNG = DATA_DESIGN_DIR / f"{OUTPUT_STEM}.png"
 
 RANDOM_SEED = 20260715
 CASE_COUNT = 9
+DELTA_E00_COLUMN = "ΔE₀₀"
+DELTA_E76_COLUMN = "ΔE₇₆"
 FIG_H = 18.6
 
 CASE_TITLE_SIZE = FONT_SIZE_PANEL_TITLE
@@ -104,6 +106,7 @@ class Recipe:
 class Case:
     case_number: int
     pair_index: int
+    delta_e00: float
     delta_e76: float
     reference_lab: np.ndarray
     color_name: str
@@ -120,7 +123,7 @@ def read_tables() -> tuple[pd.DataFrame, pd.DataFrame]:
     generated = pd.read_csv(GENERATED_TABLE, encoding="utf-8-sig")
     required_pair = {
         "left_row", "right_row", "left_mixed_L", "left_mixed_a", "left_mixed_b",
-        "right_mixed_L", "right_mixed_a", "right_mixed_b", "delta_e76",
+        "right_mixed_L", "right_mixed_a", "right_mixed_b", DELTA_E00_COLUMN,
     }
     missing = required_pair - set(pairs.columns)
     if missing:
@@ -255,7 +258,8 @@ def build_cases(
         cases.append(Case(
             case_number=case_number,
             pair_index=int(pair_index),
-            delta_e76=float(pair["delta_e76"]),
+            delta_e00=float(pair[DELTA_E00_COLUMN]),
+            delta_e76=float(pair[DELTA_E76_COLUMN]) if DELTA_E76_COLUMN in pair else np.nan,
             reference_lab=reference_lab,
             color_name=generic_color_name(reference_lab),
             recipe_1=recipe_1,
@@ -338,7 +342,7 @@ def draw_case(ax: plt.Axes, case: Case) -> int:
 
     ref_rgb, _ = lab_to_rgb(case.reference_lab)
     ax.text(0.5, center_y + center_h * 0.50,
-            rf"$\Delta E_{{76}}$" + f"\n{case.delta_e76:.3f}",
+            rf"$\Delta E_{{00}}$" + f"\n{case.delta_e00:.3f}",
             ha="center", va="center", fontsize=FONT_SIZE_ANNOTATION,
             fontweight=FONT_WEIGHT_AXIS_LABEL, linespacing=1.20,
             color=contrast_color(ref_rgb))
@@ -360,7 +364,8 @@ def manifest_row(case: Case) -> dict[str, object]:
         "case_number": case.case_number,
         "selection_seed": RANDOM_SEED,
         "source_pair_row": case.pair_index,
-        "delta_e76": case.delta_e76,
+        DELTA_E00_COLUMN: case.delta_e00,
+        DELTA_E76_COLUMN: case.delta_e76,
         "generic_color_name": case.color_name,
         "reference_L": case.reference_lab[0],
         "reference_a": case.reference_lab[1],

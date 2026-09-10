@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Paper figure: pairwise Delta E76 distribution of distinct formulations.
+"""Paper figure: pairwise ΔE₀₀ distribution of distinct formulations.
 
 Population definition
 ---------------------
 Each unordered pair of generated formulations is retained only when its four
 pigment IDs are all different.  Panel (a) shows their full distance
 distribution, panel (b) shows the cumulative near-match rate at predefined
-CIE76 thresholds, and panel (c) magnifies the Delta E76 < 2 subset.
+CIEDE2000 thresholds, and panel (c) magnifies the ΔE₀₀ < 2 subset.
 
 Outputs
 -------
@@ -25,6 +25,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import colour
 from matplotlib.ticker import MaxNLocator
 
 from paper_figure_layout import (
@@ -74,6 +75,8 @@ REFERENCE_THRESHOLD = 5.0
 ZOOM_BIN_WIDTH = 0.05
 MAX_FULL_BINS = 120
 MIN_FULL_BINS = 35
+DELTA_E00_COLUMN = "ΔE₀₀"
+DELTA_E76_COLUMN = "ΔE₇₆"
 
 
 @dataclass
@@ -102,7 +105,8 @@ def prefixed_pair_rows(
     df: pd.DataFrame,
     left_indices: np.ndarray,
     right_indices: np.ndarray,
-    distances: np.ndarray,
+    distances_e00: np.ndarray,
+    distances_e76: np.ndarray,
 ) -> pd.DataFrame:
     columns = FORMULATION_COLUMNS + LAB_COLUMNS
     left = df.iloc[left_indices][columns].reset_index(drop=True).add_prefix("left_")
@@ -110,7 +114,8 @@ def prefixed_pair_rows(
     result = pd.concat([left, right], axis=1)
     result.insert(0, "left_row", left_indices.astype(int))
     result.insert(1, "right_row", right_indices.astype(int))
-    result["delta_e76"] = distances.astype(float)
+    result[DELTA_E00_COLUMN] = distances_e00.astype(float)
+    result[DELTA_E76_COLUMN] = distances_e76.astype(float)
     return result
 
 
@@ -146,23 +151,33 @@ def compute_distinct_pairwise_distribution(df: pd.DataFrame) -> PairwiseResult:
         if not len(right_indices):
             continue
         left_indices = row_offsets + start
-        differences = labs[left_indices] - labs[right_indices]
-        distances = np.sqrt(np.einsum("ij,ij->i", differences, differences))
-        distance_blocks.append(distances.astype(np.float32))
+        left_labs = labs[left_indices]
+        right_labs = labs[right_indices]
+        differences = left_labs - right_labs
+        distances_e76 = np.sqrt(np.einsum("ij,ij->i", differences, differences))
+        distances_e00 = np.asarray(
+            colour.delta_E(left_labs, right_labs, method="CIE 2000"),
+            dtype=np.float64,
+        )
+        distance_blocks.append(distances_e00.astype(np.float32))
 
-        high_quality = distances < ZOOM_THRESHOLD
+        high_quality = distances_e00 < ZOOM_THRESHOLD
         if np.any(high_quality):
             left_lt2 = left_indices[high_quality]
             right_lt2 = right_indices[high_quality]
             lt2_blocks.append(
                 prefixed_pair_rows(
-                    df, left_lt2, right_lt2, distances[high_quality]
+                    df,
+                    left_lt2,
+                    right_lt2,
+                    distances_e00[high_quality],
+                    distances_e76[high_quality],
                 )
             )
 
         print(
             f"Pairwise block {start:,}-{end - 1:,}: "
-            f"{len(distances):,} structurally distinct pairs"
+            f"{len(distances_e00):,} structurally distinct pairs"
         )
 
     if not distance_blocks:
@@ -179,19 +194,15 @@ def compute_distinct_pairwise_distribution(df: pd.DataFrame) -> PairwiseResult:
     )
 
 
-def validate_against_reference(distances: np.ndarray) -> int | None:
+def report_reference_note() -> int | None:
     if not REFERENCE_LT5_TABLE.exists():
         print(f"Reference <5 table not found; skipped validation: {REFERENCE_LT5_TABLE}")
         return None
     reference_rows = sum(1 for _ in REFERENCE_LT5_TABLE.open("r", encoding="utf-8-sig")) - 1
-    calculated_rows = int(np.count_nonzero(distances < REFERENCE_THRESHOLD))
-    if calculated_rows != reference_rows:
-        raise ValueError(
-            "Four-distinct-ID validation failed: "
-            f"calculated Delta E76 < 5 count={calculated_rows:,}, "
-            f"reference rows={reference_rows:,}."
-        )
-    print(f"Validated Delta E76 < 5 count against reference: {reference_rows:,}")
+    print(
+        f"Reference Delta E76 < {REFERENCE_THRESHOLD:g} table has {reference_rows:,} rows; "
+        "not used for Delta E00 validation."
+    )
     return reference_rows
 
 
@@ -222,7 +233,7 @@ def export_analysis_tables(
     })
     histogram.to_csv(OUTPUT_HISTOGRAM, index=False, encoding="utf-8-sig")
 
-    lt2 = result.lt2_pairs.sort_values("delta_e76", kind="stable").reset_index(drop=True)
+    lt2 = result.lt2_pairs.sort_values(DELTA_E00_COLUMN, kind="stable").reset_index(drop=True)
     lt2.to_csv(OUTPUT_LT2, index=False, encoding="utf-8-sig")
 
     p25, median, p75, p95 = np.percentile(distances, [25, 50, 75, 95])
@@ -230,25 +241,26 @@ def export_analysis_tables(
         "generated_formulations": int(len(df)),
         "all_unordered_pairs": int(result.total_unordered_pairs),
         "all_ids_distinct_pairs": int(len(distances)),
-        "delta_e76_min": float(distances.min()),
-        "delta_e76_mean": float(distances.mean(dtype=np.float64)),
-        "delta_e76_p25": float(p25),
-        "delta_e76_median": float(median),
-        "delta_e76_p75": float(p75),
-        "delta_e76_p95": float(p95),
-        "delta_e76_max": float(distances.max()),
-        "delta_e76_lt2_count": int(np.count_nonzero(distances < 2.0)),
-        "delta_e76_lt2_percent": float(np.mean(distances < 2.0) * 100.0),
-        "delta_e76_lt1_count": int(np.count_nonzero(distances < 1.0)),
-        "delta_e76_lt1_percent": float(np.mean(distances < 1.0) * 100.0),
-        "delta_e76_lt3_5_count": int(np.count_nonzero(distances < 3.5)),
-        "delta_e76_lt3_5_percent": float(np.mean(distances < 3.5) * 100.0),
-        "delta_e76_lt5_count": int(np.count_nonzero(distances < 5.0)),
-        "delta_e76_lt5_percent": float(np.mean(distances < 5.0) * 100.0),
-        "delta_e76_lt6_count": int(np.count_nonzero(distances < 6.0)),
-        "delta_e76_lt6_percent": float(np.mean(distances < 6.0) * 100.0),
-        "delta_e76_lt12_count": int(np.count_nonzero(distances < 12.0)),
-        "delta_e76_lt12_percent": float(np.mean(distances < 12.0) * 100.0),
+        "primary_metric": DELTA_E00_COLUMN,
+        "ΔE₀₀_min": float(distances.min()),
+        "ΔE₀₀_mean": float(distances.mean(dtype=np.float64)),
+        "ΔE₀₀_p25": float(p25),
+        "ΔE₀₀_median": float(median),
+        "ΔE₀₀_p75": float(p75),
+        "ΔE₀₀_p95": float(p95),
+        "ΔE₀₀_max": float(distances.max()),
+        "ΔE₀₀_lt2_count": int(np.count_nonzero(distances < 2.0)),
+        "ΔE₀₀_lt2_percent": float(np.mean(distances < 2.0) * 100.0),
+        "ΔE₀₀_lt1_count": int(np.count_nonzero(distances < 1.0)),
+        "ΔE₀₀_lt1_percent": float(np.mean(distances < 1.0) * 100.0),
+        "ΔE₀₀_lt3_5_count": int(np.count_nonzero(distances < 3.5)),
+        "ΔE₀₀_lt3_5_percent": float(np.mean(distances < 3.5) * 100.0),
+        "ΔE₀₀_lt5_count": int(np.count_nonzero(distances < 5.0)),
+        "ΔE₀₀_lt5_percent": float(np.mean(distances < 5.0) * 100.0),
+        "ΔE₀₀_lt6_count": int(np.count_nonzero(distances < 6.0)),
+        "ΔE₀₀_lt6_percent": float(np.mean(distances < 6.0) * 100.0),
+        "ΔE₀₀_lt12_count": int(np.count_nonzero(distances < 12.0)),
+        "ΔE₀₀_lt12_percent": float(np.mean(distances < 12.0) * 100.0),
         "full_histogram_bins": int(len(full_counts)),
         "full_histogram_upper": float(full_edges[-1]),
     }
@@ -268,17 +280,17 @@ def draw_full_distribution(
     ax.bar(left, fractions, width=widths, align="edge", color="#6E9FC7",
            edgecolor="white", linewidth=0.35, alpha=0.90)
     lines = [
-        ("delta_e76_mean", "Mean", "#A33D32", "-"),
-        ("delta_e76_median", "Median", "#183A5A", "-"),
-        ("delta_e76_p75", "P75", "#5A7D47", "--"),
-        ("delta_e76_p95", "P95", "#6F4A8E", "--"),
+        ("ΔE₀₀_mean", "Mean", "#A33D32", "-"),
+        ("ΔE₀₀_median", "Median", "#183A5A", "-"),
+        ("ΔE₀₀_p75", "P75", "#5A7D47", "--"),
+        ("ΔE₀₀_p95", "P95", "#6F4A8E", "--"),
     ]
     for key, label, color, linestyle in lines:
         value = float(summary[key])
         ax.axvline(value, color=color, linestyle=linestyle, linewidth=1.6,
                    label=f"{label} = {value:.2f}")
     ax.set_xlim(0.0, float(histogram["bin_right"].iloc[-1]))
-    ax.set_xlabel(r"Pairwise $\Delta E_{76}$")
+    ax.set_xlabel(r"Pairwise $\Delta E_{00}$")
     ax.set_ylabel("Pair fraction per bin (%)")
     ax.set_title("(a) Full Pairwise Color-Distance Distribution", pad=12)
     ax.grid(axis="y", linestyle=":", linewidth=0.7, alpha=0.35)
@@ -317,7 +329,7 @@ def draw_cumulative_near_match_rate(
         ax.axvline(threshold, color=color, linestyle=":", linewidth=1.0, alpha=0.65)
     ax.set_xlim(0.0, 6.0)
     ax.set_ylim(bottom=0.0)
-    ax.set_xlabel(r"$\Delta E_{76}$ threshold")
+    ax.set_xlabel(r"$\Delta E_{00}$ threshold")
     ax.set_ylabel("Cumulative pair fraction (%)")
     ax.set_title("(b) Cumulative Near-Match Rate", pad=12)
     ax.grid(True, linestyle=":", linewidth=0.7, alpha=0.32)
@@ -345,14 +357,14 @@ def draw_zoom_distribution(
     ax.axvline(median, color="#183A5A", linewidth=1.7,
                label=f"Median = {median:.2f}")
     ax.set_xlim(0.0, ZOOM_THRESHOLD)
-    ax.set_xlabel(r"Pairwise $\Delta E_{76}$")
+    ax.set_xlabel(r"Pairwise $\Delta E_{00}$")
     ax.set_ylabel("Formulation-pair count")
-    ax.set_title(r"(c) High-Similarity Pairs ($\Delta E_{76}<2$)", pad=12)
+    ax.set_title(r"(c) High-Similarity Pairs ($\Delta E_{00}<2$)", pad=12)
     ax.grid(axis="y", linestyle=":", linewidth=0.7, alpha=0.35)
     add_axes_legend(ax, ncol=1, loc="upper left")
     ax.text(
         0.97, 0.96,
-        f"n = {len(zoom):,}\n{float(summary['delta_e76_lt2_percent']):.3f}% of all pairs",
+        f"n = {len(zoom):,}\n{float(summary['ΔE₀₀_lt2_percent']):.3f}% of all pairs",
         transform=ax.transAxes, ha="right", va="top",
         fontsize=FONT_SIZE_ANNOTATION,
         bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.78, "pad": 2.0},
@@ -387,15 +399,15 @@ def main() -> None:
     df = read_input_table()
     print(f"Generated formulations: {len(df):,}")
     result = compute_distinct_pairwise_distribution(df)
-    validate_against_reference(result.distances)
+    report_reference_note()
     if result.lt2_pairs.empty:
-        raise ValueError("No Delta E76 < 2 pairs were found; panel (c) cannot be drawn.")
+        raise ValueError("No Delta E00 < 2 pairs were found; panel (c) cannot be drawn.")
 
     summary, histogram = export_analysis_tables(df, result)
     make_figure(result, summary, histogram)
 
     print(f"Four-ID-distinct pairs: {len(result.distances):,}")
-    print(f"Delta E76 < 2 pairs: {len(result.lt2_pairs):,}")
+    print(f"Delta E00 < 2 pairs: {len(result.lt2_pairs):,}")
     print(f"Saved: {OUTPUT_SUMMARY}")
     print(f"Saved: {OUTPUT_HISTOGRAM}")
     print(f"Saved: {OUTPUT_LT2}")

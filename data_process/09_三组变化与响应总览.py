@@ -26,7 +26,6 @@ from paper_figure_layout import (
     apply_axis_typography,
     apply_fixed_y_label_position,
     apply_shared_xy_axis_scale,
-    apply_square_panel_box,
     atlas_visible_x_bounds,
     canonical_full_panel_width_inches,
     FONT_SIZE_LEGEND,
@@ -78,6 +77,10 @@ PANEL_SPECS = [
     },
 ]
 LABEL_PATTERN = re.compile(r"^(C(?:[1-9]|1[0-2]))-([1-4])$")
+TRAJECTORY_PANEL_BOX_ASPECT = 0.78
+TRAJECTORY_SHARED_PAD_FRACTION = 0.06
+TRAJECTORY_X_LABEL_PAD = 3
+RESPONSE_PANEL_HEIGHT_RATIO = 0.50
 
 
 def read_lab_samples() -> pd.DataFrame:
@@ -108,7 +111,7 @@ def delta_e00(row_a: pd.Series, row_b: pd.Series) -> float:
 
 
 def summarize_response(df: pd.DataFrame) -> pd.DataFrame:
-    """Compute total perceptual response as Σ adjacent ΔE00 for every class."""
+    """Compute total perceptual response as Σ adjacent ΔE₀₀ for every class."""
     rows = []
     for number in range(1, 13):
         group = f"C{number}"
@@ -127,9 +130,9 @@ def summarize_response(df: pd.DataFrame) -> pd.DataFrame:
             "Pigment": CLASS_NAMES[group],
             "Family": family,
             "Response_intensity": float(sum(adjacent)),
-            "Adjacent_DE00_G1_G2": adjacent[0],
-            "Adjacent_DE00_G2_G3": adjacent[1],
-            "Adjacent_DE00_G3_G4": adjacent[2],
+            "Adjacent_ΔE₀₀_G1_G2": adjacent[0],
+            "Adjacent_ΔE₀₀_G2_G3": adjacent[1],
+            "Adjacent_ΔE₀₀_G3_G4": adjacent[2],
             "Net_hue_rotation_deg": net_hue_rotation,
             "Absolute_hue_rotation_deg": abs(net_hue_rotation),
         })
@@ -147,21 +150,28 @@ def common_response_y_scale(summary: pd.DataFrame) -> tuple[float, np.ndarray]:
     return y_upper, y_ticks
 
 
+def apply_trajectory_panel_box(ax: plt.Axes) -> None:
+    ax.set_aspect("auto", adjustable="box")
+    ax.set_box_aspect(TRAJECTORY_PANEL_BOX_ASPECT)
+
+
 def make_combined_figure() -> tuple[plt.Figure, tuple[plt.Axes, ...], tuple[plt.Axes, ...]]:
-    """Create a 2×3 layout where the response row is half-height."""
+    """Create a compressed 2×3 layout with matched trajectory panel boxes."""
     visible_left, visible_right = atlas_visible_x_bounds()
     top_panel_width_in = canonical_full_panel_width_inches()
     top = 0.80
     bottom = 0.08
     usable_height_fraction = top - bottom
-    fig_h = top_panel_width_in * (1.0 + 0.50 + PANEL_HSPACE) / usable_height_fraction
+    fig_h = top_panel_width_in * (
+        TRAJECTORY_PANEL_BOX_ASPECT + RESPONSE_PANEL_HEIGHT_RATIO + PANEL_HSPACE
+    ) / usable_height_fraction
     fig = plt.figure(figsize=(FIG_W, fig_h), facecolor="white")
     local_wspace = 0.24
     gs = GridSpec(
         2,
         3,
         figure=fig,
-        height_ratios=[1.0, 0.50],
+        height_ratios=[TRAJECTORY_PANEL_BOX_ASPECT, RESPONSE_PANEL_HEIGHT_RATIO],
         width_ratios=[1, 1, 1],
         hspace=PANEL_HSPACE,
         wspace=local_wspace,
@@ -207,8 +217,9 @@ def draw_trajectory_panel(ax: plt.Axes, df: pd.DataFrame, groups: list[str], tit
     )
     ax.grid(True, alpha=0.28)
     apply_axis_typography(ax)
+    ax.xaxis.labelpad = TRAJECTORY_X_LABEL_PAD
     apply_fixed_y_label_position(ax)
-    apply_square_panel_box(ax)
+    apply_trajectory_panel_box(ax)
     handles = [
         Line2D(
             [0], [0],
@@ -251,7 +262,7 @@ def draw_response_panel(
         alpha=0.88,
     )
     ax.set_xticks(x, groups)
-    ax.set_ylabel("Σ adjacent ΔE00")
+    ax.set_ylabel(r"$\Sigma$ adjacent $\Delta E_{00}$")
     ax.set_title(title)
     ax.set_ylim(0, y_upper)
     ax.set_yticks(y_ticks)
@@ -291,7 +302,7 @@ def main() -> None:
         path_axes,
         df["a"].to_numpy(float),
         df["b"].to_numpy(float),
-        pad_fraction=0.10,
+        pad_fraction=TRAJECTORY_SHARED_PAD_FRACTION,
         target_tick_count=6,
     )
     for ax in path_axes:

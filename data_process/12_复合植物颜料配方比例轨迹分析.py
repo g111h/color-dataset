@@ -22,10 +22,10 @@ import numpy as np
 import pandas as pd
 
 from paper_figure_layout import (
-    add_axes_legend,
     apply_axis_typography,
     apply_fixed_y_label_position,
     make_full_width_three_panel_figure,
+    place_legend_avoiding_content,
     save_svg_png,
     thin_overlapping_ticks,
     validate_panel_geometry,
@@ -51,7 +51,9 @@ COLUMN_MAP = {
     "b": "b",
 }
 JITTER_WIDTH = 0.8
-USE_DELTA_E = "deltaE00"  # Retained as a configurable plotting metric.
+DELTA_EAB_COLUMN = "ΔE*ab"
+DELTA_E00_COLUMN = "ΔE₀₀"
+USE_DELTA_E = DELTA_E00_COLUMN  # Retained as a configurable plotting metric.
 
 OUTPUT_STEM = "analysis_compound_plant_formula_trajectory"
 OUTPUT_POINTS_CSV = DATA_ANALYSIS_DIR / f"{OUTPUT_STEM}_points.csv"
@@ -64,12 +66,54 @@ PIGMENT_INFO = {
     "C12": {"name": "Grass Green", "component": "gamboge_fraction", "color": "#609B4F", "marker": "s"},
 }
 SAMPLE_PATTERN = re.compile(r"^(C11|C12)-([1-4])$", re.IGNORECASE)
+BASELINE_COLOR = "#555555"
+BASELINE_STYLE = "--"
+BASELINE_LINEWIDTH = 1.2
+BASELINE_ALPHA = 0.78
 
 mpl.rcParams.update({
     "font.family": "sans-serif",
     "font.sans-serif": ["Arial", "DejaVu Sans"],
     "axes.unicode_minus": False,
 })
+
+
+def build_shared_legend_handles() -> list[Line2D]:
+    pigment_handles = [
+        Line2D(
+            [0], [0], color=style["color"], linewidth=1.8,
+            label=style["name"],
+        )
+        for style in PIGMENT_INFO.values()
+    ]
+    baseline_handle = Line2D(
+        [0], [0], color=BASELINE_COLOR, linestyle=BASELINE_STYLE,
+        linewidth=BASELINE_LINEWIDTH, label="Linear baseline",
+    )
+    sample_handles = [
+        Line2D(
+            [0], [0], color="#333333", marker="o", linestyle="none",
+            markerfacecolor="#333333", markeredgecolor="#333333",
+            markersize=5, label="Prepared",
+        ),
+        Line2D(
+            [0], [0], color="#333333", marker="o", linestyle="none",
+            markerfacecolor="white", markeredgecolor="#333333",
+            markeredgewidth=1.2, markersize=5, label="Secondary",
+        ),
+    ]
+    return [*pigment_handles, baseline_handle, *sample_handles]
+
+
+def add_inset_shared_legend(ax: plt.Axes) -> None:
+    handles = build_shared_legend_handles()
+    place_legend_avoiding_content(
+        ax,
+        handles=handles,
+        labels=[handle.get_label() for handle in handles],
+        locs=("upper right", "lower right", "center right", "upper left", "lower left", "center left"),
+        ncol=1,
+    )
 
 
 def load_data(input_path: str | Path) -> pd.DataFrame:
@@ -263,8 +307,8 @@ def compute_metrics(df: pd.DataFrame) -> pd.DataFrame:
     result = df.copy()
     measured = result[["L", "a", "b"]].to_numpy(float)
     interpolated = result[["L_interp", "a_interp", "b_interp"]].to_numpy(float)
-    result["deltaE_ab"] = np.linalg.norm(measured - interpolated, axis=1)
-    result["deltaE00"] = [ciede2000(lab, baseline) for lab, baseline in zip(measured, interpolated)]
+    result[DELTA_EAB_COLUMN] = np.linalg.norm(measured - interpolated, axis=1)
+    result[DELTA_E00_COLUMN] = [ciede2000(lab, baseline) for lab, baseline in zip(measured, interpolated)]
     result["hue_angle"] = np.degrees(np.arctan2(result["b"], result["a"])) % 360.0
     return result
 
@@ -324,6 +368,16 @@ def _plot_group_points(ax, part: pd.DataFrame, y_column: str, hue_panel: bool = 
         )
 
 
+def _plot_hue_linear_baseline(ax: plt.Axes, prepared: pd.DataFrame) -> None:
+    ratios = prepared["effective_ratio"].to_numpy(float)
+    prepared_hue = _unwrap_prepared_hue(prepared)
+    ax.plot(
+        [ratios[0], ratios[-1]], [prepared_hue[0], prepared_hue[-1]],
+        color=BASELINE_COLOR, linestyle=BASELINE_STYLE,
+        linewidth=BASELINE_LINEWIDTH, alpha=BASELINE_ALPHA, zorder=1,
+    )
+
+
 def plot_compound_trajectory(df: pd.DataFrame) -> None:
     fig, axes = make_full_width_three_panel_figure()
     ax_ab, ax_de, ax_hue = axes
@@ -342,8 +396,9 @@ def plot_compound_trajectory(df: pd.DataFrame) -> None:
         )
         endpoints = prepared[prepared["effective_ratio"].isin([20.0, 80.0])].sort_values("effective_ratio")
         ax_ab.plot(
-            endpoints["a"], endpoints["b"], color="#555555",
-            linestyle="--", linewidth=1.2, alpha=0.75, zorder=1,
+            endpoints["a"], endpoints["b"], color=BASELINE_COLOR,
+            linestyle=BASELINE_STYLE, linewidth=BASELINE_LINEWIDTH,
+            alpha=BASELINE_ALPHA, zorder=1,
         )
         ax_ab.scatter(
             secondary["a"], secondary["b"], marker=style["marker"], s=38,
@@ -358,33 +413,26 @@ def plot_compound_trajectory(df: pd.DataFrame) -> None:
             zorder=2,
         )
 
-    legend_handles: list[Line2D] = []
-    for group, style in PIGMENT_INFO.items():
-        legend_handles.extend([
-            Line2D([0], [0], color=style["color"], marker=style["marker"],
-                   markerfacecolor=style["color"], linewidth=1.6,
-                   markersize=5, label=f"{style['name']} prepared"),
-            Line2D([0], [0], color=style["color"], marker=style["marker"],
-                   markerfacecolor="white", linewidth=0, markersize=5,
-                   label=f"{style['name']} secondary"),
-        ])
-    legend_handles.append(Line2D([0], [0], color="#555555", linestyle="--",
-                                 linewidth=1.2, label="Linear baseline"))
-    add_axes_legend(ax_ab, handles=legend_handles)
     ax_ab.set_xlabel("CIE a*")
     ax_ab.set_ylabel("CIE b*")
     ax_ab.set_aspect("equal", adjustable="datalim")
     ax_ab.set_title("(a) CIE a*b* trajectory")
 
     # Panels b/c share the same group/sample encoding.
+    ax_de.axhline(
+        0, color=BASELINE_COLOR, linestyle=BASELINE_STYLE,
+        linewidth=BASELINE_LINEWIDTH, alpha=BASELINE_ALPHA, zorder=1,
+    )
     for group in PIGMENT_INFO:
         part = df[df["pigment_group"] == group].sort_values(
             ["effective_ratio", "sample_type", "sample_id"]
         )
+        prepared = part[part["sample_type"] == "prepared"].sort_values("effective_ratio")
+        _plot_hue_linear_baseline(ax_hue, prepared)
         _plot_group_points(ax_de, part, USE_DELTA_E, hue_panel=False)
         _plot_group_points(ax_hue, part, "hue_angle", hue_panel=True)
     ax_de.set_xlabel("Effective formula ratio (%)")
-    ax_de.set_ylabel("ΔE00 from linear interpolation")
+    ax_de.set_ylabel(r"$\Delta E_{00}$ deviation")
     ax_de.set_title("(b) Deviation from linear interpolation")
     ax_hue.set_xlabel("Effective formula ratio (%)")
     ax_hue.set_ylabel("Hue angle h°")
@@ -396,9 +444,10 @@ def plot_compound_trajectory(df: pd.DataFrame) -> None:
     for ax in axes:
         ax.grid(True, linestyle=":", linewidth=0.65, alpha=0.30)
         apply_axis_typography(ax)
-        apply_fixed_y_label_position(ax)
+        apply_fixed_y_label_position(ax, x=-0.07 if ax in (ax_de, ax_hue) else -0.10)
         thin_overlapping_ticks(fig, ax)
 
+    add_inset_shared_legend(ax_ab)
     validate_panel_geometry(fig, [(ax, None) for ax in axes])
     save_svg_png(fig, OUTPUT_SVG, OUTPUT_PDF)
     print(f"  已保存: {OUTPUT_SVG}")
@@ -420,7 +469,7 @@ def export_tables(df: pd.DataFrame) -> None:
     point_columns = [
         "sample_id", "pigment_group", "pigment_name", "sample_type", "pathway",
         "effective_ratio", "L", "a", "b", "L_interp", "a_interp", "b_interp",
-        "deltaE_ab", "deltaE00", "hue_angle",
+        DELTA_EAB_COLUMN, DELTA_E00_COLUMN, "hue_angle",
     ]
     df[point_columns].sort_values(
         ["pigment_group", "effective_ratio", "sample_type", "sample_id"]
@@ -436,10 +485,10 @@ def export_tables(df: pd.DataFrame) -> None:
             "pigment_group": group,
             "effective_ratio": ratio,
             "n": len(part),
-            "mean_deltaE00": part["deltaE00"].mean(),
-            "sd_deltaE00": part["deltaE00"].std(ddof=1),
-            "min_deltaE00": part["deltaE00"].min(),
-            "max_deltaE00": part["deltaE00"].max(),
+            "mean_ΔE₀₀": part[DELTA_E00_COLUMN].mean(),
+            "sd_ΔE₀₀": part[DELTA_E00_COLUMN].std(ddof=1),
+            "min_ΔE₀₀": part[DELTA_E00_COLUMN].min(),
+            "max_ΔE₀₀": part[DELTA_E00_COLUMN].max(),
             "mean_hue_angle": mean_hue,
             "sd_hue_angle": sd_hue,
             "pathways": "|".join(sorted(part["pathway"].unique())),

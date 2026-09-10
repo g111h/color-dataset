@@ -12,6 +12,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import colour
 from matplotlib.colors import TwoSlopeNorm
 from scipy import stats
 
@@ -60,12 +61,28 @@ GROUP_ORDER = ["MM", "MP", "PP"]
 GROUP_COLORS = {"MM": "#B9825A", "MP": "#668FB5", "PP": "#6F9B73"}
 PIGMENT_PATTERN = re.compile(r"^(C(?:1[0-2]|[1-9]))(?:-|$)", re.IGNORECASE)
 
-ERROR_METRICS = ["mae_Lab", "delta_e76"]
+ERROR_METRICS = ["mae_Lab", "delta_e76", "delta_e00"]
 AXIS_METRICS = [
     "abs_error_L", "abs_error_a", "abs_error_b",
     "error_L", "error_a", "error_b",
 ]
 ALL_METRICS = ERROR_METRICS + AXIS_METRICS
+DELTA_METRIC_DISPLAY = {
+    "delta_e76": "ΔE₇₆",
+    "delta_e00": "ΔE₀₀",
+}
+DELTA_COLUMN_DISPLAY = {
+    "delta_e76": "ΔE₇₆",
+    "delta_e00": "ΔE₀₀",
+    "mean_delta_e76": "mean_ΔE₇₆",
+    "median_delta_e76": "median_ΔE₇₆",
+    "P90_delta_e76": "P90_ΔE₇₆",
+    "max_delta_e76": "max_ΔE₇₆",
+    "mean_delta_e00": "mean_ΔE₀₀",
+    "median_delta_e00": "median_ΔE₀₀",
+    "P90_delta_e00": "P90_ΔE₀₀",
+    "max_delta_e00": "max_ΔE₀₀",
+}
 
 
 def ensure_validation_predictions() -> None:
@@ -129,6 +146,12 @@ def load_validation_predictions() -> pd.DataFrame:
     df["mae_Lab"] = df[["abs_error_L", "abs_error_a", "abs_error_b"]].mean(axis=1)
     df["delta_e76"] = np.sqrt(
         np.square(df[["error_L", "error_a", "error_b"]]).sum(axis=1)
+    )
+    true_labs = df[["true_L", "true_a", "true_b"]].to_numpy(dtype=float)
+    pred_labs = df[["pred_L", "pred_a", "pred_b"]].to_numpy(dtype=float)
+    df["delta_e00"] = np.asarray(
+        colour.delta_E(pred_labs, true_labs, method="CIE 2000"),
+        dtype=float,
     )
     if set(df["group"]) != set(GROUP_ORDER):
         raise ValueError(f"Expected MM, MP, PP groups; found {sorted(df['group'].unique())}")
@@ -296,13 +319,16 @@ def pigment_associated_summary(df: pd.DataFrame) -> pd.DataFrame:
     for number in range(1, 13):
         pigment = f"C{number}"
         subset = df[(df.pigment_a == pigment) | (df.pigment_b == pigment)]
-        values = subset.delta_e76.to_numpy(float)
-        cis = bootstrap_mean_median(values, rng)
+        values_e76 = subset.delta_e76.to_numpy(float)
+        values_e00 = subset.delta_e00.to_numpy(float)
+        cis = bootstrap_mean_median(values_e76, rng)
         rows.append({
             "pigment": pigment, "N_associated_samples": len(subset),
-            "mean_delta_e76": float(np.mean(values)),
+            "mean_delta_e76": float(np.mean(values_e76)),
             "mean_ci95_low": cis["mean"][1], "mean_ci95_high": cis["mean"][2],
-            "median_delta_e76": float(np.median(values)),
+            "median_delta_e76": float(np.median(values_e76)),
+            "mean_delta_e00": float(np.mean(values_e00)),
+            "median_delta_e00": float(np.median(values_e00)),
             "median_ci95_low": cis["median"][1], "median_ci95_high": cis["median"][2],
             "mean_signed_error_L": float(subset.error_L.mean()),
             "mean_signed_error_a": float(subset.error_a.mean()),
@@ -316,18 +342,30 @@ def pigment_associated_summary(df: pd.DataFrame) -> pd.DataFrame:
 def pigment_pair_summary(df: pd.DataFrame) -> pd.DataFrame:
     rows: list[dict[str, object]] = []
     for pair, subset in df.groupby("pigment_pair", sort=False):
-        values = subset.delta_e76.to_numpy(float)
+        values_e76 = subset.delta_e76.to_numpy(float)
+        values_e00 = subset.delta_e00.to_numpy(float)
         rows.append({
-            "pigment_pair": pair, "N": len(values),
-            "mean_delta_e76": float(np.mean(values)),
-            "median_delta_e76": float(np.median(values)),
-            "P90_delta_e76": float(np.percentile(values, 90)),
-            "max_delta_e76": float(np.max(values)),
-            "evidence_level": "case-level evidence" if len(values) < 3 else "group-level descriptive",
+            "pigment_pair": pair, "N": len(values_e76),
+            "mean_delta_e76": float(np.mean(values_e76)),
+            "median_delta_e76": float(np.median(values_e76)),
+            "P90_delta_e76": float(np.percentile(values_e76, 90)),
+            "max_delta_e76": float(np.max(values_e76)),
+            "mean_delta_e00": float(np.mean(values_e00)),
+            "median_delta_e00": float(np.median(values_e00)),
+            "P90_delta_e00": float(np.percentile(values_e00, 90)),
+            "max_delta_e00": float(np.max(values_e00)),
+            "evidence_level": "case-level evidence" if len(values_e76) < 3 else "group-level descriptive",
         })
     return pd.DataFrame(rows).sort_values(
         ["mean_delta_e76", "N"], ascending=[False, False]
     ).reset_index(drop=True)
+
+
+def display_delta_names(df: pd.DataFrame) -> pd.DataFrame:
+    result = df.copy()
+    if "metric" in result.columns:
+        result["metric"] = result["metric"].replace(DELTA_METRIC_DISPLAY)
+    return result.rename(columns=DELTA_COLUMN_DISPLAY)
 
 
 def draw_group_panel(ax: plt.Axes, df: pd.DataFrame) -> None:
@@ -428,16 +466,16 @@ def main() -> None:
     pigment_pairs = pigment_pair_summary(df)
     worst = df.nlargest(10, "delta_e76").copy()
 
-    df.to_csv(OUTPUT_PER_SAMPLE, index=False, encoding="utf-8-sig")
-    group_error.to_csv(OUTPUT_GROUP_ERROR, index=False, encoding="utf-8-sig")
+    display_delta_names(df).to_csv(OUTPUT_PER_SAMPLE, index=False, encoding="utf-8-sig")
+    display_delta_names(group_error).to_csv(OUTPUT_GROUP_ERROR, index=False, encoding="utf-8-sig")
     group_axis.to_csv(OUTPUT_GROUP_AXIS, index=False, encoding="utf-8-sig")
-    bootstrap.to_csv(OUTPUT_BOOTSTRAP, index=False, encoding="utf-8-sig")
+    display_delta_names(bootstrap).to_csv(OUTPUT_BOOTSTRAP, index=False, encoding="utf-8-sig")
     tests.to_csv(OUTPUT_TESTS, index=False, encoding="utf-8-sig")
-    balanced.to_csv(OUTPUT_BALANCED, index=False, encoding="utf-8-sig")
-    balanced_iterations.to_csv(OUTPUT_BALANCED_ITERATIONS, index=False, encoding="utf-8-sig")
-    pigment.to_csv(OUTPUT_PIGMENT, index=False, encoding="utf-8-sig")
-    pigment_pairs.to_csv(OUTPUT_PAIR, index=False, encoding="utf-8-sig")
-    worst.to_csv(OUTPUT_WORST, index=False, encoding="utf-8-sig")
+    display_delta_names(balanced).to_csv(OUTPUT_BALANCED, index=False, encoding="utf-8-sig")
+    display_delta_names(balanced_iterations).to_csv(OUTPUT_BALANCED_ITERATIONS, index=False, encoding="utf-8-sig")
+    display_delta_names(pigment).to_csv(OUTPUT_PIGMENT, index=False, encoding="utf-8-sig")
+    display_delta_names(pigment_pairs).to_csv(OUTPUT_PAIR, index=False, encoding="utf-8-sig")
+    display_delta_names(worst).to_csv(OUTPUT_WORST, index=False, encoding="utf-8-sig")
     make_figure(df, pigment, worst)
 
     print(f"Validation samples: {len(df)}")

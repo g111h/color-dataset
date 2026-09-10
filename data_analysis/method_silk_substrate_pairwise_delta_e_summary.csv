@@ -1,2 +1,2 @@
-﻿sample_count,pairwise_count,mean_delta_e,std_delta_e,median_delta_e,min_delta_e,max_delta_e,all_pairwise_delta_e_less_than_1
-7,21,1.03043020508,0.526826416799,0.941845569762,0.147442861143,1.88573458361,False
+﻿sample_count,pairwise_count,mean_ΔE₀₀,std_ΔE₀₀,median_ΔE₀₀,min_ΔE₀₀,max_ΔE₀₀,all_pairwise_ΔE₀₀_less_than_1
+7,21,0.708117864824,0.352884206497,0.719691639045,0.126716893499,1.25546751726,False

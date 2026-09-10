@@ -55,7 +55,7 @@ PANEL_TITLES = {
 }
 METRIC_STYLES = {
     "L": {"label": "L*", "color": "#D19A24", "marker": "o"},
-    "Chroma": {"label": "C*ab", "color": "#27866B", "marker": "s"},
+    "Chroma": {"label": r"$C^*_{ab}$", "color": "#27866B", "marker": "s"},
 }
 ID_COLUMN_CANDIDATES = (
     "Sample_ID", "SampleID", "sample_id", "ID", "编号", "样本编号",
@@ -70,6 +70,8 @@ CHROMA_CANDIDATES = ("Chroma", "C*", "C*ab", "C_star", "C_ab")
 DELTA_E00_CANDIDATES = (
     "Delta_E00_from_initial", "DeltaE00_from_initial", "DE00_from_initial",
 )
+DELTA_E00_FROM_INITIAL = "ΔE₀₀_from_initial"
+DELTA_E00_RESIDUAL = "ΔE₀₀_residual"
 
 
 def _find_column(df: pd.DataFrame, candidates: tuple[str, ...]) -> str | None:
@@ -135,26 +137,22 @@ def compute_chroma_if_missing(
     chroma_column = _find_column(source, CHROMA_CANDIDATES)
     if chroma_column is not None:
         return pd.to_numeric(source[chroma_column], errors="raise")
-    warnings.warn("Chroma not found; computing C*ab = sqrt(a^2 + b^2).")
+    warnings.warn("Chroma not found; computing chroma = sqrt(a^2 + b^2).")
     a_values = pd.to_numeric(source[a_column], errors="raise")
     b_values = pd.to_numeric(source[b_column], errors="raise")
     return np.hypot(a_values, b_values)
 
 
-def compute_delta_from_initial_if_missing(
+def compute_delta_e00_from_initial(
     data: pd.DataFrame, source_delta_column: str | None,
 ) -> tuple[pd.DataFrame, str, str]:
-    """Use supplied ΔE00; otherwise compute the requested ΔEab fallback."""
+    """Compute ΔE₀₀ from each group's highest-concentration prepared sample."""
     result = data.copy()
+    source_values = None
     if source_delta_column is not None and "_source_delta" in result.columns:
-        result["Delta_E00_from_initial"] = result.pop("_source_delta").astype(float)
-        return result, "Delta_E00_from_initial", "ΔE00 from initial"
+        source_values = result.pop("_source_delta").astype(float)
 
-    warnings.warn(
-        "Delta_E00_from_initial not found; using ΔEab from each group's "
-        "highest-concentration prepared sample."
-    )
-    result["Delta_Eab_from_initial"] = np.nan
+    result[DELTA_E00_FROM_INITIAL] = np.nan
     for group in BASE_DILUTIONS:
         initial = result.loc[result["Sample_ID"] == f"{group}-1", ["L", "a", "b"]]
         if len(initial) != 1:
@@ -162,10 +160,21 @@ def compute_delta_from_initial_if_missing(
         initial_lab = initial.iloc[0].to_numpy(float)
         mask = result["Group"] == group
         labs = result.loc[mask, ["L", "a", "b"]].to_numpy(float)
-        result.loc[mask, "Delta_Eab_from_initial"] = np.linalg.norm(
-            labs - initial_lab, axis=1
+        baseline = np.repeat(initial_lab[None, :], len(labs), axis=0)
+        result.loc[mask, DELTA_E00_FROM_INITIAL] = np.asarray(
+            colour.delta_E(labs, baseline, method="CIE 2000"),
+            dtype=float,
         )
-    return result, "Delta_Eab_from_initial", "ΔEab from initial"
+    if source_values is not None and not np.allclose(
+        result[DELTA_E00_FROM_INITIAL].to_numpy(float),
+        source_values.to_numpy(float),
+        atol=1e-6,
+    ):
+        warnings.warn(
+            f"{source_delta_column} differs from recomputed CIEDE2000 values; "
+            f"using recomputed {DELTA_E00_FROM_INITIAL}."
+        )
+    return result, DELTA_E00_FROM_INITIAL, "ΔE₀₀ from initial"
 
 
 def load_quasi_continuous_dilution_data(path: Path) -> tuple[pd.DataFrame, str, str]:
@@ -225,7 +234,7 @@ def load_quasi_continuous_dilution_data(path: Path) -> tuple[pd.DataFrame, str, 
     duplicates = result.loc[result.duplicated("Sample_ID", keep=False), "Sample_ID"].unique()
     if len(duplicates):
         raise ValueError(f"Duplicate canonical sample IDs: {duplicates.tolist()}")
-    result, delta_metric, delta_label = compute_delta_from_initial_if_missing(
+    result, delta_metric, delta_label = compute_delta_e00_from_initial(
         result, delta_column
     )
 
@@ -311,7 +320,7 @@ def draw_pigment_panel(
     *,
     normalized: bool,
 ) -> None:
-    """Overlay raw or normalized L*, C*ab, and colour-difference responses."""
+    """Overlay raw or normalized L*, chroma, and CIEDE2000 responses."""
     part = data[data["Group"] == group].sort_values(
         "Pigment_fraction_pct", ascending=False
     )
@@ -358,7 +367,7 @@ def add_panel_legend(
 
 
 def compute_interpolation_residuals(data: pd.DataFrame) -> pd.DataFrame:
-    """Retain Lab interpolation residuals for later statistical analysis."""
+    """Retain CIEDE2000 interpolation residuals for later statistical analysis."""
     prepared = data[data["Sample_type"] == "prepared"].set_index("Sample_ID")
     records: list[dict[str, object]] = []
     for _, row in data[data["Sample_type"] == "same-pigment mixture"].iterrows():
@@ -375,8 +384,7 @@ def compute_interpolation_residuals(data: pd.DataFrame) -> pd.DataFrame:
             "Effective_dilution_pct": row["Effective_dilution_pct"],
             "L_observed": observed[0], "a_observed": observed[1], "b_observed": observed[2],
             "L_pred": predicted[0], "a_pred": predicted[1], "b_pred": predicted[2],
-            "Delta_Eab_residual": float(np.linalg.norm(observed - predicted)),
-            "Delta_E00_residual": float(colour.delta_E(predicted, observed, method="CIE 2000")),
+            DELTA_E00_RESIDUAL: float(colour.delta_E(predicted, observed, method="CIE 2000")),
         })
     return pd.DataFrame(records).sort_values(
         ["Group", "Effective_dilution_pct"], ascending=[True, False]
@@ -426,7 +434,7 @@ def main() -> None:
 
     metric_styles = dict(METRIC_STYLES)
     metric_styles[delta_metric] = {
-        "label": "ΔE00" if delta_metric == "Delta_E00_from_initial" else "ΔEab",
+        "label": r"$\Delta E_{00}$",
         "color": "#B8403A",
         "marker": "D",
     }
@@ -452,7 +460,7 @@ def main() -> None:
     print(f"Saved: {OUTPUT_RAW_PDF}")
     print(f"Saved: {OUTPUT_NORMALIZED_SVG}")
     print(f"Saved: {OUTPUT_NORMALIZED_PDF}")
-    print(f"Colour-difference metric: {delta_metric}")
+    print("Colour-difference metric: Delta E00")
     for group in ("C8", "C9", "C10"):
         print(f"{group} prepared n={int((data['Group'] == group).sum())}")
 

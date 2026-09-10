@@ -1,4 +1,4 @@
-﻿pigment_group,effective_ratio,n,mean_deltaE00,sd_deltaE00,min_deltaE00,max_deltaE00,mean_hue_angle,sd_hue_angle,pathways
+﻿pigment_group,effective_ratio,n,mean_ΔE₀₀,sd_ΔE₀₀,min_ΔE₀₀,max_ΔE₀₀,mean_hue_angle,sd_hue_angle,pathways
 C11,20.0,1,0.0,,0.0,0.0,248.31584934357477,-0.0,direct
 C11,30.0,1,6.3704437108261525,,6.3704437108261525,6.3704437108261525,273.09256609705926,-0.0,adjacent-pair
 C11,40.0,2,7.984307047361307,1.5508720938148988,6.887674873071813,9.080939221650802,300.74108303524656,7.423615217435323,direct|secondary-pair

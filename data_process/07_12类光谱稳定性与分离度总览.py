@@ -56,6 +56,7 @@ OUTPUT_CENTROIDS = ANALYSIS_DIR / "dataset_class_centroid_delta_e_matrix.csv"
 OUTPUT_MEAN_SPECTRA = ANALYSIS_DIR / "dataset_class_mean_reflectance_spectra.csv"
 
 GROUPS = tuple(f"C{i}" for i in range(1, 13))
+DELTA_E00_COLUMN = "ΔE₀₀_to_class_centroid"
 GROUP_COLORS = {
     "C1": "#845A33", "C2": "#BD1E15", "C3": "#F36B1D", "C4": "#D6AD00",
     "C5": "#23866F", "C6": "#2855B8", "C7": "#C9B9AC", "C8": "#CB3A56",
@@ -64,12 +65,23 @@ GROUP_COLORS = {
 COMPONENT_RE = re.compile(r"^(C(?:[1-9]|1[0-2]))-[1-4]$", re.IGNORECASE)
 WL_MIN, WL_MAX = 380, 700
 JITTER_WIDTH = 0.18
+CLASS_TICK_SPACING = 1.18
+CLASS_X_LEFT_PAD = 0.48
+CLASS_X_RIGHT_PAD = 0.12
+CLASS_TICK_LABEL_PAD = 6
 LOCAL_PANEL_WIDTH_RATIOS = [1.12, 0.82, 1.20]
 LOCAL_PANEL_WSPACE = 0.28
 LOCAL_Y_LABEL_X = -0.115
 LOCAL_HEATMAP_Y_LABEL_X = -0.150
 LOCAL_HEATMAP_CBAR_WIDTH_RATIOS = [1.00, 0.060, 0.060, 0.055]
 LOCAL_HEATMAP_CBAR_WSPACE = 0.095
+
+
+def set_class_xticks(ax, positions: np.ndarray) -> None:
+    ax.set_xticks(positions, GROUPS, rotation=45, ha="center")
+    ax.tick_params(axis="x", which="major", pad=CLASS_TICK_LABEL_PAD)
+    for label in ax.get_xticklabels():
+        label.set_rotation_mode("anchor")
 
 
 def parse_exclusive_class(sample_id: object) -> str | None:
@@ -128,7 +140,7 @@ def compute_class_statistics(
         spectral_summary[group] = class_spectra.mean(axis=0)
         spectral_summary[f"{group}_P25"] = np.percentile(class_spectra, 25, axis=0)
         spectral_summary[f"{group}_P75"] = np.percentile(class_spectra, 75, axis=0)
-        members.loc[part.index, "Delta_E00_to_class_centroid"] = [
+        members.loc[part.index, DELTA_E00_COLUMN] = [
             float(colour.delta_E(lab, centroid, method="CIE 2000")) for lab in labs
         ]
 
@@ -189,10 +201,10 @@ def draw_mean_spectra(ax, spectra: pd.DataFrame) -> None:
 
 def draw_intra_class_distribution(ax, members: pd.DataFrame) -> None:
     values = [
-        members.loc[members["Group"] == group, "Delta_E00_to_class_centroid"].to_numpy(float)
+        members.loc[members["Group"] == group, DELTA_E00_COLUMN].to_numpy(float)
         for group in GROUPS
     ]
-    positions = np.arange(1, len(GROUPS) + 1)
+    positions = 1.0 + np.arange(len(GROUPS)) * CLASS_TICK_SPACING
     box = ax.boxplot(
         values, positions=positions, widths=0.54, patch_artist=True,
         showfliers=False,
@@ -217,11 +229,11 @@ def draw_intra_class_distribution(ax, members: pd.DataFrame) -> None:
             alpha=0.88,
             zorder=3,
         )
-    ax.set_xticks(positions, GROUPS, rotation=45, ha="right")
-    ax.set_xlim(0.4, len(GROUPS) + 0.6)
+    set_class_xticks(ax, positions)
+    ax.set_xlim(positions[0] - CLASS_X_LEFT_PAD, positions[-1] + CLASS_X_RIGHT_PAD)
     ax.set_ylim(bottom=0)
     ax.set_xlabel("Class")
-    ax.set_ylabel("ΔE00 to class centroid")
+    ax.set_ylabel(r"$\Delta E_{00}$ to class centroid")
     ax.set_title("(b) Intra-Class Stability", pad=8)
     ax.grid(axis="y", linestyle=":", linewidth=0.6, alpha=0.28)
 
@@ -237,12 +249,23 @@ def scientific_blue_cmap() -> LinearSegmentedColormap:
 
 def draw_centroid_heatmap(ax, cbar_ax, centroid_matrix: pd.DataFrame) -> None:
     matrix = centroid_matrix.to_numpy(float)
+    x_positions = np.arange(len(GROUPS)) * CLASS_TICK_SPACING
+    x_edges = np.empty(len(GROUPS) + 1, dtype=float)
+    x_edges[1:-1] = (x_positions[:-1] + x_positions[1:]) / 2
+    x_edges[0] = x_positions[0] - CLASS_TICK_SPACING / 2
+    x_edges[-1] = x_positions[-1] + CLASS_TICK_SPACING / 2
+    y_edges = np.arange(len(GROUPS) + 1, dtype=float) - 0.5
     off_diagonal = matrix[~np.eye(len(GROUPS), dtype=bool)]
     vmax = float(np.percentile(off_diagonal, 95))
     norm = PowerNorm(gamma=0.72, vmin=0, vmax=vmax)
-    image = ax.imshow(matrix, cmap=scientific_blue_cmap(), norm=norm, aspect="auto")
-    ax.set_xticks(np.arange(len(GROUPS)), GROUPS, rotation=45, ha="right")
+    image = ax.pcolormesh(
+        x_edges, y_edges, matrix, cmap=scientific_blue_cmap(), norm=norm,
+        shading="flat",
+    )
+    set_class_xticks(ax, x_positions)
     ax.set_yticks(np.arange(len(GROUPS)), GROUPS)
+    ax.set_xlim(x_edges[0], x_edges[-1])
+    ax.set_ylim(len(GROUPS) - 0.5, -0.5)
     ax.set_xlabel("Class centroid (column)")
     ax.set_ylabel("Class centroid (row)")
     ax.set_title("(c) Inter-Class Separation", pad=8)
@@ -252,12 +275,12 @@ def draw_centroid_heatmap(ax, cbar_ax, centroid_matrix: pd.DataFrame) -> None:
             value = float(matrix[row, column])
             level = float(norm(min(value, vmax))) if value > 0 else 0.0
             ax.text(
-                column, row, f"{value:.1f}", ha="center", va="center",
+                x_positions[column], row, f"{value:.1f}", ha="center", va="center",
                 fontsize=annotation_size,
                 color="white" if level > 0.62 else "black",
             )
     cbar = ax.figure.colorbar(image, cax=cbar_ax)
-    cbar.set_label("Centroid ΔE00 (P95 cap)")
+    cbar.set_label(r"Centroid $\Delta E_{00}$ (P95 cap)")
     apply_colorbar_typography(cbar)
     cbar.ax.yaxis.labelpad = 0
     cbar.ax.tick_params(axis="y", pad=5)
@@ -336,7 +359,7 @@ def main() -> None:
     DESIGN_DIR.mkdir(parents=True, exist_ok=True)
     data, spectral_columns = load_class_data()
     members, centroid_matrix, mean_spectra = compute_class_statistics(data, spectral_columns)
-    members[["Sample_ID", "Group", "L", "a", "b", "Delta_E00_to_class_centroid"]].to_csv(
+    members[["Sample_ID", "Group", "L", "a", "b", DELTA_E00_COLUMN]].to_csv(
         OUTPUT_MEMBERS, index=False, encoding="utf-8-sig"
     )
     centroid_matrix.to_csv(OUTPUT_CENTROIDS, encoding="utf-8-sig")

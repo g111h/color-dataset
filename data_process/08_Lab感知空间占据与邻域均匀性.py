@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Lab 感知空间：CIELAB 占据密度与邻域 ΔE00 均匀性
+Lab 感知空间：CIELAB 占据密度与邻域 ΔE₀₀ 均匀性
 
 数据口径：
   · 来源：data/Lab训练总表.csv（由 04_训练总表.py 从 5nm 光谱计算，等价于 Sampling='5nm'）
@@ -75,6 +75,7 @@ LOCAL_CBAR_WSPACE = 0.08
 CODE_PATTERN = re.compile(r"^C(\d+)-(\d+)$", re.IGNORECASE)
 KNN_K = 5
 CONNECTIVITY_THRESHOLDS = tuple(range(1, 11))
+DELTA_E00_THRESHOLD_COLUMN = "ΔE₀₀_threshold"
 VOXEL_BINS = 12
 KDE_GRID = 220          # 评估网格分辨率
 KDE_BW_FACTOR = 1.35    # 相对 Scott 带宽，平滑 KDE
@@ -234,7 +235,7 @@ def compute_knn_de00(labs: np.ndarray, k: int = KNN_K) -> np.ndarray:
         return np.zeros(n)
 
     tree = cKDTree(labs)
-    # 在 Lab 欧氏空间多取候选，再精确算 ΔE00
+    # 在 Lab 欧氏空间多取候选，再精确算 ΔE₀₀
     n_cand = min(n - 1, max(k * 4, k + 8))
     _, cand_idx = tree.query(labs, k=n_cand + 1)
     if n_cand + 1 == 2 and cand_idx.ndim == 1:
@@ -256,10 +257,10 @@ def compute_connectivity_curve(
     labs: np.ndarray,
     thresholds: tuple[float, ...] = CONNECTIVITY_THRESHOLDS,
 ) -> pd.DataFrame:
-    """Compute largest connected component ratio under ΔE00 thresholds.
+    """Compute largest connected component ratio under ΔE₀₀ thresholds.
 
     Each sample is treated as a node.  An undirected edge exists when pairwise
-    ΔE00 <= threshold τ.  The returned curve records the fraction of samples in
+    ΔE₀₀ <= threshold τ.  The returned curve records the fraction of samples in
     the largest connected component for each τ.
     """
     n = len(labs)
@@ -267,7 +268,7 @@ def compute_connectivity_curve(
         raise ValueError("Cannot compute connectivity for an empty Lab sample set.")
     if n == 1:
         return pd.DataFrame({
-            "threshold_de00": list(thresholds),
+            DELTA_E00_THRESHOLD_COLUMN: list(thresholds),
             "largest_component_size": [1] * len(thresholds),
             "largest_component_ratio": [1.0] * len(thresholds),
         })
@@ -319,7 +320,7 @@ def compute_connectivity_curve(
             union(int(edges_i[edge_cursor]), int(edges_j[edge_cursor]))
             edge_cursor += 1
         rows.append({
-            "threshold_de00": threshold,
+            DELTA_E00_THRESHOLD_COLUMN: threshold,
             "largest_component_size": max_size,
             "largest_component_ratio": max_size / n,
         })
@@ -535,10 +536,10 @@ def draw_knn_hist_on_ax(
     ax.axvline(p50, color="#08519C", linewidth=2, label=f"Median = {p50:.2f}")
     ax.axvline(p5, color="#6BAED6", linestyle="--", linewidth=1.5, label=f"P5 = {p5:.2f}")
     ax.axvline(p95, color="#08306B", linestyle="--", linewidth=1.5, label=f"P95 = {p95:.2f}")
-    ax.set_xlabel(f"Mean k-NN ΔE00 (k={KNN_K})")
+    ax.set_xlabel(rf"Mean k-NN $\Delta E_{{00}}$ (k={KNN_K})")
     ax.set_ylabel("Sample count")
     apply_fixed_y_label_position(ax)
-    ax.set_title("Neighborhood ΔE00 distribution", pad=8)
+    ax.set_title(r"Neighborhood $\Delta E_{00}$ distribution", pad=8)
     legend = ax.legend(
         loc="upper right",
         frameon=True,
@@ -568,7 +569,7 @@ def draw_connectivity_curve_on_ax(
     *,
     square_panel: bool = False,
 ) -> None:
-    thresholds = connectivity["threshold_de00"].to_numpy(dtype=float)
+    thresholds = connectivity[DELTA_E00_THRESHOLD_COLUMN].to_numpy(dtype=float)
     ratios = connectivity["largest_component_ratio"].to_numpy(dtype=float)
 
     ax.plot(
@@ -585,7 +586,7 @@ def draw_connectivity_curve_on_ax(
     ax.fill_between(thresholds, ratios, 0, color="#DEEBF7", alpha=0.65, zorder=1)
     if 5 in set(thresholds.astype(int)):
         ratio_at_5 = float(connectivity.loc[
-            connectivity["threshold_de00"] == 5,
+            connectivity[DELTA_E00_THRESHOLD_COLUMN] == 5,
             "largest_component_ratio",
         ].iloc[0])
         ax.axvline(5, color="#08306B", linestyle="--", linewidth=1.2, alpha=0.55, zorder=2)
@@ -615,13 +616,13 @@ def draw_connectivity_curve_on_ax(
             color="#08306B",
             zorder=6,
         )
-    ax.set_xlabel("ΔE00 threshold τ")
+    ax.set_xlabel(r"$\Delta E_{00}$ threshold $\tau$")
     ax.set_ylabel("Largest connected component ratio")
     apply_fixed_y_label_position(ax, x=-0.115)
     ax.set_ylim(0, 1.04)
     ax.set_yticks(np.linspace(0, 1.0, 6))
     ax.set_xticks(thresholds)
-    ax.set_title("Perceptual connectivity under ΔE00 thresholds", pad=8)
+    ax.set_title(r"Perceptual connectivity under $\Delta E_{00}$ thresholds", pad=8)
     apply_axis_typography(ax)
     ax.grid(True, linestyle=":", alpha=0.35)
     if square_panel:
@@ -667,8 +668,8 @@ def plot_combined_results(
         0,
         f"(a) CIELAB Gamut Occupancy\nN={len(sample_set.df)} · Sampling={SAMPLING_NOTE}",
     )
-    add_bundle_title(fig, gs_outer, 1, "(b) Neighborhood ΔE00\nDistribution")
-    add_bundle_title(fig, gs_outer, 2, "(c) Connectivity\nunder ΔE00 thresholds")
+    add_bundle_title(fig, gs_outer, 1, r"(b) Neighborhood $\Delta E_{00}$" "\nDistribution")
+    add_bundle_title(fig, gs_outer, 2, r"(c) Connectivity" "\n" r"under $\Delta E_{00}$ thresholds")
 
     # 模板硬约束：三张主图等高、上下边界一致，色条仅压缩所属主图宽度。
     validate_panel_geometry(fig, panels)
@@ -690,16 +691,16 @@ def plot_combined_results(
         "knn_de_cv": cv,
     }
     connectivity_stats = {
-        "connectivity_thresholds": "|".join(f"{value:g}" for value in connectivity["threshold_de00"]),
+        "connectivity_ΔE₀₀_thresholds": "|".join(f"{value:g}" for value in connectivity[DELTA_E00_THRESHOLD_COLUMN]),
         "connectivity_largest_component_ratios": "|".join(
             f"{value:.6f}" for value in connectivity["largest_component_ratio"]
         ),
-        "connectivity_ratio_at_de00_1": float(connectivity.loc[connectivity["threshold_de00"] == 1, "largest_component_ratio"].iloc[0])
-        if (connectivity["threshold_de00"] == 1).any() else np.nan,
-        "connectivity_ratio_at_de00_5": float(connectivity.loc[connectivity["threshold_de00"] == 5, "largest_component_ratio"].iloc[0])
-        if (connectivity["threshold_de00"] == 5).any() else np.nan,
-        "connectivity_ratio_at_de00_10": float(connectivity.loc[connectivity["threshold_de00"] == 10, "largest_component_ratio"].iloc[0])
-        if (connectivity["threshold_de00"] == 10).any() else np.nan,
+        "connectivity_ratio_at_ΔE₀₀_1": float(connectivity.loc[connectivity[DELTA_E00_THRESHOLD_COLUMN] == 1, "largest_component_ratio"].iloc[0])
+        if (connectivity[DELTA_E00_THRESHOLD_COLUMN] == 1).any() else np.nan,
+        "connectivity_ratio_at_ΔE₀₀_5": float(connectivity.loc[connectivity[DELTA_E00_THRESHOLD_COLUMN] == 5, "largest_component_ratio"].iloc[0])
+        if (connectivity[DELTA_E00_THRESHOLD_COLUMN] == 5).any() else np.nan,
+        "connectivity_ratio_at_ΔE₀₀_10": float(connectivity.loc[connectivity[DELTA_E00_THRESHOLD_COLUMN] == 10, "largest_component_ratio"].iloc[0])
+        if (connectivity[DELTA_E00_THRESHOLD_COLUMN] == 10).any() else np.nan,
     }
     return kde_stats, {**knn_stats, **connectivity_stats}
 
@@ -742,10 +743,10 @@ def main():
         f"(CV={voxel_stats['count_cv']:.3f})"
     )
 
-    print(f"\n计算 k={KNN_K} 近邻 ΔE00 …")
+    print(f"\n计算 k={KNN_K} 近邻 Delta E00 ...")
     knn_de = compute_knn_de00(sample_set.labs, k=KNN_K)
 
-    print(f"计算 ΔE00 阈值连通性曲线: {CONNECTIVITY_THRESHOLDS} …")
+    print(f"计算 Delta E00 阈值连通性曲线: {CONNECTIVITY_THRESHOLDS} ...")
     connectivity = compute_connectivity_curve(sample_set.labs)
 
     print("\n生成整栏综合图:")
@@ -753,9 +754,9 @@ def main():
     summary = export_stats(sample_set, voxel_stats, {**kde_stats, **knn_stats})
 
     print("\n" + "=" * 60)
-    print(f"kNN ΔE00: median={summary['knn_de_median']:.2f}  "
+    print(f"kNN Delta E00: median={summary['knn_de_median']:.2f}  "
           f"mean={summary['knn_de_mean']:.2f}  CV={summary['knn_de_cv']:.3f}")
-    print(f"Connectivity ratio at ΔE00=10: {summary['connectivity_ratio_at_de00_10']:.3f}")
+    print(f"Connectivity ratio at Delta E00=10: {summary['connectivity_ratio_at_ΔE₀₀_10']:.3f}")
     print("=" * 60)
     print("处理完成。")
 
