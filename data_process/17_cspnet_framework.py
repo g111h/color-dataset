@@ -19,11 +19,9 @@ from paper_figure_layout import (
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DATA_IMAGE_DIR = PROJECT_ROOT / "data_image"
 DATA_DESIGN_DIR = PROJECT_ROOT / "data_design"
 
 OUTPUT_STEM = "cspnet_framework"
-OUTPUT_PDF = DATA_IMAGE_DIR / f"{OUTPUT_STEM}.pdf"
 OUTPUT_SVG = DATA_DESIGN_DIR / f"{OUTPUT_STEM}.svg"
 OUTPUT_PNG = DATA_DESIGN_DIR / f"{OUTPUT_STEM}.png"
 OUTPUT_PREVIEW = DATA_DESIGN_DIR / f"{OUTPUT_STEM}_manuscript_width_preview.png"
@@ -1128,20 +1126,12 @@ def build_figure() -> plt.Figure:
 
 
 def main() -> None:
-    DATA_IMAGE_DIR.mkdir(parents=True, exist_ok=True)
     DATA_DESIGN_DIR.mkdir(parents=True, exist_ok=True)
     fig = build_figure()
-    saved_pdf = True
     previous_pad = figure_layout.EXPORT_CONTENT_PAD_IN
     try:
         figure_layout.EXPORT_CONTENT_PAD_IN = OUTPUT_PAD_IN
-        try:
-            save_svg_png(fig, OUTPUT_SVG, OUTPUT_PDF)
-        except PermissionError as exc:
-            if Path(str(exc.filename)).resolve() != OUTPUT_PDF.resolve():
-                raise
-            saved_pdf = False
-            save_svg_png(fig, OUTPUT_SVG, OUTPUT_PNG)
+        save_svg_png(fig, OUTPUT_SVG, OUTPUT_PNG)
     finally:
         figure_layout.EXPORT_CONTENT_PAD_IN = previous_pad
     fig.savefig(
@@ -1154,10 +1144,6 @@ def main() -> None:
     )
     plt.close(fig)
     print(f"Saved: {OUTPUT_SVG}")
-    if saved_pdf:
-        print(f"Saved: {OUTPUT_PDF}")
-    else:
-        print(f"Skipped locked PDF: {OUTPUT_PDF}")
     print(f"Saved: {OUTPUT_PNG}")
     print(f"Saved preview: {OUTPUT_PREVIEW}")
 

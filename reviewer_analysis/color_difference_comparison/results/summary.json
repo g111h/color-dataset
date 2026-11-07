@@ -1,0 +1,124 @@
+{
+  "source": "outputs/aaa_final/error_analysis/per_sample_test.csv",
+  "source_sha256": "4957f351591bb5ce504360b668bfe33627d92125f4cbc67431458118951fb588",
+  "source_summary_sha256": "24265c28eee8b332731bfdf677a69a554f51454969a1e88123e585572d06ede8",
+  "reference_data_url": "https://hajim.rochester.edu/ece/sites/gsharma/ciede2000/dataNprograms/ciede2000testdata.txt",
+  "reference_data_sha256": "928b90e6ec2c965534855f61a88c3e69632ac731bca652bb0626315d41ad6caa",
+  "reference_paper_url": "https://hajim.rochester.edu/ece/sites/gsharma/ciede2000/ciede2000noteCRNA.pdf",
+  "environment": {
+    "python": "3.10.9",
+    "numpy": "2.2.6",
+    "colour_science": "0.4.6",
+    "matplotlib": "3.10.9"
+  },
+  "settings": {
+    "k_L": 1,
+    "k_C": 1,
+    "k_H": 1,
+    "textiles": false,
+    "Lab_domain": "reference (ordinary L*, a*, b* units)",
+    "dtype": "float64",
+    "std_ddof": 1,
+    "percentile_method": "linear",
+    "threshold_operator": "strict < on unrounded values",
+    "thresholds": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "excluded_samples": 0,
+    "split": "test",
+    "training_performed": false
+  },
+  "metrics": {
+    "CIE76": {
+      "count": 134,
+      "mean": 5.199316625950517,
+      "std_sample_ddof1": 3.144306447394253,
+      "min": 1.0308679362242565,
+      "q25": 2.9814344290685146,
+      "median": 4.598911841064184,
+      "q75": 6.58242078170197,
+      "p90": 9.263854947559134,
+      "p95": 11.439631848549121,
+      "max": 17.302184426621213,
+      "lt1_count": 0,
+      "lt1_percent": 0.0,
+      "lt2_count": 13,
+      "lt2_percent": 9.701492537313433,
+      "lt3_count": 34,
+      "lt3_percent": 25.37313432835821,
+      "lt5_count": 76,
+      "lt5_percent": 56.71641791044776
+    },
+    "CIEDE2000": {
+      "count": 134,
+      "mean": 3.8092696655666844,
+      "std_sample_ddof1": 2.2662647463011267,
+      "min": 0.6052842835580357,
+      "q25": 2.070012866113739,
+      "median": 3.228028721145233,
+      "q75": 5.073836417033252,
+      "p90": 7.074366440366671,
+      "p95": 8.530501217345975,
+      "max": 12.15238742758118,
+      "lt1_count": 5,
+      "lt1_percent": 3.731343283582089,
+      "lt2_count": 32,
+      "lt2_percent": 23.88059701492537,
+      "lt3_count": 61,
+      "lt3_percent": 45.52238805970149,
+      "lt5_count": 98,
+      "lt5_percent": 73.13432835820896
+    }
+  },
+  "error_distribution": [
+    {
+      "误差区间": "[0, 1)",
+      "CIE76_count": 0,
+      "CIE76_percent": 0.0,
+      "CIEDE2000_count": 5,
+      "CIEDE2000_percent": 3.731343283582089
+    },
+    {
+      "误差区间": "[1, 2)",
+      "CIE76_count": 13,
+      "CIE76_percent": 9.701492537313433,
+      "CIEDE2000_count": 27,
+      "CIEDE2000_percent": 20.149253731343283
+    },
+    {
+      "误差区间": "[2, 3)",
+      "CIE76_count": 21,
+      "CIE76_percent": 15.671641791044777,
+      "CIEDE2000_count": 29,
+      "CIEDE2000_percent": 21.641791044776117
+    },
+    {
+      "误差区间": "[3, 5)",
+      "CIE76_count": 42,
+      "CIE76_percent": 31.343283582089555,
+      "CIEDE2000_count": 37,
+      "CIEDE2000_percent": 27.611940298507463
+    },
+    {
+      "误差区间": "≥5",
+      "CIE76_count": 58,
+      "CIE76_percent": 43.28358208955223,
+      "CIEDE2000_count": 36,
+      "CIEDE2000_percent": 26.865671641791046
+    }
+  ],
+  "validation": {
+    "reference_cases": 34,
+    "reference_max_absolute_difference": 4.9498977271467126e-05,
+    "reference_tolerance": 5e-05,
+    "delta_e76_max_absolute_difference_from_original": 8.224149521396384e-07,
+    "delta_e76_tolerance": 3e-06,
+    "same_lab_identity_and_pair_symmetry": "passed",
+    "distribution_counts_sum_to_134": true,
+    "original_project_files_checked": 4391,
+    "original_project_files_unchanged": true
+  }
+}
