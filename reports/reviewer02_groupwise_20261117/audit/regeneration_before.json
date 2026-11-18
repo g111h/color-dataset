@@ -1,0 +1,26 @@
+﻿[
+    {
+        "Path":  "E:\\桌面\\python\\color-dataset\\reviewer02_groupwise_20261117\\results\\current_five_seed_groupwise_metrics.csv",
+        "Hash":  "06A5199C6C5B704819B9C62D78A1D3D87F82BC2CC33B3E56CF0B168D116EE6CF"
+    },
+    {
+        "Path":  "E:\\桌面\\python\\color-dataset\\reviewer02_groupwise_20261117\\results\\current_five_seed_groupwise_per_seed.csv",
+        "Hash":  "9FD8ACF504079092AD7F7DB2E14508CA0D6262E1BB462ED0D63B42AE3495E652"
+    },
+    {
+        "Path":  "E:\\桌面\\python\\color-dataset\\reviewer02_groupwise_20261117\\results\\reviewer02_dataset_coverage.csv",
+        "Hash":  "F5948ECA32DFB611C20DC65993A6BFEB53B10A56DF67D4BFC48F9B4DB582F1E1"
+    },
+    {
+        "Path":  "E:\\桌面\\python\\color-dataset\\reviewer02_groupwise_20261117\\results\\reviewer02_groupwise_metrics.csv",
+        "Hash":  "353DC1DE274EAE27CADEC89BAFE4868BD1FE423E082808A7AC8DEAE6EDAB4FA5"
+    },
+    {
+        "Path":  "E:\\桌面\\python\\color-dataset\\reviewer02_groupwise_20261117\\results\\reviewer02_groupwise_metrics_long.csv",
+        "Hash":  "017F37D92E72C91385A08D8D08044908BADF822D8AA0E073281F459FCBE87FBC"
+    },
+    {
+        "Path":  "E:\\桌面\\python\\color-dataset\\reviewer02_groupwise_20261117\\results\\reviewer02_groupwise_test_predictions.csv",
+        "Hash":  "518F25FEA45EED832E53EE6CEBE7F0318FDE6D83B7B8524DBE6E1F79479C1918"
+    }
+]

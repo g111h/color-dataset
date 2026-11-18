@@ -1,0 +1,370 @@
+{"event": "audit_complete", "unix_time": 1794911395.1800628, "max_label_difference": 8.15351028517223e-11}
+{"event": "target_mc_level_complete", "unix_time": 1794911447.0477235, "percent": 0, "mc_replicates": 100}
+{"event": "target_mc_level_complete", "unix_time": 1794911452.3138733, "percent": 1, "mc_replicates": 100}
+{"event": "target_mc_level_complete", "unix_time": 1794911457.5866342, "percent": 3, "mc_replicates": 100}
+{"event": "target_mc_level_complete", "unix_time": 1794911462.8199303, "percent": 5, "mc_replicates": 100}
+{"event": "training_started", "unix_time": 1794911546.8864925, "percent": 3, "seed": 0, "smoke": true}
+{"event": "validation_evaluation", "unix_time": 1794911553.0469391, "percent": 3, "seed": 0, "smoke": true, "evaluation_call": 1, "validation_mean_de76": 15.605472564697266}
+{"event": "training_started", "unix_time": 1794911762.2223303, "percent": 3, "seed": 0, "smoke": true}
+{"event": "validation_evaluation", "unix_time": 1794911765.6890385, "percent": 3, "seed": 0, "smoke": true, "evaluation_call": 1, "validation_mean_de76": 15.605472564697266}
+{"event": "training_finished", "unix_time": 1794911766.0598903, "percent": 3, "seed": 0, "smoke": true, "trained_epochs": 2, "mean_de76": 11.50279612085863, "seconds": 3.827999999979511}
+{"event": "training_started", "unix_time": 1794911766.7525415, "percent": 0, "seed": 0, "smoke": false}
+{"event": "validation_evaluation", "unix_time": 1794911767.6620271, "percent": 0, "seed": 0, "smoke": false, "evaluation_call": 1, "validation_mean_de76": 15.535414695739746}
+{"event": "validation_evaluation", "unix_time": 1794911769.8088982, "percent": 0, "seed": 0, "smoke": false, "evaluation_call": 10, "validation_mean_de76": 8.6168212890625}
+{"event": "validation_evaluation", "unix_time": 1794911772.1552763, "percent": 0, "seed": 0, "smoke": false, "evaluation_call": 20, "validation_mean_de76": 7.199009418487549}
+{"event": "validation_evaluation", "unix_time": 1794911774.5271773, "percent": 0, "seed": 0, "smoke": false, "evaluation_call": 30, "validation_mean_de76": 6.333487510681152}
+{"event": "validation_evaluation", "unix_time": 1794911776.7900627, "percent": 0, "seed": 0, "smoke": false, "evaluation_call": 40, "validation_mean_de76": 6.349993705749512}
+{"event": "validation_evaluation", "unix_time": 1794911779.003658, "percent": 0, "seed": 0, "smoke": false, "evaluation_call": 50, "validation_mean_de76": 5.984703063964844}
+{"event": "validation_evaluation", "unix_time": 1794911781.2297373, "percent": 0, "seed": 0, "smoke": false, "evaluation_call": 60, "validation_mean_de76": 5.962914943695068}
+{"event": "validation_evaluation", "unix_time": 1794911783.31703, "percent": 0, "seed": 0, "smoke": false, "evaluation_call": 70, "validation_mean_de76": 6.83868408203125}
+{"event": "validation_evaluation", "unix_time": 1794911787.5099208, "percent": 0, "seed": 0, "smoke": false, "evaluation_call": 80, "validation_mean_de76": 5.845519065856934}
+{"event": "validation_evaluation", "unix_time": 1794911790.008085, "percent": 0, "seed": 0, "smoke": false, "evaluation_call": 90, "validation_mean_de76": 5.853506088256836}
+{"event": "validation_evaluation", "unix_time": 1794911792.2800982, "percent": 0, "seed": 0, "smoke": false, "evaluation_call": 100, "validation_mean_de76": 5.618265151977539}
+{"event": "validation_evaluation", "unix_time": 1794911794.5450008, "percent": 0, "seed": 0, "smoke": false, "evaluation_call": 110, "validation_mean_de76": 5.712332725524902}
+{"event": "validation_evaluation", "unix_time": 1794911796.82043, "percent": 0, "seed": 0, "smoke": false, "evaluation_call": 120, "validation_mean_de76": 5.744125843048096}
+{"event": "validation_evaluation", "unix_time": 1794911799.1225076, "percent": 0, "seed": 0, "smoke": false, "evaluation_call": 130, "validation_mean_de76": 5.782644748687744}
+{"event": "validation_evaluation", "unix_time": 1794911801.518709, "percent": 0, "seed": 0, "smoke": false, "evaluation_call": 140, "validation_mean_de76": 5.758472919464111}
+{"event": "validation_evaluation", "unix_time": 1794911803.7833786, "percent": 0, "seed": 0, "smoke": false, "evaluation_call": 150, "validation_mean_de76": 5.698112964630127}
+{"event": "validation_evaluation", "unix_time": 1794911806.0931604, "percent": 0, "seed": 0, "smoke": false, "evaluation_call": 160, "validation_mean_de76": 5.747402667999268}
+{"event": "training_finished", "unix_time": 1794911807.81359, "percent": 0, "seed": 0, "smoke": false, "trained_epochs": 166, "mean_de76": 5.669140113217035, "seconds": 41.06300000002375}
+{"event": "training_started", "unix_time": 1794911808.5425253, "percent": 0, "seed": 1, "smoke": false}
+{"event": "validation_evaluation", "unix_time": 1794911809.547036, "percent": 0, "seed": 1, "smoke": false, "evaluation_call": 1, "validation_mean_de76": 14.97586441040039}
+{"event": "validation_evaluation", "unix_time": 1794911812.2317736, "percent": 0, "seed": 1, "smoke": false, "evaluation_call": 10, "validation_mean_de76": 7.067126750946045}
+{"event": "validation_evaluation", "unix_time": 1794911815.0924764, "percent": 0, "seed": 1, "smoke": false, "evaluation_call": 20, "validation_mean_de76": 7.246456146240234}
+{"event": "validation_evaluation", "unix_time": 1794911817.4491394, "percent": 0, "seed": 1, "smoke": false, "evaluation_call": 30, "validation_mean_de76": 6.753121852874756}
+{"event": "validation_evaluation", "unix_time": 1794911820.026606, "percent": 0, "seed": 1, "smoke": false, "evaluation_call": 40, "validation_mean_de76": 6.339824676513672}
+{"event": "validation_evaluation", "unix_time": 1794911822.3160493, "percent": 0, "seed": 1, "smoke": false, "evaluation_call": 50, "validation_mean_de76": 6.296668529510498}
+{"event": "validation_evaluation", "unix_time": 1794911824.6703246, "percent": 0, "seed": 1, "smoke": false, "evaluation_call": 60, "validation_mean_de76": 6.1478753089904785}
+{"event": "validation_evaluation", "unix_time": 1794911826.9984958, "percent": 0, "seed": 1, "smoke": false, "evaluation_call": 70, "validation_mean_de76": 6.174712657928467}
+{"event": "validation_evaluation", "unix_time": 1794911829.2432632, "percent": 0, "seed": 1, "smoke": false, "evaluation_call": 80, "validation_mean_de76": 6.299563407897949}
+{"event": "validation_evaluation", "unix_time": 1794911832.225219, "percent": 0, "seed": 1, "smoke": false, "evaluation_call": 90, "validation_mean_de76": 5.933652877807617}
+{"event": "validation_evaluation", "unix_time": 1794911835.0139182, "percent": 0, "seed": 1, "smoke": false, "evaluation_call": 100, "validation_mean_de76": 6.2045698165893555}
+{"event": "validation_evaluation", "unix_time": 1794911837.6060393, "percent": 0, "seed": 1, "smoke": false, "evaluation_call": 110, "validation_mean_de76": 6.242520809173584}
+{"event": "validation_evaluation", "unix_time": 1794911839.9570212, "percent": 0, "seed": 1, "smoke": false, "evaluation_call": 120, "validation_mean_de76": 6.236862659454346}
+{"event": "validation_evaluation", "unix_time": 1794911842.1657972, "percent": 0, "seed": 1, "smoke": false, "evaluation_call": 130, "validation_mean_de76": 6.232802867889404}
+{"event": "validation_evaluation", "unix_time": 1794911844.5371478, "percent": 0, "seed": 1, "smoke": false, "evaluation_call": 140, "validation_mean_de76": 6.306528568267822}
+{"event": "training_finished", "unix_time": 1794911844.92187, "percent": 0, "seed": 1, "smoke": false, "trained_epochs": 141, "mean_de76": 5.738888766178014, "seconds": 36.375}
+{"event": "training_started", "unix_time": 1794911845.6489193, "percent": 0, "seed": 2, "smoke": false}
+{"event": "validation_evaluation", "unix_time": 1794911846.462831, "percent": 0, "seed": 2, "smoke": false, "evaluation_call": 1, "validation_mean_de76": 13.985687255859375}
+{"event": "validation_evaluation", "unix_time": 1794911848.624935, "percent": 0, "seed": 2, "smoke": false, "evaluation_call": 10, "validation_mean_de76": 7.866032600402832}
+{"event": "validation_evaluation", "unix_time": 1794911851.1349463, "percent": 0, "seed": 2, "smoke": false, "evaluation_call": 20, "validation_mean_de76": 6.924792766571045}
+{"event": "validation_evaluation", "unix_time": 1794911853.43382, "percent": 0, "seed": 2, "smoke": false, "evaluation_call": 30, "validation_mean_de76": 6.349437713623047}
+{"event": "validation_evaluation", "unix_time": 1794911855.764055, "percent": 0, "seed": 2, "smoke": false, "evaluation_call": 40, "validation_mean_de76": 6.208197116851807}
+{"event": "validation_evaluation", "unix_time": 1794911858.3905962, "percent": 0, "seed": 2, "smoke": false, "evaluation_call": 50, "validation_mean_de76": 5.921769142150879}
+{"event": "validation_evaluation", "unix_time": 1794911860.7522507, "percent": 0, "seed": 2, "smoke": false, "evaluation_call": 60, "validation_mean_de76": 6.060461044311523}
+{"event": "validation_evaluation", "unix_time": 1794911863.0159087, "percent": 0, "seed": 2, "smoke": false, "evaluation_call": 70, "validation_mean_de76": 6.079930782318115}
+{"event": "validation_evaluation", "unix_time": 1794911865.4965174, "percent": 0, "seed": 2, "smoke": false, "evaluation_call": 80, "validation_mean_de76": 5.6578049659729}
+{"event": "validation_evaluation", "unix_time": 1794911867.84594, "percent": 0, "seed": 2, "smoke": false, "evaluation_call": 90, "validation_mean_de76": 5.927258491516113}
+{"event": "validation_evaluation", "unix_time": 1794911870.7331257, "percent": 0, "seed": 2, "smoke": false, "evaluation_call": 100, "validation_mean_de76": 6.014370441436768}
+{"event": "validation_evaluation", "unix_time": 1794911873.059773, "percent": 0, "seed": 2, "smoke": false, "evaluation_call": 110, "validation_mean_de76": 5.897278308868408}
+{"event": "validation_evaluation", "unix_time": 1794911875.455293, "percent": 0, "seed": 2, "smoke": false, "evaluation_call": 120, "validation_mean_de76": 5.8842453956604}
+{"event": "validation_evaluation", "unix_time": 1794911877.731821, "percent": 0, "seed": 2, "smoke": false, "evaluation_call": 130, "validation_mean_de76": 5.8501176834106445}
+{"event": "validation_evaluation", "unix_time": 1794911880.1641557, "percent": 0, "seed": 2, "smoke": false, "evaluation_call": 140, "validation_mean_de76": 5.7991623878479}
+{"event": "validation_evaluation", "unix_time": 1794911882.8382013, "percent": 0, "seed": 2, "smoke": false, "evaluation_call": 150, "validation_mean_de76": 5.804177284240723}
+{"event": "validation_evaluation", "unix_time": 1794911885.218747, "percent": 0, "seed": 2, "smoke": false, "evaluation_call": 160, "validation_mean_de76": 5.872837066650391}
+{"event": "validation_evaluation", "unix_time": 1794911888.1448991, "percent": 0, "seed": 2, "smoke": false, "evaluation_call": 170, "validation_mean_de76": 5.5426788330078125}
+{"event": "training_finished", "unix_time": 1794911888.2743244, "percent": 0, "seed": 2, "smoke": false, "trained_epochs": 169, "mean_de76": 5.563359621939246, "seconds": 42.60999999998603}
+{"event": "training_started", "unix_time": 1794911889.0650284, "percent": 0, "seed": 3, "smoke": false}
+{"event": "validation_evaluation", "unix_time": 1794911889.9335291, "percent": 0, "seed": 3, "smoke": false, "evaluation_call": 1, "validation_mean_de76": 14.612133979797363}
+{"event": "validation_evaluation", "unix_time": 1794911892.2106264, "percent": 0, "seed": 3, "smoke": false, "evaluation_call": 10, "validation_mean_de76": 7.5333781242370605}
+{"event": "validation_evaluation", "unix_time": 1794911894.5122328, "percent": 0, "seed": 3, "smoke": false, "evaluation_call": 20, "validation_mean_de76": 7.277462482452393}
+{"event": "validation_evaluation", "unix_time": 1794911896.8154826, "percent": 0, "seed": 3, "smoke": false, "evaluation_call": 30, "validation_mean_de76": 6.9266204833984375}
+{"event": "validation_evaluation", "unix_time": 1794911899.1361027, "percent": 0, "seed": 3, "smoke": false, "evaluation_call": 40, "validation_mean_de76": 6.468482971191406}
+{"event": "validation_evaluation", "unix_time": 1794911901.48474, "percent": 0, "seed": 3, "smoke": false, "evaluation_call": 50, "validation_mean_de76": 6.346648693084717}
+{"event": "validation_evaluation", "unix_time": 1794911903.7558343, "percent": 0, "seed": 3, "smoke": false, "evaluation_call": 60, "validation_mean_de76": 5.86792516708374}
+{"event": "validation_evaluation", "unix_time": 1794911906.1412156, "percent": 0, "seed": 3, "smoke": false, "evaluation_call": 70, "validation_mean_de76": 5.982580184936523}
+{"event": "validation_evaluation", "unix_time": 1794911908.603426, "percent": 0, "seed": 3, "smoke": false, "evaluation_call": 80, "validation_mean_de76": 5.996503829956055}
+{"event": "validation_evaluation", "unix_time": 1794911911.009058, "percent": 0, "seed": 3, "smoke": false, "evaluation_call": 90, "validation_mean_de76": 6.0000996589660645}
+{"event": "validation_evaluation", "unix_time": 1794911913.2984254, "percent": 0, "seed": 3, "smoke": false, "evaluation_call": 100, "validation_mean_de76": 6.2139482498168945}
+{"event": "validation_evaluation", "unix_time": 1794911915.6581066, "percent": 0, "seed": 3, "smoke": false, "evaluation_call": 110, "validation_mean_de76": 6.077486991882324}
+{"event": "validation_evaluation", "unix_time": 1794911919.4534023, "percent": 0, "seed": 3, "smoke": false, "evaluation_call": 120, "validation_mean_de76": 6.003732204437256}
+{"event": "validation_evaluation", "unix_time": 1794911921.9481733, "percent": 0, "seed": 3, "smoke": false, "evaluation_call": 130, "validation_mean_de76": 6.052305221557617}
+{"event": "validation_evaluation", "unix_time": 1794911924.840429, "percent": 0, "seed": 3, "smoke": false, "evaluation_call": 140, "validation_mean_de76": 6.07034158706665}
+{"event": "validation_evaluation", "unix_time": 1794911927.1752152, "percent": 0, "seed": 3, "smoke": false, "evaluation_call": 150, "validation_mean_de76": 6.077957630157471}
+{"event": "validation_evaluation", "unix_time": 1794911929.6326754, "percent": 0, "seed": 3, "smoke": false, "evaluation_call": 160, "validation_mean_de76": 6.112529754638672}
+{"event": "training_finished", "unix_time": 1794911930.9287188, "percent": 0, "seed": 3, "smoke": false, "trained_epochs": 164, "mean_de76": 5.533020051708315, "seconds": 41.85899999999674}
+{"event": "training_started", "unix_time": 1794911931.6141362, "percent": 0, "seed": 42, "smoke": false}
+{"event": "validation_evaluation", "unix_time": 1794911932.508109, "percent": 0, "seed": 42, "smoke": false, "evaluation_call": 1, "validation_mean_de76": 15.134344100952148}
+{"event": "validation_evaluation", "unix_time": 1794911934.7495077, "percent": 0, "seed": 42, "smoke": false, "evaluation_call": 10, "validation_mean_de76": 7.939297199249268}
+{"event": "validation_evaluation", "unix_time": 1794911937.531832, "percent": 0, "seed": 42, "smoke": false, "evaluation_call": 20, "validation_mean_de76": 6.809681415557861}
+{"event": "validation_evaluation", "unix_time": 1794911939.9244912, "percent": 0, "seed": 42, "smoke": false, "evaluation_call": 30, "validation_mean_de76": 6.530294895172119}
+{"event": "validation_evaluation", "unix_time": 1794911942.7186594, "percent": 0, "seed": 42, "smoke": false, "evaluation_call": 40, "validation_mean_de76": 6.347764492034912}
+{"event": "validation_evaluation", "unix_time": 1794911945.2075908, "percent": 0, "seed": 42, "smoke": false, "evaluation_call": 50, "validation_mean_de76": 6.162374019622803}
+{"event": "validation_evaluation", "unix_time": 1794911947.584463, "percent": 0, "seed": 42, "smoke": false, "evaluation_call": 60, "validation_mean_de76": 6.091433525085449}
+{"event": "validation_evaluation", "unix_time": 1794911950.112957, "percent": 0, "seed": 42, "smoke": false, "evaluation_call": 70, "validation_mean_de76": 6.613321304321289}
+{"event": "validation_evaluation", "unix_time": 1794911953.3807209, "percent": 0, "seed": 42, "smoke": false, "evaluation_call": 80, "validation_mean_de76": 6.1806769371032715}
+{"event": "validation_evaluation", "unix_time": 1794911955.9801211, "percent": 0, "seed": 42, "smoke": false, "evaluation_call": 90, "validation_mean_de76": 6.216270923614502}
+{"event": "validation_evaluation", "unix_time": 1794911958.6987054, "percent": 0, "seed": 42, "smoke": false, "evaluation_call": 100, "validation_mean_de76": 6.15544319152832}
+{"event": "validation_evaluation", "unix_time": 1794911961.582535, "percent": 0, "seed": 42, "smoke": false, "evaluation_call": 110, "validation_mean_de76": 6.142373561859131}
+{"event": "validation_evaluation", "unix_time": 1794911964.236452, "percent": 0, "seed": 42, "smoke": false, "evaluation_call": 120, "validation_mean_de76": 6.0908522605896}
+{"event": "validation_evaluation", "unix_time": 1794911966.544736, "percent": 0, "seed": 42, "smoke": false, "evaluation_call": 130, "validation_mean_de76": 6.225275993347168}
+{"event": "training_finished", "unix_time": 1794911967.131024, "percent": 0, "seed": 42, "smoke": false, "trained_epochs": 132, "mean_de76": 5.712731687558649, "seconds": 35.5}
+{"event": "training_started", "unix_time": 1794911967.8896942, "percent": 1, "seed": 0, "smoke": false}
+{"event": "validation_evaluation", "unix_time": 1794911968.8480966, "percent": 1, "seed": 0, "smoke": false, "evaluation_call": 1, "validation_mean_de76": 15.529568672180176}
+{"event": "validation_evaluation", "unix_time": 1794911971.1447585, "percent": 1, "seed": 0, "smoke": false, "evaluation_call": 10, "validation_mean_de76": 8.49755859375}
+{"event": "validation_evaluation", "unix_time": 1794911973.5484967, "percent": 1, "seed": 0, "smoke": false, "evaluation_call": 20, "validation_mean_de76": 7.0108561515808105}
+{"event": "validation_evaluation", "unix_time": 1794911975.8711936, "percent": 1, "seed": 0, "smoke": false, "evaluation_call": 30, "validation_mean_de76": 6.221560955047607}
+{"event": "validation_evaluation", "unix_time": 1794911978.2605386, "percent": 1, "seed": 0, "smoke": false, "evaluation_call": 40, "validation_mean_de76": 6.408421993255615}
+{"event": "validation_evaluation", "unix_time": 1794911980.6187935, "percent": 1, "seed": 0, "smoke": false, "evaluation_call": 50, "validation_mean_de76": 6.1319427490234375}
+{"event": "validation_evaluation", "unix_time": 1794911982.905546, "percent": 1, "seed": 0, "smoke": false, "evaluation_call": 60, "validation_mean_de76": 6.132582187652588}
+{"event": "validation_evaluation", "unix_time": 1794911985.282693, "percent": 1, "seed": 0, "smoke": false, "evaluation_call": 70, "validation_mean_de76": 6.208178997039795}
+{"event": "validation_evaluation", "unix_time": 1794911987.6446013, "percent": 1, "seed": 0, "smoke": false, "evaluation_call": 80, "validation_mean_de76": 5.997862815856934}
+{"event": "validation_evaluation", "unix_time": 1794911989.968106, "percent": 1, "seed": 0, "smoke": false, "evaluation_call": 90, "validation_mean_de76": 6.057804107666016}
+{"event": "validation_evaluation", "unix_time": 1794911992.3093011, "percent": 1, "seed": 0, "smoke": false, "evaluation_call": 100, "validation_mean_de76": 5.793636798858643}
+{"event": "validation_evaluation", "unix_time": 1794911994.8922813, "percent": 1, "seed": 0, "smoke": false, "evaluation_call": 110, "validation_mean_de76": 5.808260440826416}
+{"event": "validation_evaluation", "unix_time": 1794911997.372078, "percent": 1, "seed": 0, "smoke": false, "evaluation_call": 120, "validation_mean_de76": 5.809756278991699}
+{"event": "validation_evaluation", "unix_time": 1794911999.7576232, "percent": 1, "seed": 0, "smoke": false, "evaluation_call": 130, "validation_mean_de76": 5.903587818145752}
+{"event": "validation_evaluation", "unix_time": 1794912002.0703232, "percent": 1, "seed": 0, "smoke": false, "evaluation_call": 140, "validation_mean_de76": 5.896732330322266}
+{"event": "validation_evaluation", "unix_time": 1794912004.5210793, "percent": 1, "seed": 0, "smoke": false, "evaluation_call": 150, "validation_mean_de76": 5.886824131011963}
+{"event": "training_finished", "unix_time": 1794912005.7920344, "percent": 1, "seed": 0, "smoke": false, "trained_epochs": 155, "mean_de76": 5.65651216275254, "seconds": 37.89000000001397}
+{"event": "training_started", "unix_time": 1794912006.558281, "percent": 1, "seed": 1, "smoke": false}
+{"event": "validation_evaluation", "unix_time": 1794912007.4362762, "percent": 1, "seed": 1, "smoke": false, "evaluation_call": 1, "validation_mean_de76": 14.958486557006836}
+{"event": "validation_evaluation", "unix_time": 1794912009.7750523, "percent": 1, "seed": 1, "smoke": false, "evaluation_call": 10, "validation_mean_de76": 7.0125651359558105}
+{"event": "validation_evaluation", "unix_time": 1794912012.09064, "percent": 1, "seed": 1, "smoke": false, "evaluation_call": 20, "validation_mean_de76": 7.294907093048096}
+{"event": "validation_evaluation", "unix_time": 1794912014.842999, "percent": 1, "seed": 1, "smoke": false, "evaluation_call": 30, "validation_mean_de76": 6.853337287902832}
+{"event": "validation_evaluation", "unix_time": 1794912017.230716, "percent": 1, "seed": 1, "smoke": false, "evaluation_call": 40, "validation_mean_de76": 6.315169334411621}
+{"event": "validation_evaluation", "unix_time": 1794912019.6036484, "percent": 1, "seed": 1, "smoke": false, "evaluation_call": 50, "validation_mean_de76": 6.233240604400635}
+{"event": "validation_evaluation", "unix_time": 1794912021.9924126, "percent": 1, "seed": 1, "smoke": false, "evaluation_call": 60, "validation_mean_de76": 6.113747596740723}
+{"event": "validation_evaluation", "unix_time": 1794912024.4362462, "percent": 1, "seed": 1, "smoke": false, "evaluation_call": 70, "validation_mean_de76": 6.303555965423584}
+{"event": "validation_evaluation", "unix_time": 1794912026.8247814, "percent": 1, "seed": 1, "smoke": false, "evaluation_call": 80, "validation_mean_de76": 6.452669620513916}
+{"event": "validation_evaluation", "unix_time": 1794912029.2092383, "percent": 1, "seed": 1, "smoke": false, "evaluation_call": 90, "validation_mean_de76": 5.9152727127075195}
+{"event": "validation_evaluation", "unix_time": 1794912031.4680324, "percent": 1, "seed": 1, "smoke": false, "evaluation_call": 100, "validation_mean_de76": 6.161013603210449}
+{"event": "validation_evaluation", "unix_time": 1794912033.6996915, "percent": 1, "seed": 1, "smoke": false, "evaluation_call": 110, "validation_mean_de76": 6.210168838500977}
+{"event": "validation_evaluation", "unix_time": 1794912036.0348384, "percent": 1, "seed": 1, "smoke": false, "evaluation_call": 120, "validation_mean_de76": 6.215095520019531}
+{"event": "validation_evaluation", "unix_time": 1794912038.2908192, "percent": 1, "seed": 1, "smoke": false, "evaluation_call": 130, "validation_mean_de76": 6.2066650390625}
+{"event": "validation_evaluation", "unix_time": 1794912041.0060434, "percent": 1, "seed": 1, "smoke": false, "evaluation_call": 140, "validation_mean_de76": 6.265371322631836}
+{"event": "training_finished", "unix_time": 1794912041.4299085, "percent": 1, "seed": 1, "smoke": false, "trained_epochs": 141, "mean_de76": 5.739702622730944, "seconds": 34.85899999999674}
+{"event": "training_started", "unix_time": 1794912042.0911314, "percent": 1, "seed": 2, "smoke": false}
+{"event": "validation_evaluation", "unix_time": 1794912042.9754303, "percent": 1, "seed": 2, "smoke": false, "evaluation_call": 1, "validation_mean_de76": 13.938298225402832}
+{"event": "validation_evaluation", "unix_time": 1794912045.321679, "percent": 1, "seed": 2, "smoke": false, "evaluation_call": 10, "validation_mean_de76": 7.896428108215332}
+{"event": "validation_evaluation", "unix_time": 1794912047.6193337, "percent": 1, "seed": 2, "smoke": false, "evaluation_call": 20, "validation_mean_de76": 6.969436168670654}
+{"event": "validation_evaluation", "unix_time": 1794912050.0885172, "percent": 1, "seed": 2, "smoke": false, "evaluation_call": 30, "validation_mean_de76": 6.454710960388184}
+{"event": "validation_evaluation", "unix_time": 1794912052.8328307, "percent": 1, "seed": 2, "smoke": false, "evaluation_call": 40, "validation_mean_de76": 6.436246395111084}
+{"event": "validation_evaluation", "unix_time": 1794912055.1395102, "percent": 1, "seed": 2, "smoke": false, "evaluation_call": 50, "validation_mean_de76": 5.818094253540039}
+{"event": "validation_evaluation", "unix_time": 1794912057.4425871, "percent": 1, "seed": 2, "smoke": false, "evaluation_call": 60, "validation_mean_de76": 6.004166603088379}
+{"event": "validation_evaluation", "unix_time": 1794912059.7601557, "percent": 1, "seed": 2, "smoke": false, "evaluation_call": 70, "validation_mean_de76": 6.123807430267334}
+{"event": "validation_evaluation", "unix_time": 1794912062.9035864, "percent": 1, "seed": 2, "smoke": false, "evaluation_call": 80, "validation_mean_de76": 5.659480094909668}
+{"event": "validation_evaluation", "unix_time": 1794912065.3201587, "percent": 1, "seed": 2, "smoke": false, "evaluation_call": 90, "validation_mean_de76": 5.806142330169678}
+{"event": "validation_evaluation", "unix_time": 1794912067.7268846, "percent": 1, "seed": 2, "smoke": false, "evaluation_call": 100, "validation_mean_de76": 6.04268741607666}
+{"event": "validation_evaluation", "unix_time": 1794912070.0627873, "percent": 1, "seed": 2, "smoke": false, "evaluation_call": 110, "validation_mean_de76": 5.699835300445557}
+{"event": "validation_evaluation", "unix_time": 1794912072.3579419, "percent": 1, "seed": 2, "smoke": false, "evaluation_call": 120, "validation_mean_de76": 5.847005844116211}
+{"event": "validation_evaluation", "unix_time": 1794912075.0720131, "percent": 1, "seed": 2, "smoke": false, "evaluation_call": 130, "validation_mean_de76": 5.747629642486572}
+{"event": "validation_evaluation", "unix_time": 1794912077.3960326, "percent": 1, "seed": 2, "smoke": false, "evaluation_call": 140, "validation_mean_de76": 5.743441104888916}
+{"event": "validation_evaluation", "unix_time": 1794912079.7262316, "percent": 1, "seed": 2, "smoke": false, "evaluation_call": 150, "validation_mean_de76": 5.751089572906494}
+{"event": "validation_evaluation", "unix_time": 1794912081.9801173, "percent": 1, "seed": 2, "smoke": false, "evaluation_call": 160, "validation_mean_de76": 5.825952529907227}
+{"event": "training_finished", "unix_time": 1794912082.8172138, "percent": 1, "seed": 2, "smoke": false, "trained_epochs": 163, "mean_de76": 5.414909617066018, "seconds": 40.71899999998277}
+{"event": "training_started", "unix_time": 1794912083.565032, "percent": 1, "seed": 3, "smoke": false}
+{"event": "validation_evaluation", "unix_time": 1794912084.3874702, "percent": 1, "seed": 3, "smoke": false, "evaluation_call": 1, "validation_mean_de76": 14.628399848937988}
+{"event": "validation_evaluation", "unix_time": 1794912087.3195581, "percent": 1, "seed": 3, "smoke": false, "evaluation_call": 10, "validation_mean_de76": 7.480684280395508}
+{"event": "validation_evaluation", "unix_time": 1794912089.7072468, "percent": 1, "seed": 3, "smoke": false, "evaluation_call": 20, "validation_mean_de76": 7.204090595245361}
+{"event": "validation_evaluation", "unix_time": 1794912092.0726569, "percent": 1, "seed": 3, "smoke": false, "evaluation_call": 30, "validation_mean_de76": 6.88199520111084}
+{"event": "validation_evaluation", "unix_time": 1794912094.429447, "percent": 1, "seed": 3, "smoke": false, "evaluation_call": 40, "validation_mean_de76": 6.44406795501709}
+{"event": "validation_evaluation", "unix_time": 1794912096.890027, "percent": 1, "seed": 3, "smoke": false, "evaluation_call": 50, "validation_mean_de76": 6.2505574226379395}
+{"event": "validation_evaluation", "unix_time": 1794912099.145397, "percent": 1, "seed": 3, "smoke": false, "evaluation_call": 60, "validation_mean_de76": 6.361201286315918}
+{"event": "validation_evaluation", "unix_time": 1794912101.8167226, "percent": 1, "seed": 3, "smoke": false, "evaluation_call": 70, "validation_mean_de76": 6.1391143798828125}
+{"event": "validation_evaluation", "unix_time": 1794912104.1383443, "percent": 1, "seed": 3, "smoke": false, "evaluation_call": 80, "validation_mean_de76": 6.030891418457031}
+{"event": "validation_evaluation", "unix_time": 1794912106.4318945, "percent": 1, "seed": 3, "smoke": false, "evaluation_call": 90, "validation_mean_de76": 6.056291580200195}
+{"event": "validation_evaluation", "unix_time": 1794912108.818056, "percent": 1, "seed": 3, "smoke": false, "evaluation_call": 100, "validation_mean_de76": 6.148636817932129}
+{"event": "validation_evaluation", "unix_time": 1794912111.0339007, "percent": 1, "seed": 3, "smoke": false, "evaluation_call": 110, "validation_mean_de76": 6.140969753265381}
+{"event": "validation_evaluation", "unix_time": 1794912113.3429813, "percent": 1, "seed": 3, "smoke": false, "evaluation_call": 120, "validation_mean_de76": 6.039292812347412}
+{"event": "validation_evaluation", "unix_time": 1794912115.6681845, "percent": 1, "seed": 3, "smoke": false, "evaluation_call": 130, "validation_mean_de76": 6.066394805908203}
+{"event": "validation_evaluation", "unix_time": 1794912117.8929791, "percent": 1, "seed": 3, "smoke": false, "evaluation_call": 140, "validation_mean_de76": 6.058856964111328}
+{"event": "validation_evaluation", "unix_time": 1794912120.3105602, "percent": 1, "seed": 3, "smoke": false, "evaluation_call": 150, "validation_mean_de76": 6.063188552856445}
+{"event": "validation_evaluation", "unix_time": 1794912122.6359558, "percent": 1, "seed": 3, "smoke": false, "evaluation_call": 160, "validation_mean_de76": 6.089627742767334}
+{"event": "training_finished", "unix_time": 1794912124.261573, "percent": 1, "seed": 3, "smoke": false, "trained_epochs": 165, "mean_de76": 5.713075845962014, "seconds": 40.68699999997625}
+{"event": "training_started", "unix_time": 1794912124.9879293, "percent": 1, "seed": 42, "smoke": false}
+{"event": "validation_evaluation", "unix_time": 1794912125.8167408, "percent": 1, "seed": 42, "smoke": false, "evaluation_call": 1, "validation_mean_de76": 15.15518569946289}
+{"event": "validation_evaluation", "unix_time": 1794912128.0391636, "percent": 1, "seed": 42, "smoke": false, "evaluation_call": 10, "validation_mean_de76": 8.008533477783203}
+{"event": "validation_evaluation", "unix_time": 1794912130.618379, "percent": 1, "seed": 42, "smoke": false, "evaluation_call": 20, "validation_mean_de76": 6.819889545440674}
+{"event": "validation_evaluation", "unix_time": 1794912132.9684632, "percent": 1, "seed": 42, "smoke": false, "evaluation_call": 30, "validation_mean_de76": 6.6176533699035645}
+{"event": "validation_evaluation", "unix_time": 1794912135.17559, "percent": 1, "seed": 42, "smoke": false, "evaluation_call": 40, "validation_mean_de76": 6.366580963134766}
+{"event": "validation_evaluation", "unix_time": 1794912137.4708567, "percent": 1, "seed": 42, "smoke": false, "evaluation_call": 50, "validation_mean_de76": 6.0851545333862305}
+{"event": "validation_evaluation", "unix_time": 1794912140.5359523, "percent": 1, "seed": 42, "smoke": false, "evaluation_call": 60, "validation_mean_de76": 6.214593410491943}
+{"event": "validation_evaluation", "unix_time": 1794912142.83045, "percent": 1, "seed": 42, "smoke": false, "evaluation_call": 70, "validation_mean_de76": 6.644851207733154}
+{"event": "validation_evaluation", "unix_time": 1794912145.1470354, "percent": 1, "seed": 42, "smoke": false, "evaluation_call": 80, "validation_mean_de76": 6.208221912384033}
+{"event": "validation_evaluation", "unix_time": 1794912148.0752668, "percent": 1, "seed": 42, "smoke": false, "evaluation_call": 90, "validation_mean_de76": 6.271225452423096}
+{"event": "validation_evaluation", "unix_time": 1794912151.091006, "percent": 1, "seed": 42, "smoke": false, "evaluation_call": 100, "validation_mean_de76": 6.184603214263916}
+{"event": "validation_evaluation", "unix_time": 1794912153.3433049, "percent": 1, "seed": 42, "smoke": false, "evaluation_call": 110, "validation_mean_de76": 6.261926651000977}
+{"event": "validation_evaluation", "unix_time": 1794912155.6294277, "percent": 1, "seed": 42, "smoke": false, "evaluation_call": 120, "validation_mean_de76": 6.143063545227051}
+{"event": "validation_evaluation", "unix_time": 1794912157.9224167, "percent": 1, "seed": 42, "smoke": false, "evaluation_call": 130, "validation_mean_de76": 6.32382869720459}
+{"event": "validation_evaluation", "unix_time": 1794912160.3373117, "percent": 1, "seed": 42, "smoke": false, "evaluation_call": 140, "validation_mean_de76": 6.265843868255615}
+{"event": "validation_evaluation", "unix_time": 1794912162.6527603, "percent": 1, "seed": 42, "smoke": false, "evaluation_call": 150, "validation_mean_de76": 6.295220851898193}
+{"event": "training_finished", "unix_time": 1794912163.973261, "percent": 1, "seed": 42, "smoke": false, "trained_epochs": 155, "mean_de76": 5.388426718582192, "seconds": 38.98500000004424}
+{"event": "training_started", "unix_time": 1794912164.6689315, "percent": 3, "seed": 0, "smoke": false}
+{"event": "validation_evaluation", "unix_time": 1794912165.5767033, "percent": 3, "seed": 0, "smoke": false, "evaluation_call": 1, "validation_mean_de76": 15.605472564697266}
+{"event": "validation_evaluation", "unix_time": 1794912167.7978497, "percent": 3, "seed": 0, "smoke": false, "evaluation_call": 10, "validation_mean_de76": 8.596753120422363}
+{"event": "validation_evaluation", "unix_time": 1794912170.304007, "percent": 3, "seed": 0, "smoke": false, "evaluation_call": 20, "validation_mean_de76": 7.109084606170654}
+{"event": "validation_evaluation", "unix_time": 1794912172.8064246, "percent": 3, "seed": 0, "smoke": false, "evaluation_call": 30, "validation_mean_de76": 6.310306549072266}
+{"event": "validation_evaluation", "unix_time": 1794912175.2812483, "percent": 3, "seed": 0, "smoke": false, "evaluation_call": 40, "validation_mean_de76": 6.536288738250732}
+{"event": "validation_evaluation", "unix_time": 1794912177.6079445, "percent": 3, "seed": 0, "smoke": false, "evaluation_call": 50, "validation_mean_de76": 6.214176654815674}
+{"event": "validation_evaluation", "unix_time": 1794912179.9651072, "percent": 3, "seed": 0, "smoke": false, "evaluation_call": 60, "validation_mean_de76": 5.602778911590576}
+{"event": "validation_evaluation", "unix_time": 1794912182.319378, "percent": 3, "seed": 0, "smoke": false, "evaluation_call": 70, "validation_mean_de76": 5.68555212020874}
+{"event": "validation_evaluation", "unix_time": 1794912184.6521094, "percent": 3, "seed": 0, "smoke": false, "evaluation_call": 80, "validation_mean_de76": 6.048666477203369}
+{"event": "validation_evaluation", "unix_time": 1794912187.2245185, "percent": 3, "seed": 0, "smoke": false, "evaluation_call": 90, "validation_mean_de76": 5.641180992126465}
+{"event": "validation_evaluation", "unix_time": 1794912189.4523118, "percent": 3, "seed": 0, "smoke": false, "evaluation_call": 100, "validation_mean_de76": 5.669345378875732}
+{"event": "validation_evaluation", "unix_time": 1794912193.115087, "percent": 3, "seed": 0, "smoke": false, "evaluation_call": 110, "validation_mean_de76": 5.769746780395508}
+{"event": "validation_evaluation", "unix_time": 1794912195.3999827, "percent": 3, "seed": 0, "smoke": false, "evaluation_call": 120, "validation_mean_de76": 5.777073383331299}
+{"event": "validation_evaluation", "unix_time": 1794912197.761873, "percent": 3, "seed": 0, "smoke": false, "evaluation_call": 130, "validation_mean_de76": 5.80573844909668}
+{"event": "validation_evaluation", "unix_time": 1794912200.2778597, "percent": 3, "seed": 0, "smoke": false, "evaluation_call": 140, "validation_mean_de76": 5.82195520401001}
+{"event": "validation_evaluation", "unix_time": 1794912202.601216, "percent": 3, "seed": 0, "smoke": false, "evaluation_call": 150, "validation_mean_de76": 5.837486267089844}
+{"event": "validation_evaluation", "unix_time": 1794912206.1175632, "percent": 3, "seed": 0, "smoke": false, "evaluation_call": 160, "validation_mean_de76": 5.832921981811523}
+{"event": "training_finished", "unix_time": 1794912207.1752105, "percent": 3, "seed": 0, "smoke": false, "trained_epochs": 164, "mean_de76": 5.777897701660851, "seconds": 42.5}
+{"event": "training_started", "unix_time": 1794912207.927601, "percent": 3, "seed": 1, "smoke": false}
+{"event": "validation_evaluation", "unix_time": 1794912208.777946, "percent": 3, "seed": 1, "smoke": false, "evaluation_call": 1, "validation_mean_de76": 14.975872993469238}
+{"event": "validation_evaluation", "unix_time": 1794912211.2517347, "percent": 3, "seed": 1, "smoke": false, "evaluation_call": 10, "validation_mean_de76": 6.986210823059082}
+{"event": "validation_evaluation", "unix_time": 1794912213.5699334, "percent": 3, "seed": 1, "smoke": false, "evaluation_call": 20, "validation_mean_de76": 7.16418981552124}
+{"event": "validation_evaluation", "unix_time": 1794912215.9027376, "percent": 3, "seed": 1, "smoke": false, "evaluation_call": 30, "validation_mean_de76": 6.65281343460083}
+{"event": "validation_evaluation", "unix_time": 1794912218.268734, "percent": 3, "seed": 1, "smoke": false, "evaluation_call": 40, "validation_mean_de76": 6.299448490142822}
+{"event": "validation_evaluation", "unix_time": 1794912221.1946185, "percent": 3, "seed": 1, "smoke": false, "evaluation_call": 50, "validation_mean_de76": 6.301711559295654}
+{"event": "validation_evaluation", "unix_time": 1794912223.4340208, "percent": 3, "seed": 1, "smoke": false, "evaluation_call": 60, "validation_mean_de76": 5.954499244689941}
+{"event": "validation_evaluation", "unix_time": 1794912225.737732, "percent": 3, "seed": 1, "smoke": false, "evaluation_call": 70, "validation_mean_de76": 6.431626796722412}
+{"event": "validation_evaluation", "unix_time": 1794912228.0413368, "percent": 3, "seed": 1, "smoke": false, "evaluation_call": 80, "validation_mean_de76": 6.282711029052734}
+{"event": "validation_evaluation", "unix_time": 1794912230.70395, "percent": 3, "seed": 1, "smoke": false, "evaluation_call": 90, "validation_mean_de76": 5.815404891967773}
+{"event": "validation_evaluation", "unix_time": 1794912233.0079284, "percent": 3, "seed": 1, "smoke": false, "evaluation_call": 100, "validation_mean_de76": 6.074094772338867}
+{"event": "validation_evaluation", "unix_time": 1794912235.8916457, "percent": 3, "seed": 1, "smoke": false, "evaluation_call": 110, "validation_mean_de76": 6.102138996124268}
+{"event": "validation_evaluation", "unix_time": 1794912238.7887475, "percent": 3, "seed": 1, "smoke": false, "evaluation_call": 120, "validation_mean_de76": 6.065507411956787}
+{"event": "validation_evaluation", "unix_time": 1794912242.2316902, "percent": 3, "seed": 1, "smoke": false, "evaluation_call": 130, "validation_mean_de76": 6.1133904457092285}
+{"event": "validation_evaluation", "unix_time": 1794912244.8887436, "percent": 3, "seed": 1, "smoke": false, "evaluation_call": 140, "validation_mean_de76": 6.172955513000488}
+{"event": "training_finished", "unix_time": 1794912246.0249143, "percent": 3, "seed": 1, "smoke": false, "trained_epochs": 141, "mean_de76": 5.612373175978761, "seconds": 38.07799999997951}
+{"event": "training_started", "unix_time": 1794912246.6486986, "percent": 3, "seed": 2, "smoke": false}
+{"event": "validation_evaluation", "unix_time": 1794912247.5048385, "percent": 3, "seed": 2, "smoke": false, "evaluation_call": 1, "validation_mean_de76": 14.004600524902344}
+{"event": "validation_evaluation", "unix_time": 1794912249.9295142, "percent": 3, "seed": 2, "smoke": false, "evaluation_call": 10, "validation_mean_de76": 7.786313056945801}
+{"event": "validation_evaluation", "unix_time": 1794912253.0400836, "percent": 3, "seed": 2, "smoke": false, "evaluation_call": 20, "validation_mean_de76": 6.833849906921387}
+{"event": "validation_evaluation", "unix_time": 1794912255.2306154, "percent": 3, "seed": 2, "smoke": false, "evaluation_call": 30, "validation_mean_de76": 6.369636535644531}
+{"event": "validation_evaluation", "unix_time": 1794912257.56297, "percent": 3, "seed": 2, "smoke": false, "evaluation_call": 40, "validation_mean_de76": 6.2879838943481445}
+{"event": "validation_evaluation", "unix_time": 1794912260.2892144, "percent": 3, "seed": 2, "smoke": false, "evaluation_call": 50, "validation_mean_de76": 5.777644157409668}
+{"event": "validation_evaluation", "unix_time": 1794912262.6777112, "percent": 3, "seed": 2, "smoke": false, "evaluation_call": 60, "validation_mean_de76": 5.94462776184082}
+{"event": "validation_evaluation", "unix_time": 1794912265.0998523, "percent": 3, "seed": 2, "smoke": false, "evaluation_call": 70, "validation_mean_de76": 6.202750205993652}
+{"event": "validation_evaluation", "unix_time": 1794912267.4416564, "percent": 3, "seed": 2, "smoke": false, "evaluation_call": 80, "validation_mean_de76": 5.680015563964844}
+{"event": "validation_evaluation", "unix_time": 1794912269.8228748, "percent": 3, "seed": 2, "smoke": false, "evaluation_call": 90, "validation_mean_de76": 5.960081100463867}
+{"event": "validation_evaluation", "unix_time": 1794912272.1146967, "percent": 3, "seed": 2, "smoke": false, "evaluation_call": 100, "validation_mean_de76": 6.0874176025390625}
+{"event": "validation_evaluation", "unix_time": 1794912274.5481098, "percent": 3, "seed": 2, "smoke": false, "evaluation_call": 110, "validation_mean_de76": 5.898776531219482}
+{"event": "validation_evaluation", "unix_time": 1794912276.8777926, "percent": 3, "seed": 2, "smoke": false, "evaluation_call": 120, "validation_mean_de76": 5.918041706085205}
+{"event": "validation_evaluation", "unix_time": 1794912279.15924, "percent": 3, "seed": 2, "smoke": false, "evaluation_call": 130, "validation_mean_de76": 5.896371841430664}
+{"event": "validation_evaluation", "unix_time": 1794912281.7477612, "percent": 3, "seed": 2, "smoke": false, "evaluation_call": 140, "validation_mean_de76": 5.801432132720947}
+{"event": "validation_evaluation", "unix_time": 1794912283.922563, "percent": 3, "seed": 2, "smoke": false, "evaluation_call": 150, "validation_mean_de76": 5.825165748596191}
+{"event": "validation_evaluation", "unix_time": 1794912286.3807085, "percent": 3, "seed": 2, "smoke": false, "evaluation_call": 160, "validation_mean_de76": 5.897836208343506}
+{"event": "validation_evaluation", "unix_time": 1794912288.4807684, "percent": 3, "seed": 2, "smoke": false, "evaluation_call": 170, "validation_mean_de76": 5.583437919616699}
+{"event": "training_finished", "unix_time": 1794912288.622952, "percent": 3, "seed": 2, "smoke": false, "trained_epochs": 169, "mean_de76": 5.67361910236232, "seconds": 41.95299999997951}
+{"event": "training_started", "unix_time": 1794912289.2900789, "percent": 3, "seed": 3, "smoke": false}
+{"event": "validation_evaluation", "unix_time": 1794912290.213179, "percent": 3, "seed": 3, "smoke": false, "evaluation_call": 1, "validation_mean_de76": 14.470121383666992}
+{"event": "validation_evaluation", "unix_time": 1794912292.3743181, "percent": 3, "seed": 3, "smoke": false, "evaluation_call": 10, "validation_mean_de76": 7.534829139709473}
+{"event": "validation_evaluation", "unix_time": 1794912294.8219635, "percent": 3, "seed": 3, "smoke": false, "evaluation_call": 20, "validation_mean_de76": 7.261953353881836}
+{"event": "validation_evaluation", "unix_time": 1794912297.1896787, "percent": 3, "seed": 3, "smoke": false, "evaluation_call": 30, "validation_mean_de76": 7.0530266761779785}
+{"event": "validation_evaluation", "unix_time": 1794912299.5038593, "percent": 3, "seed": 3, "smoke": false, "evaluation_call": 40, "validation_mean_de76": 6.228890895843506}
+{"event": "validation_evaluation", "unix_time": 1794912301.8921578, "percent": 3, "seed": 3, "smoke": false, "evaluation_call": 50, "validation_mean_de76": 6.285958766937256}
+{"event": "validation_evaluation", "unix_time": 1794912304.1944952, "percent": 3, "seed": 3, "smoke": false, "evaluation_call": 60, "validation_mean_de76": 6.360280990600586}
+{"event": "validation_evaluation", "unix_time": 1794912306.5681992, "percent": 3, "seed": 3, "smoke": false, "evaluation_call": 70, "validation_mean_de76": 6.340325832366943}
+{"event": "validation_evaluation", "unix_time": 1794912308.9125307, "percent": 3, "seed": 3, "smoke": false, "evaluation_call": 80, "validation_mean_de76": 5.937217712402344}
+{"event": "validation_evaluation", "unix_time": 1794912311.2666698, "percent": 3, "seed": 3, "smoke": false, "evaluation_call": 90, "validation_mean_de76": 5.906579494476318}
+{"event": "validation_evaluation", "unix_time": 1794912313.527989, "percent": 3, "seed": 3, "smoke": false, "evaluation_call": 100, "validation_mean_de76": 6.073980331420898}
+{"event": "validation_evaluation", "unix_time": 1794912316.34824, "percent": 3, "seed": 3, "smoke": false, "evaluation_call": 110, "validation_mean_de76": 6.036355018615723}
+{"event": "validation_evaluation", "unix_time": 1794912318.679392, "percent": 3, "seed": 3, "smoke": false, "evaluation_call": 120, "validation_mean_de76": 5.903153419494629}
+{"event": "validation_evaluation", "unix_time": 1794912321.0727632, "percent": 3, "seed": 3, "smoke": false, "evaluation_call": 130, "validation_mean_de76": 6.013309955596924}
+{"event": "validation_evaluation", "unix_time": 1794912323.3501034, "percent": 3, "seed": 3, "smoke": false, "evaluation_call": 140, "validation_mean_de76": 5.98477029800415}
+{"event": "validation_evaluation", "unix_time": 1794912325.7023823, "percent": 3, "seed": 3, "smoke": false, "evaluation_call": 150, "validation_mean_de76": 5.99822473526001}
+{"event": "validation_evaluation", "unix_time": 1794912327.9892325, "percent": 3, "seed": 3, "smoke": false, "evaluation_call": 160, "validation_mean_de76": 6.016945838928223}
+{"event": "training_finished", "unix_time": 1794912329.704795, "percent": 3, "seed": 3, "smoke": false, "trained_epochs": 165, "mean_de76": 5.651087147707856, "seconds": 40.40600000001723}
+{"event": "training_started", "unix_time": 1794912330.4129379, "percent": 3, "seed": 42, "smoke": false}
+{"event": "validation_evaluation", "unix_time": 1794912331.2078114, "percent": 3, "seed": 42, "smoke": false, "evaluation_call": 1, "validation_mean_de76": 15.0857515335083}
+{"event": "validation_evaluation", "unix_time": 1794912333.663594, "percent": 3, "seed": 42, "smoke": false, "evaluation_call": 10, "validation_mean_de76": 7.981666564941406}
+{"event": "validation_evaluation", "unix_time": 1794912336.1121233, "percent": 3, "seed": 42, "smoke": false, "evaluation_call": 20, "validation_mean_de76": 6.7487568855285645}
+{"event": "validation_evaluation", "unix_time": 1794912338.4866583, "percent": 3, "seed": 42, "smoke": false, "evaluation_call": 30, "validation_mean_de76": 6.608680725097656}
+{"event": "validation_evaluation", "unix_time": 1794912340.8925846, "percent": 3, "seed": 42, "smoke": false, "evaluation_call": 40, "validation_mean_de76": 6.286441802978516}
+{"event": "validation_evaluation", "unix_time": 1794912343.6393063, "percent": 3, "seed": 42, "smoke": false, "evaluation_call": 50, "validation_mean_de76": 6.258605480194092}
+{"event": "validation_evaluation", "unix_time": 1794912346.0109105, "percent": 3, "seed": 42, "smoke": false, "evaluation_call": 60, "validation_mean_de76": 6.144623279571533}
+{"event": "validation_evaluation", "unix_time": 1794912348.3063216, "percent": 3, "seed": 42, "smoke": false, "evaluation_call": 70, "validation_mean_de76": 6.295621395111084}
+{"event": "validation_evaluation", "unix_time": 1794912350.6204543, "percent": 3, "seed": 42, "smoke": false, "evaluation_call": 80, "validation_mean_de76": 6.313255310058594}
+{"event": "validation_evaluation", "unix_time": 1794912352.9426486, "percent": 3, "seed": 42, "smoke": false, "evaluation_call": 90, "validation_mean_de76": 6.28949499130249}
+{"event": "validation_evaluation", "unix_time": 1794912355.2092342, "percent": 3, "seed": 42, "smoke": false, "evaluation_call": 100, "validation_mean_de76": 6.224885940551758}
+{"event": "validation_evaluation", "unix_time": 1794912357.4438026, "percent": 3, "seed": 42, "smoke": false, "evaluation_call": 110, "validation_mean_de76": 6.224456310272217}
+{"event": "validation_evaluation", "unix_time": 1794912359.81851, "percent": 3, "seed": 42, "smoke": false, "evaluation_call": 120, "validation_mean_de76": 6.091522693634033}
+{"event": "validation_evaluation", "unix_time": 1794912362.0736709, "percent": 3, "seed": 42, "smoke": false, "evaluation_call": 130, "validation_mean_de76": 6.216189384460449}
+{"event": "training_finished", "unix_time": 1794912362.6735342, "percent": 3, "seed": 42, "smoke": false, "trained_epochs": 132, "mean_de76": 5.69045593892812, "seconds": 32.25}
+{"event": "training_started", "unix_time": 1794912363.37621, "percent": 5, "seed": 0, "smoke": false}
+{"event": "validation_evaluation", "unix_time": 1794912364.1966689, "percent": 5, "seed": 0, "smoke": false, "evaluation_call": 1, "validation_mean_de76": 15.529088973999023}
+{"event": "validation_evaluation", "unix_time": 1794912366.5421836, "percent": 5, "seed": 0, "smoke": false, "evaluation_call": 10, "validation_mean_de76": 8.79790210723877}
+{"event": "validation_evaluation", "unix_time": 1794912369.0266619, "percent": 5, "seed": 0, "smoke": false, "evaluation_call": 20, "validation_mean_de76": 6.939214706420898}
+{"event": "validation_evaluation", "unix_time": 1794912371.8538601, "percent": 5, "seed": 0, "smoke": false, "evaluation_call": 30, "validation_mean_de76": 6.4232282638549805}
+{"event": "validation_evaluation", "unix_time": 1794912374.439425, "percent": 5, "seed": 0, "smoke": false, "evaluation_call": 40, "validation_mean_de76": 6.434957981109619}
+{"event": "validation_evaluation", "unix_time": 1794912376.8580778, "percent": 5, "seed": 0, "smoke": false, "evaluation_call": 50, "validation_mean_de76": 6.327309608459473}
+{"event": "validation_evaluation", "unix_time": 1794912379.1066048, "percent": 5, "seed": 0, "smoke": false, "evaluation_call": 60, "validation_mean_de76": 6.220134735107422}
+{"event": "validation_evaluation", "unix_time": 1794912381.509394, "percent": 5, "seed": 0, "smoke": false, "evaluation_call": 70, "validation_mean_de76": 5.741580963134766}
+{"event": "validation_evaluation", "unix_time": 1794912383.7876875, "percent": 5, "seed": 0, "smoke": false, "evaluation_call": 80, "validation_mean_de76": 5.971823692321777}
+{"event": "validation_evaluation", "unix_time": 1794912386.0535207, "percent": 5, "seed": 0, "smoke": false, "evaluation_call": 90, "validation_mean_de76": 5.943936347961426}
+{"event": "validation_evaluation", "unix_time": 1794912388.3570447, "percent": 5, "seed": 0, "smoke": false, "evaluation_call": 100, "validation_mean_de76": 5.742485523223877}
+{"event": "validation_evaluation", "unix_time": 1794912390.7323122, "percent": 5, "seed": 0, "smoke": false, "evaluation_call": 110, "validation_mean_de76": 5.7368574142456055}
+{"event": "validation_evaluation", "unix_time": 1794912393.1742792, "percent": 5, "seed": 0, "smoke": false, "evaluation_call": 120, "validation_mean_de76": 5.701696872711182}
+{"event": "validation_evaluation", "unix_time": 1794912395.459789, "percent": 5, "seed": 0, "smoke": false, "evaluation_call": 130, "validation_mean_de76": 5.717480182647705}
+{"event": "validation_evaluation", "unix_time": 1794912398.5699317, "percent": 5, "seed": 0, "smoke": false, "evaluation_call": 140, "validation_mean_de76": 5.743790626525879}
+{"event": "validation_evaluation", "unix_time": 1794912400.9124694, "percent": 5, "seed": 0, "smoke": false, "evaluation_call": 150, "validation_mean_de76": 5.711007595062256}
+{"event": "validation_evaluation", "unix_time": 1794912403.0894887, "percent": 5, "seed": 0, "smoke": false, "evaluation_call": 160, "validation_mean_de76": 5.77135705947876}
+{"event": "validation_evaluation", "unix_time": 1794912406.0277004, "percent": 5, "seed": 0, "smoke": false, "evaluation_call": 170, "validation_mean_de76": 5.759604454040527}
+{"event": "validation_evaluation", "unix_time": 1794912408.3508573, "percent": 5, "seed": 0, "smoke": false, "evaluation_call": 180, "validation_mean_de76": 5.752688407897949}
+{"event": "validation_evaluation", "unix_time": 1794912410.7748814, "percent": 5, "seed": 0, "smoke": false, "evaluation_call": 190, "validation_mean_de76": 5.771295070648193}
+{"event": "validation_evaluation", "unix_time": 1794912413.243589, "percent": 5, "seed": 0, "smoke": false, "evaluation_call": 200, "validation_mean_de76": 5.762106895446777}
+{"event": "training_finished", "unix_time": 1794912414.121287, "percent": 5, "seed": 0, "smoke": false, "trained_epochs": 203, "mean_de76": 5.626716955023929, "seconds": 50.73399999999674}
+{"event": "training_started", "unix_time": 1794912414.852381, "percent": 5, "seed": 1, "smoke": false}
+{"event": "validation_evaluation", "unix_time": 1794912415.6443725, "percent": 5, "seed": 1, "smoke": false, "evaluation_call": 1, "validation_mean_de76": 14.988094329833984}
+{"event": "validation_evaluation", "unix_time": 1794912417.7213666, "percent": 5, "seed": 1, "smoke": false, "evaluation_call": 10, "validation_mean_de76": 7.092403888702393}
+{"event": "validation_evaluation", "unix_time": 1794912420.132379, "percent": 5, "seed": 1, "smoke": false, "evaluation_call": 20, "validation_mean_de76": 7.138679027557373}
+{"event": "validation_evaluation", "unix_time": 1794912422.3968115, "percent": 5, "seed": 1, "smoke": false, "evaluation_call": 30, "validation_mean_de76": 6.735002040863037}
+{"event": "validation_evaluation", "unix_time": 1794912424.7560978, "percent": 5, "seed": 1, "smoke": false, "evaluation_call": 40, "validation_mean_de76": 6.4228057861328125}
+{"event": "validation_evaluation", "unix_time": 1794912427.0454047, "percent": 5, "seed": 1, "smoke": false, "evaluation_call": 50, "validation_mean_de76": 6.41805362701416}
+{"event": "validation_evaluation", "unix_time": 1794912429.3741002, "percent": 5, "seed": 1, "smoke": false, "evaluation_call": 60, "validation_mean_de76": 6.1887898445129395}
+{"event": "validation_evaluation", "unix_time": 1794912431.6992886, "percent": 5, "seed": 1, "smoke": false, "evaluation_call": 70, "validation_mean_de76": 6.4263224601745605}
+{"event": "validation_evaluation", "unix_time": 1794912434.1220603, "percent": 5, "seed": 1, "smoke": false, "evaluation_call": 80, "validation_mean_de76": 6.285268783569336}
+{"event": "validation_evaluation", "unix_time": 1794912436.4150095, "percent": 5, "seed": 1, "smoke": false, "evaluation_call": 90, "validation_mean_de76": 5.833790302276611}
+{"event": "validation_evaluation", "unix_time": 1794912438.7140672, "percent": 5, "seed": 1, "smoke": false, "evaluation_call": 100, "validation_mean_de76": 5.997965335845947}
+{"event": "validation_evaluation", "unix_time": 1794912441.5354886, "percent": 5, "seed": 1, "smoke": false, "evaluation_call": 110, "validation_mean_de76": 6.068875789642334}
+{"event": "validation_evaluation", "unix_time": 1794912443.7943435, "percent": 5, "seed": 1, "smoke": false, "evaluation_call": 120, "validation_mean_de76": 6.057158946990967}
+{"event": "validation_evaluation", "unix_time": 1794912446.106663, "percent": 5, "seed": 1, "smoke": false, "evaluation_call": 130, "validation_mean_de76": 6.080860137939453}
+{"event": "validation_evaluation", "unix_time": 1794912448.4824653, "percent": 5, "seed": 1, "smoke": false, "evaluation_call": 140, "validation_mean_de76": 6.110261917114258}
+{"event": "training_finished", "unix_time": 1794912448.8850863, "percent": 5, "seed": 1, "smoke": false, "trained_epochs": 141, "mean_de76": 5.719628785647371, "seconds": 34.01600000000326}
+{"event": "training_started", "unix_time": 1794912449.5579193, "percent": 5, "seed": 2, "smoke": false}
+{"event": "validation_evaluation", "unix_time": 1794912450.4674084, "percent": 5, "seed": 2, "smoke": false, "evaluation_call": 1, "validation_mean_de76": 13.987820625305176}
+{"event": "validation_evaluation", "unix_time": 1794912452.7132218, "percent": 5, "seed": 2, "smoke": false, "evaluation_call": 10, "validation_mean_de76": 7.7637786865234375}
+{"event": "validation_evaluation", "unix_time": 1794912455.1021724, "percent": 5, "seed": 2, "smoke": false, "evaluation_call": 20, "validation_mean_de76": 6.856976509094238}
+{"event": "validation_evaluation", "unix_time": 1794912457.4650626, "percent": 5, "seed": 2, "smoke": false, "evaluation_call": 30, "validation_mean_de76": 6.414057731628418}
+{"event": "validation_evaluation", "unix_time": 1794912460.584286, "percent": 5, "seed": 2, "smoke": false, "evaluation_call": 40, "validation_mean_de76": 6.107960224151611}
+{"event": "validation_evaluation", "unix_time": 1794912463.2333941, "percent": 5, "seed": 2, "smoke": false, "evaluation_call": 50, "validation_mean_de76": 6.118631362915039}
+{"event": "validation_evaluation", "unix_time": 1794912465.4839761, "percent": 5, "seed": 2, "smoke": false, "evaluation_call": 60, "validation_mean_de76": 6.082298278808594}
+{"event": "validation_evaluation", "unix_time": 1794912467.875167, "percent": 5, "seed": 2, "smoke": false, "evaluation_call": 70, "validation_mean_de76": 6.113043308258057}
+{"event": "validation_evaluation", "unix_time": 1794912470.0767987, "percent": 5, "seed": 2, "smoke": false, "evaluation_call": 80, "validation_mean_de76": 5.782522201538086}
+{"event": "validation_evaluation", "unix_time": 1794912473.2222295, "percent": 5, "seed": 2, "smoke": false, "evaluation_call": 90, "validation_mean_de76": 6.020815372467041}
+{"event": "validation_evaluation", "unix_time": 1794912475.5310836, "percent": 5, "seed": 2, "smoke": false, "evaluation_call": 100, "validation_mean_de76": 5.927480220794678}
+{"event": "validation_evaluation", "unix_time": 1794912477.6616476, "percent": 5, "seed": 2, "smoke": false, "evaluation_call": 110, "validation_mean_de76": 5.880698204040527}
+{"event": "validation_evaluation", "unix_time": 1794912480.0187278, "percent": 5, "seed": 2, "smoke": false, "evaluation_call": 120, "validation_mean_de76": 5.985535144805908}
+{"event": "validation_evaluation", "unix_time": 1794912482.3735816, "percent": 5, "seed": 2, "smoke": false, "evaluation_call": 130, "validation_mean_de76": 5.9386138916015625}
+{"event": "training_finished", "unix_time": 1794912483.7006326, "percent": 5, "seed": 2, "smoke": false, "trained_epochs": 135, "mean_de76": 5.742401801421564, "seconds": 34.125}
+{"event": "training_started", "unix_time": 1794912484.3786573, "percent": 5, "seed": 3, "smoke": false}
+{"event": "validation_evaluation", "unix_time": 1794912485.1970918, "percent": 5, "seed": 3, "smoke": false, "evaluation_call": 1, "validation_mean_de76": 14.851127624511719}
+{"event": "validation_evaluation", "unix_time": 1794912487.4425247, "percent": 5, "seed": 3, "smoke": false, "evaluation_call": 10, "validation_mean_de76": 7.509955883026123}
+{"event": "validation_evaluation", "unix_time": 1794912489.7798898, "percent": 5, "seed": 3, "smoke": false, "evaluation_call": 20, "validation_mean_de76": 7.235040664672852}
+{"event": "validation_evaluation", "unix_time": 1794912492.1923013, "percent": 5, "seed": 3, "smoke": false, "evaluation_call": 30, "validation_mean_de76": 6.852550029754639}
+{"event": "validation_evaluation", "unix_time": 1794912494.514234, "percent": 5, "seed": 3, "smoke": false, "evaluation_call": 40, "validation_mean_de76": 6.415369033813477}
+{"event": "validation_evaluation", "unix_time": 1794912496.9952621, "percent": 5, "seed": 3, "smoke": false, "evaluation_call": 50, "validation_mean_de76": 6.52675724029541}
+{"event": "validation_evaluation", "unix_time": 1794912499.890522, "percent": 5, "seed": 3, "smoke": false, "evaluation_call": 60, "validation_mean_de76": 6.520397663116455}
+{"event": "validation_evaluation", "unix_time": 1794912502.5289116, "percent": 5, "seed": 3, "smoke": false, "evaluation_call": 70, "validation_mean_de76": 6.226518630981445}
+{"event": "validation_evaluation", "unix_time": 1794912504.849726, "percent": 5, "seed": 3, "smoke": false, "evaluation_call": 80, "validation_mean_de76": 6.139122009277344}
+{"event": "validation_evaluation", "unix_time": 1794912507.249423, "percent": 5, "seed": 3, "smoke": false, "evaluation_call": 90, "validation_mean_de76": 6.15834379196167}
+{"event": "validation_evaluation", "unix_time": 1794912509.582682, "percent": 5, "seed": 3, "smoke": false, "evaluation_call": 100, "validation_mean_de76": 6.299217224121094}
+{"event": "validation_evaluation", "unix_time": 1794912511.9931278, "percent": 5, "seed": 3, "smoke": false, "evaluation_call": 110, "validation_mean_de76": 6.182038307189941}
+{"event": "validation_evaluation", "unix_time": 1794912514.2951887, "percent": 5, "seed": 3, "smoke": false, "evaluation_call": 120, "validation_mean_de76": 6.142291069030762}
+{"event": "training_finished", "unix_time": 1794912515.3912046, "percent": 5, "seed": 3, "smoke": false, "trained_epochs": 124, "mean_de76": 5.828280039380503, "seconds": 31.01600000000326}
+{"event": "training_started", "unix_time": 1794912516.0325258, "percent": 5, "seed": 42, "smoke": false}
+{"event": "validation_evaluation", "unix_time": 1794912516.9416835, "percent": 5, "seed": 42, "smoke": false, "evaluation_call": 1, "validation_mean_de76": 15.001051902770996}
+{"event": "validation_evaluation", "unix_time": 1794912519.1019769, "percent": 5, "seed": 42, "smoke": false, "evaluation_call": 10, "validation_mean_de76": 7.95291805267334}
+{"event": "validation_evaluation", "unix_time": 1794912521.558401, "percent": 5, "seed": 42, "smoke": false, "evaluation_call": 20, "validation_mean_de76": 6.563150405883789}
+{"event": "validation_evaluation", "unix_time": 1794912524.8078067, "percent": 5, "seed": 42, "smoke": false, "evaluation_call": 30, "validation_mean_de76": 6.408169269561768}
+{"event": "validation_evaluation", "unix_time": 1794912527.0524125, "percent": 5, "seed": 42, "smoke": false, "evaluation_call": 40, "validation_mean_de76": 6.509827136993408}
+{"event": "validation_evaluation", "unix_time": 1794912529.3937392, "percent": 5, "seed": 42, "smoke": false, "evaluation_call": 50, "validation_mean_de76": 6.230345726013184}
+{"event": "validation_evaluation", "unix_time": 1794912531.7176595, "percent": 5, "seed": 42, "smoke": false, "evaluation_call": 60, "validation_mean_de76": 6.114899158477783}
+{"event": "validation_evaluation", "unix_time": 1794912533.964725, "percent": 5, "seed": 42, "smoke": false, "evaluation_call": 70, "validation_mean_de76": 6.253011703491211}
+{"event": "validation_evaluation", "unix_time": 1794912536.2394328, "percent": 5, "seed": 42, "smoke": false, "evaluation_call": 80, "validation_mean_de76": 6.0825090408325195}
+{"event": "validation_evaluation", "unix_time": 1794912538.5645614, "percent": 5, "seed": 42, "smoke": false, "evaluation_call": 90, "validation_mean_de76": 6.14542293548584}
+{"event": "validation_evaluation", "unix_time": 1794912541.0788808, "percent": 5, "seed": 42, "smoke": false, "evaluation_call": 100, "validation_mean_de76": 6.069465160369873}
+{"event": "validation_evaluation", "unix_time": 1794912543.3458369, "percent": 5, "seed": 42, "smoke": false, "evaluation_call": 110, "validation_mean_de76": 6.068821430206299}
+{"event": "validation_evaluation", "unix_time": 1794912545.6858892, "percent": 5, "seed": 42, "smoke": false, "evaluation_call": 120, "validation_mean_de76": 6.030292510986328}
+{"event": "validation_evaluation", "unix_time": 1794912547.9690776, "percent": 5, "seed": 42, "smoke": false, "evaluation_call": 130, "validation_mean_de76": 6.104630470275879}
+{"event": "training_finished", "unix_time": 1794912549.1274724, "percent": 5, "seed": 42, "smoke": false, "trained_epochs": 133, "mean_de76": 5.786061663304177, "seconds": 33.09399999998277}

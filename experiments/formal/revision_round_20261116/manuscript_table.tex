@@ -1,0 +1,19 @@
+\begin{table}[ht]
+\centering
+\caption{Fixed-partition predictive performance across five training seeds. Learned-model values are mean $\pm$ sample standard deviation. CIELAB-mean is evaluated once.}
+\begin{tabular}{lcc}
+\hline
+Model & Mean $\Delta E_{ab}^{\ast}$ & Mean $\Delta E_{00}$ \\
+\hline
+CSP-Net & $5.643 \pm 0.091$ & $4.158 \pm 0.106$ \\
+Optical-only symmetric MLP & $6.671 \pm 0.107$ & $4.790 \pm 0.143$ \\
+Asymmetric-concatenation MLP & $5.921 \pm 0.057$ & $4.320 \pm 0.057$ \\
+Without particle-size feature & $5.795 \pm 0.164$ & $4.154 \pm 0.107$ \\
+Without dilution feature & $5.679 \pm 0.152$ & $4.157 \pm 0.154$ \\
+Without pigment-property feature & $5.961 \pm 0.373$ & $4.449 \pm 0.341$ \\
+CIELAB-mean & $13.631$ & $10.071$ \\
+\hline
+\end{tabular}
+\end{table}
+
+Each learned model was trained independently using seeds 0, 1, 2, 3, and 42 on the same 628/134/134 training/validation/test partition. Input and target scaling used training data. Checkpoints were selected by validation mean $\Delta E_{ab}^{\ast}$. All additional experiments used the recorded CPU environment.

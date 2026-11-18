@@ -1,0 +1,10 @@
+test_amplitude_and_clipping (__main__.TestPerturbation) ... ok
+test_colour_conversion (__main__.TestPerturbation) ... ok
+test_rng_isolation_and_reproducibility (__main__.TestPerturbation) ... ok
+test_validation_test_unchanged (__main__.TestPerturbation) ... ok
+test_zero_unchanged (__main__.TestPerturbation) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.724s
+
+OK

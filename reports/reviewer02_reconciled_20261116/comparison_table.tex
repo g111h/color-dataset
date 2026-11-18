@@ -1,0 +1,21 @@
+\begin{table}[ht]
+\centering
+\caption{Comparison of combination-level and pigment-state-held-out evaluations. Each row summarizes five runs.}
+\label{tab:generalization-evaluation}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\hline
+Evaluation & Training/validation $n$ & Test $n$ & Mean $\Delta E_{ab}^{\ast}$ \\
+\hline
+Combination-level & 628/134 & 134 & $5.643 \pm 0.091$ \\
+State-held-out & 562--590/120--126 & 180--214 & $7.424 \pm 1.085$ \\
+Matched-size random & 562--590/120--126 & 180--214 & $5.984 \pm 0.348$ \\
+\hline
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}
+\footnotesize
+Values are the mean $\pm$ sample standard deviation of per-run mean errors. The combination-level row varies training seeds on one fixed partition. The other rows vary partitions and training seeds, with exactly matched subset counts within each round. Their test samples overlap across rounds.
+\end{minipage}
+\end{table}

@@ -1,0 +1,114 @@
+{
+  "name": "胭脂",
+  "apply": true,
+  "files_with_name_corrections": 31,
+  "name_replacements": 163,
+  "changed_files_total": 58,
+  "checkpoint_tensor_checks": [
+    {
+      "file": "color-dataset/outputs/aaa_ablation_drop_dilution_step5/best.pt",
+      "tensor_values_exact": true
+    },
+    {
+      "file": "color-dataset/outputs/aaa_ablation_drop_mesh_step5/best.pt",
+      "tensor_values_exact": true
+    },
+    {
+      "file": "color-dataset/outputs/aaa_ablation_drop_pigment_property_step5/best.pt",
+      "tensor_values_exact": true
+    },
+    {
+      "file": "color-dataset/outputs/aaa_final/best.pt",
+      "tensor_values_exact": true
+    },
+    {
+      "file": "color-dataset/outputs/aaa_formula_encoding/best.pt",
+      "tensor_values_exact": true
+    },
+    {
+      "file": "color-dataset/outputs/aaa_test/best.pt",
+      "tensor_values_exact": true
+    },
+    {
+      "file": "color-dataset/reviewer_analysis/baseline_repro_ciede2000/baseline_seed42_20261108_212808_9af74b/inputs/formal_cspnet_reference.pt",
+      "tensor_values_exact": true
+    },
+    {
+      "file": "color-dataset/reviewer_analysis/cuda_seed42_controlled_audit/seed42_env_20261110_211306/inputs/formal_cspnet_reference.pt",
+      "tensor_values_exact": true
+    },
+    {
+      "file": "color-dataset/reviewer_analysis/multiseed_fixedsplit/fixedsplit42_5seeds_20261110_204705_0754a0/inputs/formal_cspnet_reference.pt",
+      "tensor_values_exact": true
+    },
+    {
+      "file": "color-dataset/reviewer_analysis/multiseed_fixedsplit/fixedsplit42_5seeds_20261110_204754_52727d/inputs/formal_cspnet_reference.pt",
+      "tensor_values_exact": true
+    },
+    {
+      "file": "color-dataset/reviewer_analysis/multiseed_fixedsplit/fixedsplit42_5seeds_20261110_204832_bc5039/inputs/formal_cspnet_reference.pt",
+      "tensor_values_exact": true
+    },
+    {
+      "file": "color-dataset_reproduce_520_currentcode_olddata/outputs/aaa_ablation_drop_dilution_step5/best.pt",
+      "tensor_values_exact": true
+    },
+    {
+      "file": "color-dataset_reproduce_520_currentcode_olddata/outputs/aaa_ablation_drop_mesh_step5/best.pt",
+      "tensor_values_exact": true
+    },
+    {
+      "file": "color-dataset_reproduce_520_currentcode_olddata/outputs/aaa_ablation_drop_pigment_property_step5/best.pt",
+      "tensor_values_exact": true
+    },
+    {
+      "file": "color-dataset_reproduce_520_currentcode_olddata/outputs/aaa_final/best.pt",
+      "tensor_values_exact": true
+    },
+    {
+      "file": "color-dataset_reproduce_520_currentcode_olddata/outputs/aaa_formula_encoding/best.pt",
+      "tensor_values_exact": true
+    },
+    {
+      "file": "color-dataset_reproduce_520_currentcode_olddata/outputs/aaa_test/best.pt",
+      "tensor_values_exact": true
+    },
+    {
+      "file": "color-dataset_reproduce_520_gitclone/outputs/aaa_ablation_drop_dilution_step5/best.pt",
+      "tensor_values_exact": true
+    },
+    {
+      "file": "color-dataset_reproduce_520_gitclone/outputs/aaa_ablation_drop_mesh_step5/best.pt",
+      "tensor_values_exact": true
+    },
+    {
+      "file": "color-dataset_reproduce_520_gitclone/outputs/aaa_ablation_drop_pigment_property_step5/best.pt",
+      "tensor_values_exact": true
+    },
+    {
+      "file": "color-dataset_reproduce_520_gitclone/outputs/aaa_final/best.pt",
+      "tensor_values_exact": true
+    },
+    {
+      "file": "color-dataset_reproduce_520_gitclone/outputs/aaa_formula_encoding/best.pt",
+      "tensor_values_exact": true
+    },
+    {
+      "file": "color-dataset_reproduce_520_gitclone/outputs/aaa_test/best.pt",
+      "tensor_values_exact": true
+    },
+    {
+      "file": "revision_round_20261116/comparison/inputs/formal_cspnet_reference.pt",
+      "tensor_values_exact": true
+    }
+  ],
+  "residual_records": [],
+  "historical_hash_inventory_policy": "before-change inventories retained as historical evidence",
+  "scope": "project records and nested archives; excludes Git object databases, environments and caches",
+  "archive_hash_references_refreshed": true,
+  "encoded_single_state_inputs_verified": 48,
+  "original_checkpoint_mean_de76_after_update": 5.199316802135453,
+  "active_source_hashes_verified": 112,
+  "replay_bundle_internal_hashes_verified": true,
+  "xml_entity_scan_residuals": 0
+}

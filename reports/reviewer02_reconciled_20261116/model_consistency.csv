@@ -1,0 +1,11 @@
+evaluation,run,input_dimension,architecture_identical,training_hyperparameters_identical,feature_names_identical
+state_held_out,1,107,True,True,True
+matched_random,1,107,True,True,True
+state_held_out,2,107,True,True,True
+matched_random,2,107,True,True,True
+state_held_out,3,107,True,True,True
+matched_random,3,107,True,True,True
+state_held_out,4,107,True,True,True
+matched_random,4,107,True,True,True
+state_held_out,5,107,True,True,True
+matched_random,5,107,True,True,True

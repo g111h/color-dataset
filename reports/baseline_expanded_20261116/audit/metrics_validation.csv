@@ -1,0 +1,675 @@
+﻿check,max_abs_difference,tolerance,passed,source_file,model,seed,metric,group
+frozen target float32 compatibility,0,0,True,revision_round_20261116/comparison/inputs/archived_training_table.csv,N/A,N/A,N/A,N/A
+target alignment,0,0,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_0/predictions_test.csv,Optical-only symmetric MLP,0,N/A,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_0/predictions_test.csv,Optical-only symmetric MLP,0,de76,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_0/predictions_test.csv,Optical-only symmetric MLP,0,de00,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,0,mae_Lab,N/A
+reconciled per-seed metric,4.2899017671516049e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,0,mae_Lab,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,0,de76_mean,N/A
+reconciled per-seed metric,3.5296210398882977e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,0,de76_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,0,de76_median,N/A
+reconciled per-seed metric,3.709033080667723e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,0,de76_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,0,de76_p95,N/A
+reconciled per-seed metric,1.5061729641274724e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,0,de76_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,0,de76_lt5_percent,N/A
+reconciled per-seed metric,1.4928502878319705e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,0,de76_lt5_percent,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,0,de00_mean,N/A
+reconciled per-seed metric,1.5809575870662229e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,0,de00_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,0,de00_median,N/A
+reconciled per-seed metric,9.8054897534893826e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,0,de00_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,0,de00_p95,N/A
+reconciled per-seed metric,2.560085476943641e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,0,de00_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,0,de00_lt5_percent,N/A
+reconciled per-seed metric,4.4764192352886312e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,0,de00_lt5_percent,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_0/original_function_result.json,Optical-only symmetric MLP,0,mae_Lab,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_0/original_function_result.json,Optical-only symmetric MLP,0,de76_mean,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_0/original_function_result.json,Optical-only symmetric MLP,0,de76_median,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_0/original_function_result.json,Optical-only symmetric MLP,0,de76_p95,N/A
+target alignment,0,0,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_1/predictions_test.csv,Optical-only symmetric MLP,1,N/A,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_1/predictions_test.csv,Optical-only symmetric MLP,1,de76,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_1/predictions_test.csv,Optical-only symmetric MLP,1,de00,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,1,mae_Lab,N/A
+reconciled per-seed metric,4.269473663498502e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,1,mae_Lab,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,1,de76_mean,N/A
+reconciled per-seed metric,4.319211655001709e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,1,de76_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,1,de76_median,N/A
+reconciled per-seed metric,7.6294526252240757e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,1,de76_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,1,de76_p95,N/A
+reconciled per-seed metric,1.9161561226610502e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,1,de76_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,1,de76_lt5_percent,N/A
+reconciled per-seed metric,2.0897061858704546e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,1,de76_lt5_percent,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,1,de00_mean,N/A
+reconciled per-seed metric,2.8705926524708048e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,1,de00_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,1,de00_median,N/A
+reconciled per-seed metric,6.7679195581149543e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,1,de00_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,1,de00_p95,N/A
+reconciled per-seed metric,2.1120882820468978e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,1,de00_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,1,de00_lt5_percent,N/A
+reconciled per-seed metric,4.4764192352886312e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,1,de00_lt5_percent,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_1/original_function_result.json,Optical-only symmetric MLP,1,mae_Lab,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_1/original_function_result.json,Optical-only symmetric MLP,1,de76_mean,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_1/original_function_result.json,Optical-only symmetric MLP,1,de76_median,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_1/original_function_result.json,Optical-only symmetric MLP,1,de76_p95,N/A
+target alignment,0,0,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_2/predictions_test.csv,Optical-only symmetric MLP,2,N/A,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_2/predictions_test.csv,Optical-only symmetric MLP,2,de76,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_2/predictions_test.csv,Optical-only symmetric MLP,2,de00,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,2,mae_Lab,N/A
+reconciled per-seed metric,1.0302869668521453e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,2,mae_Lab,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,2,de76_mean,N/A
+reconciled per-seed metric,2.9887203822909214e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,2,de76_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,2,de76_median,N/A
+reconciled per-seed metric,4.7499781885562697e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,2,de76_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,2,de76_p95,N/A
+reconciled per-seed metric,1.5473844428015582e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,2,de76_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,2,de76_lt5_percent,N/A
+reconciled per-seed metric,4.9254822442890145e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,2,de76_lt5_percent,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,2,de00_mean,N/A
+reconciled per-seed metric,1.8998136397385679e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,2,de00_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,2,de00_median,N/A
+reconciled per-seed metric,2.8479441027684516e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,2,de00_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,2,de00_p95,N/A
+reconciled per-seed metric,3.2885694167816837e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,2,de00_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,2,de00_lt5_percent,N/A
+reconciled per-seed metric,4.4764192352886312e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,2,de00_lt5_percent,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_2/original_function_result.json,Optical-only symmetric MLP,2,mae_Lab,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_2/original_function_result.json,Optical-only symmetric MLP,2,de76_mean,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_2/original_function_result.json,Optical-only symmetric MLP,2,de76_median,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_2/original_function_result.json,Optical-only symmetric MLP,2,de76_p95,N/A
+target alignment,0,0,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_3/predictions_test.csv,Optical-only symmetric MLP,3,N/A,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_3/predictions_test.csv,Optical-only symmetric MLP,3,de76,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_3/predictions_test.csv,Optical-only symmetric MLP,3,de00,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,3,mae_Lab,N/A
+reconciled per-seed metric,3.8569147875477938e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,3,mae_Lab,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,3,de76_mean,N/A
+reconciled per-seed metric,3.1521452115157444e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,3,de76_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,3,de76_median,N/A
+reconciled per-seed metric,4.5208281562736374e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,3,de76_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,3,de76_p95,N/A
+reconciled per-seed metric,3.2587266218797595e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,3,de76_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,3,de76_lt5_percent,N/A
+reconciled per-seed metric,2.9913849175500218e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,3,de76_lt5_percent,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,3,de00_mean,N/A
+reconciled per-seed metric,3.2152058793144533e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,3,de00_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,3,de00_median,N/A
+reconciled per-seed metric,2.1342927425394009e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,3,de00_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,3,de00_p95,N/A
+reconciled per-seed metric,2.7633006993710296e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,3,de00_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,3,de00_lt5_percent,N/A
+reconciled per-seed metric,2.0889956431346945e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,3,de00_lt5_percent,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_3/original_function_result.json,Optical-only symmetric MLP,3,mae_Lab,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_3/original_function_result.json,Optical-only symmetric MLP,3,de76_mean,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_3/original_function_result.json,Optical-only symmetric MLP,3,de76_median,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_3/original_function_result.json,Optical-only symmetric MLP,3,de76_p95,N/A
+target alignment,0,0,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_42/predictions_test.csv,Optical-only symmetric MLP,42,N/A,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_42/predictions_test.csv,Optical-only symmetric MLP,42,de76,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_42/predictions_test.csv,Optical-only symmetric MLP,42,de00,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,42,mae_Lab,N/A
+reconciled per-seed metric,1.546318628697918e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,42,mae_Lab,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,42,de76_mean,N/A
+reconciled per-seed metric,3.3315572522951697e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,42,de76_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,42,de76_median,N/A
+reconciled per-seed metric,2.6645352591003757e-15,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,42,de76_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,42,de76_p95,N/A
+reconciled per-seed metric,1.2228440482431324e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,42,de76_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,42,de76_lt5_percent,N/A
+reconciled per-seed metric,2.9913849175500218e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,42,de76_lt5_percent,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,42,de00_mean,N/A
+reconciled per-seed metric,3.8991032624835498e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,42,de00_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,42,de00_median,N/A
+reconciled per-seed metric,4.3227643686805095e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,42,de00_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,42,de00_p95,N/A
+reconciled per-seed metric,2.4984458946164523e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,42,de00_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Optical-only symmetric MLP,42,de00_lt5_percent,N/A
+reconciled per-seed metric,4.6270542952697724e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Optical-only symmetric MLP,42,de00_lt5_percent,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_42/original_function_result.json,Optical-only symmetric MLP,42,mae_Lab,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_42/original_function_result.json,Optical-only symmetric MLP,42,de76_mean,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_42/original_function_result.json,Optical-only symmetric MLP,42,de76_median,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_42/original_function_result.json,Optical-only symmetric MLP,42,de76_p95,N/A
+target alignment,0,0,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_0/predictions_test.csv,Asymmetric-concatenation MLP,0,N/A,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_0/predictions_test.csv,Asymmetric-concatenation MLP,0,de76,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_0/predictions_test.csv,Asymmetric-concatenation MLP,0,de00,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,0,mae_Lab,N/A
+reconciled per-seed metric,3.0864200084579352e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,0,mae_Lab,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,0,de76_mean,N/A
+reconciled per-seed metric,1.0587086762825493e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,0,de76_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,0,de76_median,N/A
+reconciled per-seed metric,1.0480505352461478e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,0,de76_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,0,de76_p95,N/A
+reconciled per-seed metric,4.0817127455738955e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,0,de76_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,0,de76_lt5_percent,N/A
+reconciled per-seed metric,3.2841285246831831e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,0,de76_lt5_percent,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,0,de00_mean,N/A
+reconciled per-seed metric,1.5054624213917123e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,0,de00_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,0,de00_median,N/A
+reconciled per-seed metric,2.4771296125436493e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,0,de00_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,0,de00_p95,N/A
+reconciled per-seed metric,2.4131807663252403e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,0,de00_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,0,de00_lt5_percent,N/A
+reconciled per-seed metric,7.460698725481052e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,0,de00_lt5_percent,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_0/original_function_result.json,Asymmetric-concatenation MLP,0,mae_Lab,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_0/original_function_result.json,Asymmetric-concatenation MLP,0,de76_mean,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_0/original_function_result.json,Asymmetric-concatenation MLP,0,de76_median,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_0/original_function_result.json,Asymmetric-concatenation MLP,0,de76_p95,N/A
+target alignment,0,0,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_1/predictions_test.csv,Asymmetric-concatenation MLP,1,N/A,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_1/predictions_test.csv,Asymmetric-concatenation MLP,1,de76,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_1/predictions_test.csv,Asymmetric-concatenation MLP,1,de00,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,1,mae_Lab,N/A
+reconciled per-seed metric,4.1104897263721796e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,1,mae_Lab,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,1,de76_mean,N/A
+reconciled per-seed metric,4.8494541715626838e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,1,de76_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,1,de76_median,N/A
+reconciled per-seed metric,1.7914558725351526e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,1,de76_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,1,de76_p95,N/A
+reconciled per-seed metric,4.3275605321468902e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,1,de76_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,1,de76_lt5_percent,N/A
+reconciled per-seed metric,3.2841285246831831e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,1,de76_lt5_percent,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,1,de00_mean,N/A
+reconciled per-seed metric,9.5123908749883412e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,1,de00_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,1,de00_median,N/A
+reconciled per-seed metric,1.3726797476465435e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,1,de00_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,1,de00_p95,N/A
+reconciled per-seed metric,9.2370555648813024e-14,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,1,de00_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,1,de00_lt5_percent,N/A
+reconciled per-seed metric,2.3888446776254568e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,1,de00_lt5_percent,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_1/original_function_result.json,Asymmetric-concatenation MLP,1,mae_Lab,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_1/original_function_result.json,Asymmetric-concatenation MLP,1,de76_mean,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_1/original_function_result.json,Asymmetric-concatenation MLP,1,de76_median,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_1/original_function_result.json,Asymmetric-concatenation MLP,1,de76_p95,N/A
+target alignment,0,0,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_2/predictions_test.csv,Asymmetric-concatenation MLP,2,N/A,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_2/predictions_test.csv,Asymmetric-concatenation MLP,2,de76,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_2/predictions_test.csv,Asymmetric-concatenation MLP,2,de00,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,2,mae_Lab,N/A
+reconciled per-seed metric,3.162803352552146e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,2,mae_Lab,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,2,de76_mean,N/A
+reconciled per-seed metric,7.6649797620120808e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,2,de76_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,2,de76_median,N/A
+reconciled per-seed metric,2.1334045641197008e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,2,de76_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,2,de76_p95,N/A
+reconciled per-seed metric,2.631139750519651e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,2,de76_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,2,de76_lt5_percent,N/A
+reconciled per-seed metric,4.9247717015532544e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,2,de76_lt5_percent,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,2,de00_mean,N/A
+reconciled per-seed metric,1.4521717162097048e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,2,de00_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,2,de00_median,N/A
+reconciled per-seed metric,1.7061907442439406e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,2,de00_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,2,de00_p95,N/A
+reconciled per-seed metric,4.7428727611986687e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,2,de00_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,2,de00_lt5_percent,N/A
+reconciled per-seed metric,8.9670493252924643e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,2,de00_lt5_percent,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_2/original_function_result.json,Asymmetric-concatenation MLP,2,mae_Lab,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_2/original_function_result.json,Asymmetric-concatenation MLP,2,de76_mean,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_2/original_function_result.json,Asymmetric-concatenation MLP,2,de76_median,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_2/original_function_result.json,Asymmetric-concatenation MLP,2,de76_p95,N/A
+target alignment,0,0,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_3/predictions_test.csv,Asymmetric-concatenation MLP,3,N/A,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_3/predictions_test.csv,Asymmetric-concatenation MLP,3,de76,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_3/predictions_test.csv,Asymmetric-concatenation MLP,3,de00,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,3,mae_Lab,N/A
+reconciled per-seed metric,3.9794834094664111e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,3,mae_Lab,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,3,de76_mean,N/A
+reconciled per-seed metric,2.4984458946164523e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,3,de76_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,3,de76_median,N/A
+reconciled per-seed metric,1.1244338793403585e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,3,de76_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,3,de76_p95,N/A
+reconciled per-seed metric,4.602895842253929e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,3,de76_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,3,de76_lt5_percent,N/A
+reconciled per-seed metric,1.6413537196058314e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,3,de76_lt5_percent,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,3,de00_mean,N/A
+reconciled per-seed metric,6.7501559897209518e-14,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,3,de00_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,3,de00_median,N/A
+reconciled per-seed metric,1.9082513347257191e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,3,de00_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,3,de00_p95,N/A
+reconciled per-seed metric,3.6770586575585185e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,3,de00_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,3,de00_lt5_percent,N/A
+reconciled per-seed metric,2.6872726266446989e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,3,de00_lt5_percent,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_3/original_function_result.json,Asymmetric-concatenation MLP,3,mae_Lab,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_3/original_function_result.json,Asymmetric-concatenation MLP,3,de76_mean,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_3/original_function_result.json,Asymmetric-concatenation MLP,3,de76_median,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_3/original_function_result.json,Asymmetric-concatenation MLP,3,de76_p95,N/A
+target alignment,0,0,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_42/predictions_test.csv,Asymmetric-concatenation MLP,42,N/A,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_42/predictions_test.csv,Asymmetric-concatenation MLP,42,de76,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_42/predictions_test.csv,Asymmetric-concatenation MLP,42,de00,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,42,mae_Lab,N/A
+reconciled per-seed metric,3.3626434969846741e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,42,mae_Lab,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,42,de76_mean,N/A
+reconciled per-seed metric,3.2951419370874646e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,42,de76_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,42,de76_median,N/A
+reconciled per-seed metric,2.6023627697213669e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,42,de76_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,42,de76_p95,N/A
+reconciled per-seed metric,9.6793684178919648e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,42,de76_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,42,de76_lt5_percent,N/A
+reconciled per-seed metric,4.9254822442890145e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,42,de76_lt5_percent,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,42,de00_mean,N/A
+reconciled per-seed metric,2.007283228522283e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,42,de00_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,42,de00_median,N/A
+reconciled per-seed metric,2.617017713646419e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,42,de00_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,42,de00_p95,N/A
+reconciled per-seed metric,2.3465673848477309e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,42,de00_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,Asymmetric-concatenation MLP,42,de00_lt5_percent,N/A
+reconciled per-seed metric,2.2382096176443156e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,Asymmetric-concatenation MLP,42,de00_lt5_percent,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_42/original_function_result.json,Asymmetric-concatenation MLP,42,mae_Lab,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_42/original_function_result.json,Asymmetric-concatenation MLP,42,de76_mean,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_42/original_function_result.json,Asymmetric-concatenation MLP,42,de76_median,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_42/original_function_result.json,Asymmetric-concatenation MLP,42,de76_p95,N/A
+target alignment,0,0,True,revision_round_20261116/comparison/runs/cspnet/seed_0/predictions_test.csv,CSP-Net,0,N/A,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/cspnet/seed_0/predictions_test.csv,CSP-Net,0,de76,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/cspnet/seed_0/predictions_test.csv,CSP-Net,0,de00,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,0,mae_Lab,N/A
+reconciled per-seed metric,1.794564497004103e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,0,mae_Lab,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,0,de76_mean,N/A
+reconciled per-seed metric,2.964739564959018e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,0,de76_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,0,de76_median,N/A
+reconciled per-seed metric,8.6508578078792198e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,0,de76_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,0,de76_p95,N/A
+reconciled per-seed metric,4.0911274368227168e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,0,de76_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,0,de76_lt5_percent,N/A
+reconciled per-seed metric,1.6413537196058314e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,0,de76_lt5_percent,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,0,de00_mean,N/A
+reconciled per-seed metric,4.0403236312158697e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,0,de00_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,0,de00_median,N/A
+reconciled per-seed metric,2.7626789744772395e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,0,de00_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,0,de00_p95,N/A
+reconciled per-seed metric,2.7462476737127872e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,0,de00_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,0,de00_lt5_percent,N/A
+reconciled per-seed metric,1.0444978215673473e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,0,de00_lt5_percent,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/cspnet/seed_0/metrics.json,CSP-Net,0,mae_Lab,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/cspnet/seed_0/metrics.json,CSP-Net,0,de76_mean,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/cspnet/seed_0/metrics.json,CSP-Net,0,de76_median,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/cspnet/seed_0/metrics.json,CSP-Net,0,de76_p95,N/A
+target alignment,0,0,True,revision_round_20261116/comparison/runs/cspnet/seed_1/predictions_test.csv,CSP-Net,1,N/A,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/cspnet/seed_1/predictions_test.csv,CSP-Net,1,de76,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/cspnet/seed_1/predictions_test.csv,CSP-Net,1,de00,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,1,mae_Lab,N/A
+reconciled per-seed metric,1.8292034553724079e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,1,mae_Lab,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,1,de76_mean,N/A
+reconciled per-seed metric,1.98596694644948e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,1,de76_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,1,de76_median,N/A
+reconciled per-seed metric,3.028688411177427e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,1,de76_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,1,de76_p95,N/A
+reconciled per-seed metric,4.5725201403001847e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,1,de76_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,1,de76_lt5_percent,N/A
+reconciled per-seed metric,1.4928502878319705e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,1,de76_lt5_percent,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,1,de00_mean,N/A
+reconciled per-seed metric,3.0411229090532288e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,1,de00_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,1,de00_median,N/A
+reconciled per-seed metric,2.3216983890961274e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,1,de00_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,1,de00_p95,N/A
+reconciled per-seed metric,2.4833468614815501e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,1,de00_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,1,de00_lt5_percent,N/A
+reconciled per-seed metric,3.879563337250147e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,1,de00_lt5_percent,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/cspnet/seed_1/metrics.json,CSP-Net,1,mae_Lab,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/cspnet/seed_1/metrics.json,CSP-Net,1,de76_mean,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/cspnet/seed_1/metrics.json,CSP-Net,1,de76_median,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/cspnet/seed_1/metrics.json,CSP-Net,1,de76_p95,N/A
+target alignment,0,0,True,revision_round_20261116/comparison/runs/cspnet/seed_2/predictions_test.csv,CSP-Net,2,N/A,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/cspnet/seed_2/predictions_test.csv,CSP-Net,2,de76,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/cspnet/seed_2/predictions_test.csv,CSP-Net,2,de00,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,2,mae_Lab,N/A
+reconciled per-seed metric,4.2175152259460447e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,2,mae_Lab,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,2,de76_mean,N/A
+reconciled per-seed metric,7.5406347832540632e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,2,de76_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,2,de76_median,N/A
+reconciled per-seed metric,4.8521187068217841e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,2,de76_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,2,de76_p95,N/A
+reconciled per-seed metric,1.5702994460298214e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,2,de76_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,2,de76_lt5_percent,N/A
+reconciled per-seed metric,4.9247717015532544e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,2,de76_lt5_percent,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,2,de00_mean,N/A
+reconciled per-seed metric,2.8324009804236994e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,2,de00_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,2,de00_median,N/A
+reconciled per-seed metric,3.1543656575649948e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,2,de00_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,2,de00_p95,N/A
+reconciled per-seed metric,3.4283687000424834e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,2,de00_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,2,de00_lt5_percent,N/A
+reconciled per-seed metric,2.3888446776254568e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,2,de00_lt5_percent,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/cspnet/seed_2/metrics.json,CSP-Net,2,mae_Lab,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/cspnet/seed_2/metrics.json,CSP-Net,2,de76_mean,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/cspnet/seed_2/metrics.json,CSP-Net,2,de76_median,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/cspnet/seed_2/metrics.json,CSP-Net,2,de76_p95,N/A
+target alignment,0,0,True,revision_round_20261116/comparison/runs/cspnet/seed_3/predictions_test.csv,CSP-Net,3,N/A,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/cspnet/seed_3/predictions_test.csv,CSP-Net,3,de76,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/cspnet/seed_3/predictions_test.csv,CSP-Net,3,de00,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,3,mae_Lab,N/A
+reconciled per-seed metric,1.0880185641326534e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,3,mae_Lab,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,3,de76_mean,N/A
+reconciled per-seed metric,1.6857626405908377e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,3,de76_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,3,de76_median,N/A
+reconciled per-seed metric,2.0126122990404838e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,3,de76_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,3,de76_p95,N/A
+reconciled per-seed metric,2.1591617382910044e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,3,de76_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,3,de76_lt5_percent,N/A
+reconciled per-seed metric,1.4921397450962104e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,3,de76_lt5_percent,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,3,de00_mean,N/A
+reconciled per-seed metric,4.0687453406462737e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,3,de00_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,3,de00_median,N/A
+reconciled per-seed metric,4.4022563372436707e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,3,de00_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,3,de00_p95,N/A
+reconciled per-seed metric,1.2416734307407751e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,3,de00_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,3,de00_lt5_percent,N/A
+reconciled per-seed metric,4.3286263462505303e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,3,de00_lt5_percent,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/cspnet/seed_3/metrics.json,CSP-Net,3,mae_Lab,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/cspnet/seed_3/metrics.json,CSP-Net,3,de76_mean,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/cspnet/seed_3/metrics.json,CSP-Net,3,de76_median,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/cspnet/seed_3/metrics.json,CSP-Net,3,de76_p95,N/A
+target alignment,0,0,True,revision_round_20261116/comparison/runs/cspnet/seed_42/predictions_test.csv,CSP-Net,42,N/A,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/cspnet/seed_42/predictions_test.csv,CSP-Net,42,de76,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/comparison/runs/cspnet/seed_42/predictions_test.csv,CSP-Net,42,de00,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,42,mae_Lab,N/A
+reconciled per-seed metric,1.758593271006248e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,42,mae_Lab,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,42,de76_mean,N/A
+reconciled per-seed metric,1.3509193763638905e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,42,de76_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,42,de76_median,N/A
+reconciled per-seed metric,2.5215385335286555e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,42,de76_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,42,de76_p95,N/A
+reconciled per-seed metric,4.4694914436149702e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,42,de76_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,42,de76_lt5_percent,N/A
+reconciled per-seed metric,1.6413537196058314e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,42,de76_lt5_percent,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,42,de00_mean,N/A
+reconciled per-seed metric,1.4388490399142029e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,42,de00_mean,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,42,de00_median,N/A
+reconciled per-seed metric,2.964739564959018e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,42,de00_median,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,42,de00_p95,N/A
+reconciled per-seed metric,3.5527136788005009e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,42,de00_p95,N/A
+formal per-seed metric,0,1.0000000000000001e-09,True,revision_round_20261116/per_seed_metrics.csv,CSP-Net,42,de00_lt5_percent,N/A
+reconciled per-seed metric,2.6872726266446989e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_per_seed.csv,CSP-Net,42,de00_lt5_percent,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/cspnet/seed_42/metrics.json,CSP-Net,42,mae_Lab,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/cspnet/seed_42/metrics.json,CSP-Net,42,de76_mean,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/cspnet/seed_42/metrics.json,CSP-Net,42,de76_median,N/A
+original trainer precision reproduced,0,0,True,revision_round_20261116/comparison/runs/cspnet/seed_42/metrics.json,CSP-Net,42,de76_p95,N/A
+target alignment,0,0,True,revision_round_20261116/deterministic_reference/predictions_test.csv,CIELAB mean,N/A,N/A,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/deterministic_reference/predictions_test.csv,CIELAB mean,N/A,de76,N/A
+saved sample error,0,1.0000000000000001e-09,True,revision_round_20261116/deterministic_reference/predictions_test.csv,CIELAB mean,N/A,de00,N/A
+CIELAB arithmetic rule,0,0,True,revision_round_20261116/deterministic_reference/predictions_test.csv,N/A,N/A,N/A,N/A
+target alignment,0,0,True,physical_baseline_km_20261116/runs/seed_0/predictions.csv,Simplified single-constant K–M,0,N/A,N/A
+saved sample error,0,1.0000000000000001e-09,True,physical_baseline_km_20261116/runs/seed_0/predictions.csv,Simplified single-constant K–M,0,de76,N/A
+saved sample error,0,1.0000000000000001e-09,True,physical_baseline_km_20261116/runs/seed_0/predictions.csv,Simplified single-constant K–M,0,de00,N/A
+target alignment,0,0,True,physical_baseline_km_20261116/runs/seed_1/predictions.csv,Simplified single-constant K–M,1,N/A,N/A
+saved sample error,0,1.0000000000000001e-09,True,physical_baseline_km_20261116/runs/seed_1/predictions.csv,Simplified single-constant K–M,1,de76,N/A
+saved sample error,0,1.0000000000000001e-09,True,physical_baseline_km_20261116/runs/seed_1/predictions.csv,Simplified single-constant K–M,1,de00,N/A
+deterministic predictions identical,0,0,True,physical_baseline_km_20261116/runs/seed_1/predictions.csv,Simplified single-constant K–M,1,N/A,N/A
+target alignment,0,0,True,physical_baseline_km_20261116/runs/seed_2/predictions.csv,Simplified single-constant K–M,2,N/A,N/A
+saved sample error,0,1.0000000000000001e-09,True,physical_baseline_km_20261116/runs/seed_2/predictions.csv,Simplified single-constant K–M,2,de76,N/A
+saved sample error,0,1.0000000000000001e-09,True,physical_baseline_km_20261116/runs/seed_2/predictions.csv,Simplified single-constant K–M,2,de00,N/A
+deterministic predictions identical,0,0,True,physical_baseline_km_20261116/runs/seed_2/predictions.csv,Simplified single-constant K–M,2,N/A,N/A
+target alignment,0,0,True,physical_baseline_km_20261116/runs/seed_3/predictions.csv,Simplified single-constant K–M,3,N/A,N/A
+saved sample error,0,1.0000000000000001e-09,True,physical_baseline_km_20261116/runs/seed_3/predictions.csv,Simplified single-constant K–M,3,de76,N/A
+saved sample error,0,1.0000000000000001e-09,True,physical_baseline_km_20261116/runs/seed_3/predictions.csv,Simplified single-constant K–M,3,de00,N/A
+deterministic predictions identical,0,0,True,physical_baseline_km_20261116/runs/seed_3/predictions.csv,Simplified single-constant K–M,3,N/A,N/A
+target alignment,0,0,True,physical_baseline_km_20261116/runs/seed_42/predictions.csv,Simplified single-constant K–M,42,N/A,N/A
+saved sample error,0,1.0000000000000001e-09,True,physical_baseline_km_20261116/runs/seed_42/predictions.csv,Simplified single-constant K–M,42,de76,N/A
+saved sample error,0,1.0000000000000001e-09,True,physical_baseline_km_20261116/runs/seed_42/predictions.csv,Simplified single-constant K–M,42,de00,N/A
+deterministic predictions identical,0,0,True,physical_baseline_km_20261116/runs/seed_42/predictions.csv,Simplified single-constant K–M,42,N/A,N/A
+target alignment,0,0,True,physical_baseline_km_20261116/runs/seed_0/reflectance_mean_predictions.csv,Reflectance mean,0,N/A,N/A
+saved sample error,0,1.0000000000000001e-09,True,physical_baseline_km_20261116/runs/seed_0/reflectance_mean_predictions.csv,Reflectance mean,0,de76,N/A
+saved sample error,0,1.0000000000000001e-09,True,physical_baseline_km_20261116/runs/seed_0/reflectance_mean_predictions.csv,Reflectance mean,0,de00,N/A
+target alignment,0,0,True,physical_baseline_km_20261116/runs/seed_1/reflectance_mean_predictions.csv,Reflectance mean,1,N/A,N/A
+saved sample error,0,1.0000000000000001e-09,True,physical_baseline_km_20261116/runs/seed_1/reflectance_mean_predictions.csv,Reflectance mean,1,de76,N/A
+saved sample error,0,1.0000000000000001e-09,True,physical_baseline_km_20261116/runs/seed_1/reflectance_mean_predictions.csv,Reflectance mean,1,de00,N/A
+deterministic predictions identical,0,0,True,physical_baseline_km_20261116/runs/seed_1/reflectance_mean_predictions.csv,Reflectance mean,1,N/A,N/A
+target alignment,0,0,True,physical_baseline_km_20261116/runs/seed_2/reflectance_mean_predictions.csv,Reflectance mean,2,N/A,N/A
+saved sample error,0,1.0000000000000001e-09,True,physical_baseline_km_20261116/runs/seed_2/reflectance_mean_predictions.csv,Reflectance mean,2,de76,N/A
+saved sample error,0,1.0000000000000001e-09,True,physical_baseline_km_20261116/runs/seed_2/reflectance_mean_predictions.csv,Reflectance mean,2,de00,N/A
+deterministic predictions identical,0,0,True,physical_baseline_km_20261116/runs/seed_2/reflectance_mean_predictions.csv,Reflectance mean,2,N/A,N/A
+target alignment,0,0,True,physical_baseline_km_20261116/runs/seed_3/reflectance_mean_predictions.csv,Reflectance mean,3,N/A,N/A
+saved sample error,0,1.0000000000000001e-09,True,physical_baseline_km_20261116/runs/seed_3/reflectance_mean_predictions.csv,Reflectance mean,3,de76,N/A
+saved sample error,0,1.0000000000000001e-09,True,physical_baseline_km_20261116/runs/seed_3/reflectance_mean_predictions.csv,Reflectance mean,3,de00,N/A
+deterministic predictions identical,0,0,True,physical_baseline_km_20261116/runs/seed_3/reflectance_mean_predictions.csv,Reflectance mean,3,N/A,N/A
+target alignment,0,0,True,physical_baseline_km_20261116/runs/seed_42/reflectance_mean_predictions.csv,Reflectance mean,42,N/A,N/A
+saved sample error,0,1.0000000000000001e-09,True,physical_baseline_km_20261116/runs/seed_42/reflectance_mean_predictions.csv,Reflectance mean,42,de76,N/A
+saved sample error,0,1.0000000000000001e-09,True,physical_baseline_km_20261116/runs/seed_42/reflectance_mean_predictions.csv,Reflectance mean,42,de00,N/A
+deterministic predictions identical,0,0,True,physical_baseline_km_20261116/runs/seed_42/reflectance_mean_predictions.csv,Reflectance mean,42,N/A,N/A
+frozen input spectral rule,0,1e-14,True,physical_baseline_km_20261116/audit/simplified_km_predicted_spectra.npz,Simplified single-constant K–M,N/A,N/A,N/A
+spectral conversion matches saved Lab,0,1.0000000000000001e-09,True,physical_baseline_km_20261116/src/km_baseline.py,Simplified single-constant K–M,N/A,N/A,N/A
+frozen input spectral rule,0,1e-14,True,physical_baseline_km_20261116/audit/reflectance_mean_predicted_spectra.npz,Reflectance mean,N/A,N/A,N/A
+spectral conversion matches saved Lab,0,1.0000000000000001e-09,True,physical_baseline_km_20261116/src/km_baseline.py,Reflectance mean,N/A,N/A,N/A
+formal summary mean,2.6988189461008005e-11,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,CIELAB mean,N/A,de76_mean,N/A
+formal summary mean,3.2889246881495637e-11,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,CIELAB mean,N/A,de76_median,N/A
+formal summary mean,2.2495783014164772e-11,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,CIELAB mean,N/A,de76_p95,N/A
+formal summary mean,2.986055847031821e-12,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,CIELAB mean,N/A,de76_lt5_percent,N/A
+formal summary mean,3.2640556923979602e-11,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,CIELAB mean,N/A,de00_mean,N/A
+formal summary mean,1.2310152897043736e-12,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,CIELAB mean,N/A,de00_median,N/A
+formal summary mean,3.8664182966385852e-11,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,CIELAB mean,N/A,de00_p95,N/A
+formal summary mean,2.2389201603800757e-11,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,CIELAB mean,N/A,de00_lt5_percent,N/A
+formal summary mean,3.9470648971473565e-12,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Optical-only symmetric MLP,N/A,de76_mean,N/A
+reconciled summary mean,3.9470648971473565e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Optical-only symmetric MLP,N/A,de76_mean,N/A
+formal summary sample SD,3.3655023212730839e-13,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Optical-only symmetric MLP,N/A,de76_mean,N/A
+reconciled summary sample SD,3.3655023212730839e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Optical-only symmetric MLP,N/A,de76_mean,N/A
+formal summary mean,4.4320103143036249e-13,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Optical-only symmetric MLP,N/A,de76_median,N/A
+reconciled summary mean,4.4320103143036249e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Optical-only symmetric MLP,N/A,de76_median,N/A
+formal summary sample SD,3.0114799542957371e-15,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Optical-only symmetric MLP,N/A,de76_median,N/A
+reconciled summary sample SD,3.0114799542957371e-15,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Optical-only symmetric MLP,N/A,de76_median,N/A
+formal summary mean,1.1239009722885385e-11,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Optical-only symmetric MLP,N/A,de76_p95,N/A
+reconciled summary mean,1.1239009722885385e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Optical-only symmetric MLP,N/A,de76_p95,N/A
+formal summary sample SD,3.4416913763379853e-15,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Optical-only symmetric MLP,N/A,de76_p95,N/A
+reconciled summary sample SD,3.4416913763379853e-15,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Optical-only symmetric MLP,N/A,de76_p95,N/A
+formal summary mean,7.460698725481052e-12,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Optical-only symmetric MLP,N/A,de76_lt5_percent,N/A
+reconciled summary mean,7.460698725481052e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Optical-only symmetric MLP,N/A,de76_lt5_percent,N/A
+formal summary sample SD,1.6013856907193258e-12,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Optical-only symmetric MLP,N/A,de76_lt5_percent,N/A
+reconciled summary sample SD,1.6013856907193258e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Optical-only symmetric MLP,N/A,de76_lt5_percent,N/A
+formal summary mean,4.4959591605220339e-12,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Optical-only symmetric MLP,N/A,de00_mean,N/A
+reconciled summary mean,4.4959591605220339e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Optical-only symmetric MLP,N/A,de00_mean,N/A
+formal summary sample SD,4.8783199702029378e-13,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Optical-only symmetric MLP,N/A,de00_mean,N/A
+reconciled summary sample SD,4.8783199702029378e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Optical-only symmetric MLP,N/A,de00_mean,N/A
+formal summary mean,2.9469759965650155e-12,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Optical-only symmetric MLP,N/A,de00_median,N/A
+reconciled summary mean,2.9469759965650155e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Optical-only symmetric MLP,N/A,de00_median,N/A
+formal summary sample SD,2.6367796834847468e-15,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Optical-only symmetric MLP,N/A,de00_median,N/A
+reconciled summary sample SD,2.6367796834847468e-15,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Optical-only symmetric MLP,N/A,de00_median,N/A
+formal summary mean,1.6648016298859147e-11,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Optical-only symmetric MLP,N/A,de00_p95,N/A
+reconciled summary mean,1.6648016298859147e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Optical-only symmetric MLP,N/A,de00_p95,N/A
+formal summary sample SD,2.5873747588889273e-13,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Optical-only symmetric MLP,N/A,de00_p95,N/A
+reconciled summary sample SD,2.5873747588889273e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Optical-only symmetric MLP,N/A,de00_p95,N/A
+formal summary mean,2.2396307031158358e-11,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Optical-only symmetric MLP,N/A,de00_lt5_percent,N/A
+reconciled summary mean,2.2396307031158358e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Optical-only symmetric MLP,N/A,de00_lt5_percent,N/A
+formal summary sample SD,3.9390712913700554e-13,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Optical-only symmetric MLP,N/A,de00_lt5_percent,N/A
+reconciled summary sample SD,3.9390712913700554e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Optical-only symmetric MLP,N/A,de00_lt5_percent,N/A
+physical group summary,4.0758507680038747e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Optical-only symmetric MLP,N/A,de76_mean,MM
+physical group summary,4.5314862973100389e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Optical-only symmetric MLP,N/A,de76_median,MM
+physical group summary,1.3837819778927951e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Optical-only symmetric MLP,N/A,de76_p95,MM
+physical group summary,4.2852832393691642e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Optical-only symmetric MLP,N/A,de76_lt5_percent,MM
+physical group summary,5.2491344604277401e-13,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Optical-only symmetric MLP,N/A,de00_mean,MM
+physical group summary,2.0272672429655358e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Optical-only symmetric MLP,N/A,de00_median,MM
+physical group summary,3.5420555377640994e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Optical-only symmetric MLP,N/A,de00_p95,MM
+physical group summary,1.4296119843493216e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Optical-only symmetric MLP,N/A,de00_lt5_percent,MM
+physical group summary,3.5793590313915047e-13,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Optical-only symmetric MLP,N/A,de76_mean,MN
+physical group summary,1.3935519405094965e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Optical-only symmetric MLP,N/A,de76_median,MN
+physical group summary,5.3290705182007514e-13,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Optical-only symmetric MLP,N/A,de76_p95,MN
+physical group summary,2.1564972030319041e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Optical-only symmetric MLP,N/A,de76_lt5_percent,MN
+physical group summary,3.4496849821152864e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Optical-only symmetric MLP,N/A,de00_mean,MN
+physical group summary,3.4363623058197845e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Optical-only symmetric MLP,N/A,de00_median,MN
+physical group summary,7.5619510653268662e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Optical-only symmetric MLP,N/A,de00_p95,MN
+physical group summary,5.8761884247360285e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Optical-only symmetric MLP,N/A,de00_lt5_percent,MN
+physical group summary,2.1858070908820082e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Optical-only symmetric MLP,N/A,de76_mean,NN
+physical group summary,3.1308289294429414e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Optical-only symmetric MLP,N/A,de76_median,NN
+physical group summary,7.1764816311770119e-13,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Optical-only symmetric MLP,N/A,de76_p95,NN
+physical group summary,3.7033487387816422e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Optical-only symmetric MLP,N/A,de76_lt5_percent,NN
+physical group summary,3.1867841698840493e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Optical-only symmetric MLP,N/A,de00_mean,NN
+physical group summary,3.5669245335157029e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Optical-only symmetric MLP,N/A,de00_median,NN
+physical group summary,4.5504933154916216e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Optical-only symmetric MLP,N/A,de00_p95,NN
+physical group summary,1.8516743693908211e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Optical-only symmetric MLP,N/A,de00_lt5_percent,NN
+formal summary mean,3.028688411177427e-13,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Asymmetric-concatenation MLP,N/A,de76_mean,N/A
+reconciled summary mean,3.028688411177427e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Asymmetric-concatenation MLP,N/A,de76_mean,N/A
+formal summary sample SD,2.0684842727547448e-14,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Asymmetric-concatenation MLP,N/A,de76_mean,N/A
+reconciled summary sample SD,2.0684842727547448e-14,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Asymmetric-concatenation MLP,N/A,de76_mean,N/A
+formal summary mean,1.9824142327706795e-12,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Asymmetric-concatenation MLP,N/A,de76_median,N/A
+reconciled summary mean,1.9824142327706795e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Asymmetric-concatenation MLP,N/A,de76_median,N/A
+formal summary sample SD,4.3645642655576466e-14,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Asymmetric-concatenation MLP,N/A,de76_median,N/A
+reconciled summary sample SD,4.3645642655576466e-14,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Asymmetric-concatenation MLP,N/A,de76_median,N/A
+formal summary mean,3.5912606222154864e-11,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Asymmetric-concatenation MLP,N/A,de76_p95,N/A
+reconciled summary mean,3.5912606222154864e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Asymmetric-concatenation MLP,N/A,de76_p95,N/A
+formal summary sample SD,4.2776893138807282e-13,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Asymmetric-concatenation MLP,N/A,de76_p95,N/A
+reconciled summary sample SD,4.2776893138807282e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Asymmetric-concatenation MLP,N/A,de76_p95,N/A
+formal summary mean,2.9849900329281809e-11,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Asymmetric-concatenation MLP,N/A,de76_lt5_percent,N/A
+reconciled summary mean,2.9849900329281809e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Asymmetric-concatenation MLP,N/A,de76_lt5_percent,N/A
+formal summary sample SD,2.7644553313166398e-13,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Asymmetric-concatenation MLP,N/A,de76_lt5_percent,N/A
+reconciled summary sample SD,2.7644553313166398e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Asymmetric-concatenation MLP,N/A,de76_lt5_percent,N/A
+formal summary mean,4.588329716170847e-12,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Asymmetric-concatenation MLP,N/A,de00_mean,N/A
+reconciled summary mean,4.588329716170847e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Asymmetric-concatenation MLP,N/A,de00_mean,N/A
+formal summary sample SD,1.1227130336521896e-14,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Asymmetric-concatenation MLP,N/A,de00_mean,N/A
+reconciled summary sample SD,1.1227130336521896e-14,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Asymmetric-concatenation MLP,N/A,de00_mean,N/A
+formal summary mean,2.5330848529847572e-12,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Asymmetric-concatenation MLP,N/A,de00_median,N/A
+reconciled summary mean,2.5330848529847572e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Asymmetric-concatenation MLP,N/A,de00_median,N/A
+formal summary sample SD,1.3671008769478021e-13,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Asymmetric-concatenation MLP,N/A,de00_median,N/A
+reconciled summary sample SD,1.3671008769478021e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Asymmetric-concatenation MLP,N/A,de00_median,N/A
+formal summary mean,1.000088900582341e-12,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Asymmetric-concatenation MLP,N/A,de00_p95,N/A
+reconciled summary mean,1.000088900582341e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Asymmetric-concatenation MLP,N/A,de00_p95,N/A
+formal summary sample SD,4.3298697960381105e-15,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Asymmetric-concatenation MLP,N/A,de00_p95,N/A
+reconciled summary sample SD,4.3298697960381105e-15,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Asymmetric-concatenation MLP,N/A,de00_p95,N/A
+formal summary mean,1.6427748050773516e-11,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Asymmetric-concatenation MLP,N/A,de00_lt5_percent,N/A
+reconciled summary mean,1.6427748050773516e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Asymmetric-concatenation MLP,N/A,de00_lt5_percent,N/A
+formal summary sample SD,2.368771845340234e-12,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,Asymmetric-concatenation MLP,N/A,de00_lt5_percent,N/A
+reconciled summary sample SD,2.368771845340234e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,Asymmetric-concatenation MLP,N/A,de00_lt5_percent,N/A
+physical group summary,5.1514348342607263e-13,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Asymmetric-concatenation MLP,N/A,de76_mean,MM
+physical group summary,1.5303314171433158e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Asymmetric-concatenation MLP,N/A,de76_median,MM
+physical group summary,2.05666594865761e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Asymmetric-concatenation MLP,N/A,de76_p95,MM
+physical group summary,4.2852832393691642e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Asymmetric-concatenation MLP,N/A,de76_lt5_percent,MM
+physical group summary,4.7366555122607679e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Asymmetric-concatenation MLP,N/A,de00_mean,MM
+physical group summary,4.1744385725905886e-13,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Asymmetric-concatenation MLP,N/A,de00_median,MM
+physical group summary,3.7827518895028334e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Asymmetric-concatenation MLP,N/A,de00_p95,MM
+physical group summary,4.2859937821049243e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Asymmetric-concatenation MLP,N/A,de00_lt5_percent,MM
+physical group summary,3.219646771412954e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Asymmetric-concatenation MLP,N/A,de76_mean,MN
+physical group summary,8.3932860661661834e-13,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Asymmetric-concatenation MLP,N/A,de76_median,MN
+physical group summary,1.5976553413565853e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Asymmetric-concatenation MLP,N/A,de76_p95,MN
+physical group summary,3.5299763112561777e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Asymmetric-concatenation MLP,N/A,de76_lt5_percent,MN
+physical group summary,4.7437609396183689e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Asymmetric-concatenation MLP,N/A,de00_mean,MN
+physical group summary,1.0436096431476471e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Asymmetric-concatenation MLP,N/A,de00_median,MN
+physical group summary,6.6258110109629342e-13,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Asymmetric-concatenation MLP,N/A,de00_p95,MN
+physical group summary,1.9596768652263563e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Asymmetric-concatenation MLP,N/A,de00_lt5_percent,MN
+physical group summary,4.6798120933999598e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Asymmetric-concatenation MLP,N/A,de76_mean,NN
+physical group summary,1.581845765485923e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Asymmetric-concatenation MLP,N/A,de76_median,NN
+physical group summary,2.2458479520537367e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Asymmetric-concatenation MLP,N/A,de76_p95,NN
+physical group summary,1.850963826655061e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Asymmetric-concatenation MLP,N/A,de76_lt5_percent,NN
+physical group summary,2.8856916856057069e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Asymmetric-concatenation MLP,N/A,de00_mean,NN
+physical group summary,4.1797676431087893e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Asymmetric-concatenation MLP,N/A,de00_median,NN
+physical group summary,2.3945290195115376e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Asymmetric-concatenation MLP,N/A,de00_p95,NN
+physical group summary,3.3324454307148699e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Asymmetric-concatenation MLP,N/A,de00_lt5_percent,NN
+physical summary mean,4.3167247554265487e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/overall_metrics.csv,Simplified single-constant K–M,N/A,de76_mean,N/A
+physical summary mean,9.0842888766928809e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/overall_metrics.csv,Simplified single-constant K–M,N/A,de76_median,N/A
+physical summary mean,4.7723602847327129e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/overall_metrics.csv,Simplified single-constant K–M,N/A,de76_p95,N/A
+physical summary mean,1.1940670674448484e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/overall_metrics.csv,Simplified single-constant K–M,N/A,de76_lt5_percent,N/A
+physical summary mean,1.610267474916327e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/overall_metrics.csv,Simplified single-constant K–M,N/A,de00_mean,N/A
+physical summary mean,1.4281908988778014e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/overall_metrics.csv,Simplified single-constant K–M,N/A,de00_median,N/A
+physical summary mean,3.162980988236086e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/overall_metrics.csv,Simplified single-constant K–M,N/A,de00_p95,N/A
+physical summary mean,4.1790571003730292e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/overall_metrics.csv,Simplified single-constant K–M,N/A,de00_lt5_percent,N/A
+physical group summary,1.1333156635373598e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Simplified single-constant K–M,N/A,de76_mean,MM
+physical group summary,1.1333156635373598e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Simplified single-constant K–M,N/A,de76_median,MM
+physical group summary,9.1340268681960879e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Simplified single-constant K–M,N/A,de76_p95,MM
+physical group summary,0,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Simplified single-constant K–M,N/A,de76_lt5_percent,MM
+physical group summary,3.3240965535696887e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Simplified single-constant K–M,N/A,de00_mean,MM
+physical group summary,2.0230928043929453e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Simplified single-constant K–M,N/A,de00_median,MM
+physical group summary,1.5269563391484553e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Simplified single-constant K–M,N/A,de00_p95,MM
+physical group summary,0,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Simplified single-constant K–M,N/A,de00_lt5_percent,MM
+physical group summary,4.6867398850736208e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Simplified single-constant K–M,N/A,de76_mean,MN
+physical group summary,2.5400126446584181e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Simplified single-constant K–M,N/A,de76_median,MN
+physical group summary,4.0458303374180105e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Simplified single-constant K–M,N/A,de76_p95,MN
+physical group summary,2.1568524743997841e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Simplified single-constant K–M,N/A,de76_lt5_percent,MN
+physical group summary,8.7680973592796363e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Simplified single-constant K–M,N/A,de00_mean,MN
+physical group summary,1.2256862191861728e-13,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Simplified single-constant K–M,N/A,de00_median,MN
+physical group summary,1.6434853478131117e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Simplified single-constant K–M,N/A,de00_p95,MN
+physical group summary,3.1370461783808423e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Simplified single-constant K–M,N/A,de00_lt5_percent,MN
+physical group summary,1.9680257423715375e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Simplified single-constant K–M,N/A,de76_mean,NN
+physical group summary,3.6106229117649491e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Simplified single-constant K–M,N/A,de76_median,NN
+physical group summary,1.7035262089848402e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Simplified single-constant K–M,N/A,de76_p95,NN
+physical group summary,1.8520296407587011e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Simplified single-constant K–M,N/A,de76_lt5_percent,NN
+physical group summary,2.0980550630156358e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Simplified single-constant K–M,N/A,de00_mean,NN
+physical group summary,3.0734526035303134e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Simplified single-constant K–M,N/A,de00_median,NN
+physical group summary,2.4474644533256651e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Simplified single-constant K–M,N/A,de00_p95,NN
+physical group summary,2.5924151714207255e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Simplified single-constant K–M,N/A,de00_lt5_percent,NN
+physical summary mean,9.5994323601189535e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/overall_metrics.csv,Reflectance mean,N/A,de76_mean,N/A
+physical summary mean,3.3839597790574771e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/overall_metrics.csv,Reflectance mean,N/A,de76_median,N/A
+physical summary mean,2.3817392502678558e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/overall_metrics.csv,Reflectance mean,N/A,de76_p95,N/A
+physical summary mean,4.6268766595858324e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/overall_metrics.csv,Reflectance mean,N/A,de76_lt5_percent,N/A
+physical summary mean,9.368505970996921e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/overall_metrics.csv,Reflectance mean,N/A,de00_mean,N/A
+physical summary mean,4.4870773763250327e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/overall_metrics.csv,Reflectance mean,N/A,de00_median,N/A
+physical summary mean,1.6306955785694299e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/overall_metrics.csv,Reflectance mean,N/A,de00_p95,N/A
+physical summary mean,5.9721116940636421e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/overall_metrics.csv,Reflectance mean,N/A,de00_lt5_percent,N/A
+physical group summary,4.7293724492192268e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Reflectance mean,N/A,de76_mean,MM
+physical group summary,1.6996182239381596e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Reflectance mean,N/A,de76_median,MM
+physical group summary,2.886224592657527e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Reflectance mean,N/A,de76_p95,MM
+physical group summary,2.8574476118592429e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Reflectance mean,N/A,de76_lt5_percent,MM
+physical group summary,9.4306784603759297e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Reflectance mean,N/A,de00_mean,MM
+physical group summary,4.2794212617991434e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Reflectance mean,N/A,de00_median,MM
+physical group summary,3.4940939031002927e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Reflectance mean,N/A,de00_p95,MM
+physical group summary,1.4285461702456814e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Reflectance mean,N/A,de00_lt5_percent,MM
+physical group summary,1.1954881529163686e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Reflectance mean,N/A,de76_mean,MN
+physical group summary,6.2989613525132881e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Reflectance mean,N/A,de76_median,MN
+physical group summary,4.8093085069922381e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Reflectance mean,N/A,de76_p95,MN
+physical group summary,1.9602097722781764e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Reflectance mean,N/A,de76_lt5_percent,MN
+physical group summary,3.8745895380998263e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Reflectance mean,N/A,de00_mean,MN
+physical group summary,1.2756018463733199e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Reflectance mean,N/A,de00_median,MN
+physical group summary,3.2372327041230164e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Reflectance mean,N/A,de00_p95,MN
+physical group summary,4.7059245389391435e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Reflectance mean,N/A,de00_lt5_percent,MN
+physical group summary,2.6080471116074477e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Reflectance mean,N/A,de76_mean,NN
+physical group summary,8.0593309803589364e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Reflectance mean,N/A,de76_median,NN
+physical group summary,3.2994051935020252e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Reflectance mean,N/A,de76_p95,NN
+physical group summary,2.5934809855243657e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Reflectance mean,N/A,de76_lt5_percent,NN
+physical group summary,2.0433432723621081e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Reflectance mean,N/A,de00_mean,NN
+physical group summary,4.7215564791258657e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Reflectance mean,N/A,de00_median,NN
+physical group summary,4.7563730731781106e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Reflectance mean,N/A,de00_p95,NN
+physical group summary,1.1111112030448567e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,Reflectance mean,N/A,de00_lt5_percent,NN
+formal summary mean,2.5135449277513544e-13,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,CSP-Net,N/A,de76_mean,N/A
+reconciled summary mean,2.5135449277513544e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,CSP-Net,N/A,de76_mean,N/A
+formal summary sample SD,3.9648839766925903e-14,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,CSP-Net,N/A,de76_mean,N/A
+reconciled summary sample SD,3.9648839766925903e-14,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,CSP-Net,N/A,de76_mean,N/A
+formal summary mean,4.1104897263721796e-12,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,CSP-Net,N/A,de76_median,N/A
+reconciled summary mean,4.1104897263721796e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,CSP-Net,N/A,de76_median,N/A
+formal summary sample SD,2.4905077999903824e-13,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,CSP-Net,N/A,de76_median,N/A
+reconciled summary sample SD,2.4905077999903824e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,CSP-Net,N/A,de76_median,N/A
+formal summary mean,2.9565683234977769e-11,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,CSP-Net,N/A,de76_p95,N/A
+reconciled summary mean,2.9565683234977769e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,CSP-Net,N/A,de76_p95,N/A
+formal summary sample SD,1.1790568521519162e-13,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,CSP-Net,N/A,de76_p95,N/A
+reconciled summary sample SD,1.1790568521519162e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,CSP-Net,N/A,de76_p95,N/A
+formal summary mean,7.1054273576010019e-15,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,CSP-Net,N/A,de76_lt5_percent,N/A
+reconciled summary mean,7.1054273576010019e-15,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,CSP-Net,N/A,de76_lt5_percent,N/A
+formal summary sample SD,4.8925308249181398e-12,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,CSP-Net,N/A,de76_lt5_percent,N/A
+reconciled summary sample SD,4.8925308249181398e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,CSP-Net,N/A,de76_lt5_percent,N/A
+formal summary mean,2.3083757128006255e-12,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,CSP-Net,N/A,de00_mean,N/A
+reconciled summary mean,2.3083757128006255e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,CSP-Net,N/A,de00_mean,N/A
+formal summary sample SD,4.0027703374079238e-13,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,CSP-Net,N/A,de00_mean,N/A
+reconciled summary sample SD,4.0027703374079238e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,CSP-Net,N/A,de00_mean,N/A
+formal summary mean,1.3269385590319871e-12,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,CSP-Net,N/A,de00_median,N/A
+reconciled summary mean,1.3269385590319871e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,CSP-Net,N/A,de00_median,N/A
+formal summary sample SD,3.0714319976254956e-13,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,CSP-Net,N/A,de00_median,N/A
+reconciled summary sample SD,3.0714319976254956e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,CSP-Net,N/A,de00_median,N/A
+formal summary mean,9.1482377229112899e-13,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,CSP-Net,N/A,de00_p95,N/A
+reconciled summary mean,9.1482377229112899e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,CSP-Net,N/A,de00_p95,N/A
+formal summary sample SD,4.8272497110701806e-13,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,CSP-Net,N/A,de00_p95,N/A
+reconciled summary sample SD,4.8272497110701806e-13,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,CSP-Net,N/A,de00_p95,N/A
+formal summary mean,1.6413537196058314e-11,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,CSP-Net,N/A,de00_lt5_percent,N/A
+reconciled summary mean,1.6413537196058314e-11,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,CSP-Net,N/A,de00_lt5_percent,N/A
+formal summary sample SD,4.3638426205916403e-12,1.0000000000000001e-09,True,revision_round_20261116/baseline_comparison.csv,CSP-Net,N/A,de00_lt5_percent,N/A
+reconciled summary sample SD,4.3638426205916403e-12,1.0000000000000001e-09,True,reviewer02_reconciled_20261116/baseline_summary.csv,CSP-Net,N/A,de00_lt5_percent,N/A
+physical group summary,4.6727066660423588e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,CSP-Net,N/A,de76_mean,MM
+physical group summary,1.0631495683810499e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,CSP-Net,N/A,de76_median,MM
+physical group summary,2.9354296771089139e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,CSP-Net,N/A,de76_p95,MM
+physical group summary,0,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,CSP-Net,N/A,de76_lt5_percent,MM
+physical group summary,2.1382895454280515e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,CSP-Net,N/A,de00_mean,MM
+physical group summary,2.1764812174751569e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,CSP-Net,N/A,de00_median,MM
+physical group summary,3.2365221613872563e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,CSP-Net,N/A,de00_p95,MM
+physical group summary,4.2859937821049243e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,CSP-Net,N/A,de00_lt5_percent,MM
+physical group summary,4.9826809345177026e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,CSP-Net,N/A,de76_mean,MN
+physical group summary,2.3643309532417334e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,CSP-Net,N/A,de76_median,MN
+physical group summary,2.6625812665770354e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,CSP-Net,N/A,de76_p95,MN
+physical group summary,2.9416469260468148e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,CSP-Net,N/A,de76_lt5_percent,MN
+physical group summary,2.2097879082139116e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,CSP-Net,N/A,de00_mean,MN
+physical group summary,1.6657786261475849e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,CSP-Net,N/A,de00_median,MN
+physical group summary,5.1514348342607263e-13,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,CSP-Net,N/A,de00_p95,MN
+physical group summary,4.1168846109940205e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,CSP-Net,N/A,de00_lt5_percent,MN
+physical group summary,2.9425351044665149e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,CSP-Net,N/A,de76_mean,NN
+physical group summary,4.2970071945092059e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,CSP-Net,N/A,de76_median,NN
+physical group summary,2.7835511673401925e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,CSP-Net,N/A,de76_p95,NN
+physical group summary,2.2225776774575934e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,CSP-Net,N/A,de76_lt5_percent,NN
+physical group summary,2.886579864025407e-13,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,CSP-Net,N/A,de00_mean,NN
+physical group summary,4.723332835965266e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,CSP-Net,N/A,de00_median,NN
+physical group summary,4.0625280917083728e-12,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,CSP-Net,N/A,de00_p95,NN
+physical group summary,1.4807710613240488e-11,1.0000000000000001e-09,True,physical_baseline_km_20261116/summaries/group_metrics.csv,CSP-Net,N/A,de00_lt5_percent,NN
+user rounded reference,0.00042804812025121208,0.00050000000999999997,True,,CSP-Net,N/A,ΔE*ab,N/A
+user rounded reference,0.00033675721230785882,0.00050000000999999997,True,,CSP-Net,N/A,ΔE00,N/A
+user rounded reference,9.7117860526907407e-06,0.00050000000999999997,True,,Optical-only symmetric MLP,N/A,ΔE*ab,N/A
+user rounded reference,0.0004824031344963231,0.00050000000999999997,True,,Optical-only symmetric MLP,N/A,ΔE00,N/A
+user rounded reference,8.5554040302859846e-05,0.00050000000999999997,True,,Asymmetric-concatenation MLP,N/A,ΔE*ab,N/A
+user rounded reference,0.00014374105541214988,0.00050000000999999997,True,,Asymmetric-concatenation MLP,N/A,ΔE00,N/A
+user rounded reference,0.00021317257301234349,0.00050000000999999997,True,,CIELAB mean,N/A,ΔE*ab,N/A
+user rounded reference,0.00040400176735921889,0.00050000000999999997,True,,CIELAB mean,N/A,ΔE00,N/A
+user rounded reference,0.00036714095683265668,0.00050000000999999997,True,,Simplified single-constant K–M,N/A,ΔE*ab,N/A
+user rounded reference,0.00037570168389855496,0.00050000000999999997,True,,Simplified single-constant K–M,N/A,ΔE00,N/A
+user rounded reference,0.00015020920959685213,0.00050000000999999997,True,,Reflectance mean,N/A,ΔE*ab,N/A
+user rounded reference,0.00048634639063216412,0.00050000000999999997,True,,Reflectance mean,N/A,ΔE00,N/A

@@ -1,0 +1,61 @@
+{
+  "selection_seed": 20261116,
+  "training_and_partition_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "held_states": [
+    [
+      "C11-4",
+      "C12-2",
+      "C2-1",
+      "C3-2",
+      "C5-1",
+      "C9-3"
+    ],
+    [
+      "C1-3",
+      "C10-2",
+      "C11-1",
+      "C12-3",
+      "C6-1",
+      "C7-3"
+    ],
+    [
+      "C11-3",
+      "C12-1",
+      "C2-2",
+      "C3-4",
+      "C4-4",
+      "C8-4"
+    ],
+    [
+      "C1-4",
+      "C11-2",
+      "C12-4",
+      "C5-4",
+      "C6-2",
+      "C9-2"
+    ],
+    [
+      "C10-1",
+      "C11-4",
+      "C12-2",
+      "C2-4",
+      "C4-2",
+      "C7-2"
+    ]
+  ],
+  "val_fraction_of_pool": 0.17647058823529413,
+  "selection": "3 mineral, 1 dilution, 2 formulation states per run, distinct pigment classes; shuffled round-robin schedules fixed before training",
+  "controls": "five random combination splits with exactly matched train/val/test counts",
+  "test_overlap": "Runs overlap. SD describes repeated partitions and training seeds; no independent-run confidence interval.",
+  "input_sha256": {
+    "archived_training_table.csv": "004909459e078b3cd6f3b6d4fe70b5d5d1a565f14e3c1974a13a1b2f00de4bcb",
+    "rules_0.csv": "7ced00d701d969ff7424aa8b3cd352c0418715ff438516b92cb0e94cc9327201",
+    "rules_1.csv": "df943d6bf19a68adf9aa5be18b19c098208c680ee03ffe22e2fc8cbdb7c6e679"
+  }
+}

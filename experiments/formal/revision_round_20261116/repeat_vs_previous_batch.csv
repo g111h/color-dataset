@@ -1,0 +1,16 @@
+variant,seed,max_abs_lab_difference,mean_de76_difference
+cspnet,0,0.0,0.0
+optical_only_symmetric_mlp,0,0.0,0.0
+non_symmetric_concat_mlp,0,0.0,0.0
+cspnet,1,0.0,0.0
+optical_only_symmetric_mlp,1,0.0,0.0
+non_symmetric_concat_mlp,1,0.0,0.0
+cspnet,2,0.0,0.0
+optical_only_symmetric_mlp,2,0.0,0.0
+non_symmetric_concat_mlp,2,0.0,0.0
+cspnet,3,0.0,0.0
+optical_only_symmetric_mlp,3,0.0,0.0
+non_symmetric_concat_mlp,3,0.0,0.0
+cspnet,42,0.0,0.0
+optical_only_symmetric_mlp,42,0.0,0.0
+non_symmetric_concat_mlp,42,0.0,0.0

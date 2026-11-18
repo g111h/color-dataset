@@ -1,0 +1,19 @@
+test_energy_balance (__main__.TestForwardModels) ... ok
+test_grid_mismatch (__main__.TestForwardModels) ... ok
+test_illegal_parameters (__main__.TestForwardModels) ... ok
+test_infinite_thickness_limit (__main__.TestForwardModels) ... ok
+test_layer_order_and_both_adapters (__main__.TestForwardModels) ... ok
+test_nonuniform_and_full_visible_grid (__main__.TestForwardModels) ... ok
+test_nonzero_substrate_matters (__main__.TestForwardModels) ... ok
+test_pure_absorption_and_scattering_limits (__main__.TestForwardModels) ... ok
+test_reference_against_independent_transfer_matrix (__main__.TestForwardModels) ... ok
+test_repeated_layer_adds_optical_thickness (__main__.TestForwardModels) ... ok
+test_scale_nonidentifiability (__main__.TestForwardModels) ... ok
+test_upstream_mixing (__main__.TestForwardModels) ... ok
+test_upstream_normal_regime (__main__.TestForwardModels) ... ok
+test_zero_thickness (__main__.TestForwardModels) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.907s
+
+OK

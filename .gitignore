@@ -17,6 +17,14 @@ venv/
 .env
 .DS_Store
 
+# Migrated local reproduction copies, environments and regenerable caches.
+/archive/
+**/cache/
+**/.venv/
+**/external/
+/reports/recomputed_*/
+/experiments/new_runs/
+
 data_origin/
 data_analysis/
 data_design/

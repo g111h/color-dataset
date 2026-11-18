@@ -1,0 +1,23 @@
+{
+  "state_isolation": true,
+  "pair_disjoint": true,
+  "symmetric_duplicates": 0,
+  "train_n": 576,
+  "val_n": 123,
+  "test_n": 197,
+  "train_states": 42,
+  "test_states": 48,
+  "test_states_seen_in_train": 42,
+  "target_scaler_train_only": true,
+  "input_scaler_train_states_only": true,
+  "fresh_initialization": true,
+  "held_states": [
+    "C10-1",
+    "C11-4",
+    "C12-2",
+    "C2-4",
+    "C4-2",
+    "C7-2"
+  ],
+  "seed": 105
+}

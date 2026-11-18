@@ -1,0 +1,528 @@
+[
+  {
+    "file": "color-dataset_reproduce_520_from_dd43bb7.tar",
+    "before_sha256": "92ffc1a3c7774d7f1b6a19b401600ebe22fa4f701697eb2f1be167c21aa99c27",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 5,
+    "after_sha256": "d48bd6aaff1661c53ab9edd284597da5348387b7a49648b2c30435b75595d2d5"
+  },
+  {
+    "file": "color-dataset/outputs/aaa_ablation_drop_dilution_step5/best.pt",
+    "before_sha256": "2f2b612faa16aab1f2b1ca6b007c49f0863e0ebf6d4b40a8397e34b8bdda82e4",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 5,
+    "after_sha256": "117c326404e501b66b338dfbc5d361922257ed296d9eff62f25e90c14341d51f"
+  },
+  {
+    "file": "color-dataset/outputs/aaa_ablation_drop_mesh_step5/best.pt",
+    "before_sha256": "76475fb0835aaed15b30ca2dc4fb297a84410a274ccc53d52f7e5b410e296374",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 5,
+    "after_sha256": "fac05bd0e6bc3fb0d678292640c11646ba48ad7cec5a1736ae283f88b6532873"
+  },
+  {
+    "file": "color-dataset/outputs/aaa_ablation_drop_pigment_property_step5/best.pt",
+    "before_sha256": "9047572c356fa2fe5710ffbbbeb3f99311d41ffe2e1e4720578ce55fabcc00ae",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 5,
+    "after_sha256": "46631878562ac9b7991c964ba5376e1705b8f617f8f54ea5fba05f65547a11a7"
+  },
+  {
+    "file": "color-dataset/outputs/aaa_final/best.pt",
+    "before_sha256": "fc6010308e30f58b1539a5ba16d2740b773228350c2bbbdee873934c611475a3",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 5,
+    "after_sha256": "c34e54ba6169dfd0583436a9b9c27da510d8a51f7f40f3578de2a2ad15234494"
+  },
+  {
+    "file": "color-dataset/outputs/aaa_formula_encoding/best.pt",
+    "before_sha256": "5fe27064de8c8d7be8c52f28aeb64ee66879633f689777ca65d013600013e559",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 7,
+    "after_sha256": "fd86401a8f73d282d8e51ebbba3102976437ad62d4ea2515fea12b92217c515b"
+  },
+  {
+    "file": "color-dataset/outputs/aaa_test/best.pt",
+    "before_sha256": "a7f7c2b733be9a7ae2e1e9b3d939b1e662b2d6388a25e37e20ca275e94cfffce",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 5,
+    "after_sha256": "6b5df55754659cfed5f64fc2e7737ed1b6dce39b5a288bd0662719bc1b50b038"
+  },
+  {
+    "file": "color-dataset/reviewer_analysis/baseline_repro_ciede2000/baseline_seed42_20261108_212808_9af74b/inputs/formal_cspnet_reference.pt",
+    "before_sha256": "fc6010308e30f58b1539a5ba16d2740b773228350c2bbbdee873934c611475a3",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 5,
+    "after_sha256": "c34e54ba6169dfd0583436a9b9c27da510d8a51f7f40f3578de2a2ad15234494"
+  },
+  {
+    "file": "color-dataset/reviewer_analysis/cuda_seed42_controlled_audit/seed42_env_20261110_211306/original_environment_replay_bundle.zip",
+    "before_sha256": "c0524d558dc631fbc430079959f48fc8cc89819559a8dd56253a83b6ee826103",
+    "reasons": [
+      "normalize pigment name",
+      "refresh active source hash references"
+    ],
+    "replacements": 5,
+    "after_sha256": "58b71a25ba4ec0ee07f9c360b0be0188164645e09ef2f01204518bfb4dcb03c8"
+  },
+  {
+    "file": "color-dataset/reviewer_analysis/cuda_seed42_controlled_audit/seed42_env_20261110_211306/inputs/formal_cspnet_reference.pt",
+    "before_sha256": "fc6010308e30f58b1539a5ba16d2740b773228350c2bbbdee873934c611475a3",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 5,
+    "after_sha256": "c34e54ba6169dfd0583436a9b9c27da510d8a51f7f40f3578de2a2ad15234494"
+  },
+  {
+    "file": "color-dataset/reviewer_analysis/multiseed_fixedsplit/fixedsplit42_5seeds_20261110_204705_0754a0/inputs/formal_cspnet_reference.pt",
+    "before_sha256": "fc6010308e30f58b1539a5ba16d2740b773228350c2bbbdee873934c611475a3",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 5,
+    "after_sha256": "c34e54ba6169dfd0583436a9b9c27da510d8a51f7f40f3578de2a2ad15234494"
+  },
+  {
+    "file": "color-dataset/reviewer_analysis/multiseed_fixedsplit/fixedsplit42_5seeds_20261110_204754_52727d/inputs/formal_cspnet_reference.pt",
+    "before_sha256": "fc6010308e30f58b1539a5ba16d2740b773228350c2bbbdee873934c611475a3",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 5,
+    "after_sha256": "c34e54ba6169dfd0583436a9b9c27da510d8a51f7f40f3578de2a2ad15234494"
+  },
+  {
+    "file": "color-dataset/reviewer_analysis/multiseed_fixedsplit/fixedsplit42_5seeds_20261110_204832_bc5039/inputs/formal_cspnet_reference.pt",
+    "before_sha256": "fc6010308e30f58b1539a5ba16d2740b773228350c2bbbdee873934c611475a3",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 5,
+    "after_sha256": "c34e54ba6169dfd0583436a9b9c27da510d8a51f7f40f3578de2a2ad15234494"
+  },
+  {
+    "file": "color-dataset_reproduce_520_currentcode_olddata/outputs/aaa_ablation_drop_dilution_step5/best.pt",
+    "before_sha256": "2f2b612faa16aab1f2b1ca6b007c49f0863e0ebf6d4b40a8397e34b8bdda82e4",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 5,
+    "after_sha256": "117c326404e501b66b338dfbc5d361922257ed296d9eff62f25e90c14341d51f"
+  },
+  {
+    "file": "color-dataset_reproduce_520_currentcode_olddata/outputs/aaa_ablation_drop_mesh_step5/best.pt",
+    "before_sha256": "76475fb0835aaed15b30ca2dc4fb297a84410a274ccc53d52f7e5b410e296374",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 5,
+    "after_sha256": "fac05bd0e6bc3fb0d678292640c11646ba48ad7cec5a1736ae283f88b6532873"
+  },
+  {
+    "file": "color-dataset_reproduce_520_currentcode_olddata/outputs/aaa_ablation_drop_pigment_property_step5/best.pt",
+    "before_sha256": "9047572c356fa2fe5710ffbbbeb3f99311d41ffe2e1e4720578ce55fabcc00ae",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 5,
+    "after_sha256": "46631878562ac9b7991c964ba5376e1705b8f617f8f54ea5fba05f65547a11a7"
+  },
+  {
+    "file": "color-dataset_reproduce_520_currentcode_olddata/outputs/aaa_final/best.pt",
+    "before_sha256": "fc6010308e30f58b1539a5ba16d2740b773228350c2bbbdee873934c611475a3",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 5,
+    "after_sha256": "c34e54ba6169dfd0583436a9b9c27da510d8a51f7f40f3578de2a2ad15234494"
+  },
+  {
+    "file": "color-dataset_reproduce_520_currentcode_olddata/outputs/aaa_formula_encoding/best.pt",
+    "before_sha256": "5fe27064de8c8d7be8c52f28aeb64ee66879633f689777ca65d013600013e559",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 7,
+    "after_sha256": "fd86401a8f73d282d8e51ebbba3102976437ad62d4ea2515fea12b92217c515b"
+  },
+  {
+    "file": "color-dataset_reproduce_520_currentcode_olddata/outputs/aaa_test/best.pt",
+    "before_sha256": "a7f7c2b733be9a7ae2e1e9b3d939b1e662b2d6388a25e37e20ca275e94cfffce",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 5,
+    "after_sha256": "6b5df55754659cfed5f64fc2e7737ed1b6dce39b5a288bd0662719bc1b50b038"
+  },
+  {
+    "file": "color-dataset_reproduce_520_from_dd43bb7/data/娴嬭瘯缁勭紪鍙_csv",
+    "before_sha256": "9c2ed019e62a97e51e3d90feb265100e865a6325fab600b07b53e8804d64be11",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 1,
+    "after_sha256": "df943d6bf19a68adf9aa5be18b19c098208c680ee03ffe22e2fc8cbdb7c6e679"
+  },
+  {
+    "file": "color-dataset_reproduce_520_from_dd43bb7/data/缂栧彿瑙勫垯.csv",
+    "before_sha256": "dd3a0c8f1bec25e585d580f215cdbc035980a345664f1afd1faf12ecaa427945",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 4,
+    "after_sha256": "7ced00d701d969ff7424aa8b3cd352c0418715ff438516b92cb0e94cc9327201"
+  },
+  {
+    "file": "color-dataset_reproduce_520_gitclone/outputs/aaa_ablation_drop_dilution_step5/best.pt",
+    "before_sha256": "2f2b612faa16aab1f2b1ca6b007c49f0863e0ebf6d4b40a8397e34b8bdda82e4",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 5,
+    "after_sha256": "117c326404e501b66b338dfbc5d361922257ed296d9eff62f25e90c14341d51f"
+  },
+  {
+    "file": "color-dataset_reproduce_520_gitclone/outputs/aaa_ablation_drop_mesh_step5/best.pt",
+    "before_sha256": "76475fb0835aaed15b30ca2dc4fb297a84410a274ccc53d52f7e5b410e296374",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 5,
+    "after_sha256": "fac05bd0e6bc3fb0d678292640c11646ba48ad7cec5a1736ae283f88b6532873"
+  },
+  {
+    "file": "color-dataset_reproduce_520_gitclone/outputs/aaa_ablation_drop_pigment_property_step5/best.pt",
+    "before_sha256": "9047572c356fa2fe5710ffbbbeb3f99311d41ffe2e1e4720578ce55fabcc00ae",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 5,
+    "after_sha256": "46631878562ac9b7991c964ba5376e1705b8f617f8f54ea5fba05f65547a11a7"
+  },
+  {
+    "file": "color-dataset_reproduce_520_gitclone/outputs/aaa_final/best.pt",
+    "before_sha256": "fc6010308e30f58b1539a5ba16d2740b773228350c2bbbdee873934c611475a3",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 5,
+    "after_sha256": "c34e54ba6169dfd0583436a9b9c27da510d8a51f7f40f3578de2a2ad15234494"
+  },
+  {
+    "file": "color-dataset_reproduce_520_gitclone/outputs/aaa_formula_encoding/best.pt",
+    "before_sha256": "5fe27064de8c8d7be8c52f28aeb64ee66879633f689777ca65d013600013e559",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 7,
+    "after_sha256": "fd86401a8f73d282d8e51ebbba3102976437ad62d4ea2515fea12b92217c515b"
+  },
+  {
+    "file": "color-dataset_reproduce_520_gitclone/outputs/aaa_test/best.pt",
+    "before_sha256": "a7f7c2b733be9a7ae2e1e9b3d939b1e662b2d6388a25e37e20ca275e94cfffce",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 5,
+    "after_sha256": "6b5df55754659cfed5f64fc2e7737ed1b6dce39b5a288bd0662719bc1b50b038"
+  },
+  {
+    "file": "revision_round_20261116/comparison/inputs/formal_cspnet_reference.pt",
+    "before_sha256": "fc6010308e30f58b1539a5ba16d2740b773228350c2bbbdee873934c611475a3",
+    "reasons": [
+      "normalize pigment name"
+    ],
+    "replacements": 5,
+    "after_sha256": "c34e54ba6169dfd0583436a9b9c27da510d8a51f7f40f3578de2a2ad15234494"
+  },
+  {
+    "file": "version_difference_audit_20261117/audit_versions.py",
+    "before_sha256": "5d4410c852e5f204a570406821de88cbb37f02fc986b8dcfbd44428f75f8cf32",
+    "reasons": [
+      "normalize pigment name",
+      "resolved naming consistency note"
+    ],
+    "replacements": 1,
+    "after_sha256": "749dd00278f71844a952c2c61c1d394ae6f8d7dafcd7b48b8da17eaa6a1ac8e9"
+  },
+  {
+    "file": "version_difference_audit_20261117/REPORT.md",
+    "before_sha256": "e5d53653e388d489a1ae6af45ab1f2fe0ede251cb6b529e61c0ca5621a60b1a7",
+    "reasons": [
+      "normalize pigment name",
+      "resolved naming consistency note"
+    ],
+    "replacements": 1,
+    "after_sha256": "920c8f9c20999907fdd39476024c2bd1236aa123ae56dd02c3bd2e8cb398d536"
+  },
+  {
+    "file": "version_difference_audit_20261117/audit/metadata_text_differences.csv",
+    "before_sha256": "9ac78e665d9b56893d25d0e44c00d37c683e42231c2b92c23093a7cc6f69d072",
+    "reasons": [
+      "normalize pigment name",
+      "clear resolved metadata difference rows"
+    ],
+    "replacements": 20,
+    "after_sha256": "feca57fac15af957a2c667e4e1c782cba9008f05d1fb2e6f3893217ac71b7ef8"
+  },
+  {
+    "file": "color-dataset/reviewer_analysis/baseline_repro_ciede2000/baseline_seed42_20261108_212808_9af74b/existing_weight_inventory.json",
+    "before_sha256": "7a52d0fbcf9c84ba8d51f533c63797a96c87fd2951fb9710c390b18728e52757",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "adf629f21b0a46bcb96d97b625accd3b6a5146f1b80da61ea215f752ddd0f2d3"
+  },
+  {
+    "file": "color-dataset/reviewer_analysis/checkpoint_comparison_20261116/comparison.json",
+    "before_sha256": "b15d08cfe9d2c80189f30dfe0338f7be7a8b259cdcafea8e5bcb9328dde1e589",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "cca4c9e1a7e8dd99fb96229e62a93c0f202d3009b50bef0927219491d25a6bb0"
+  },
+  {
+    "file": "color-dataset/reviewer_analysis/color_difference_comparison/original_files_sha256.json",
+    "before_sha256": "27a429232402cee394a1a06331bae3c72ed6b02f41c089c99ad62a61856cb046",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "b441dc3b54ae3bd311576ae196f78a05996698789c1c0fef86ab8ea8b9461f79"
+  },
+  {
+    "file": "color-dataset/reviewer_analysis/cuda_seed42_controlled_audit/summarize_audit.py",
+    "before_sha256": "243a628df2f26c6d7c6c808b9e6b62dde28e70545cb3dd550b6aa69f83debab8",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "cd24f4b1bd7a4231acbccfd6269e91eb8793c407a03c7d2e894e3de3fc8996ed"
+  },
+  {
+    "file": "color-dataset/reviewer_analysis/cuda_seed42_controlled_audit/seed42_env_20261110_211306/DELIVERY_MANIFEST.json",
+    "before_sha256": "2d87ed5c59f76032615cb72d63f9cb873465bb92c737435e4c46ac0a4de84b0e",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "694eb06f012e452140f345cb08befdd1333a08fc9b28f548698c87409c5637a7"
+  },
+  {
+    "file": "color-dataset/reviewer_analysis/cuda_seed42_controlled_audit/seed42_env_20261110_211306/frozen_formal_checkpoint_comparison.csv",
+    "before_sha256": "3625c4883f83b136d7b273ff57added6152093c20caca6b01c31a334b02b00a0",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "d7eba462eb4faf5f9ce991180b7e911717eabdcf515ea5c0a329a5fcd60d8f8d"
+  },
+  {
+    "file": "color-dataset/reviewer_analysis/cuda_seed42_controlled_audit/seed42_env_20261110_211306/input_source_hashes.json",
+    "before_sha256": "de53f37440e4bf2dca88fa5e617dd0fa1b65f7df023fa2d91ab832244700fdfb",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "292a74fd31b3ca8ca665b86d24ef796cfe51817f442d32cb437358f4122ac9e1"
+  },
+  {
+    "file": "color-dataset/reviewer_analysis/cuda_seed42_controlled_audit/seed42_env_20261110_211306/REPORT.md",
+    "before_sha256": "3cd092fe568de4a5745c2c5b88c781b1186435a37a818c781a91b8c63c68afd3",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "c1bc481724456ac5bbbde249cabac040c859ef9f3ce4790c402f488d9318b342"
+  },
+  {
+    "file": "color-dataset/reviewer_analysis/cuda_seed42_controlled_audit/seed42_env_20261110_211306/summarize_audit.py",
+    "before_sha256": "243a628df2f26c6d7c6c808b9e6b62dde28e70545cb3dd550b6aa69f83debab8",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "cd24f4b1bd7a4231acbccfd6269e91eb8793c407a03c7d2e894e3de3fc8996ed"
+  },
+  {
+    "file": "color-dataset/reviewer_analysis/cuda_seed42_controlled_audit/seed42_env_20261110_211306/runs/cpu_torch213_repeat/frozen_formal_evaluation.json",
+    "before_sha256": "085c3ef763d4ca0678169efe48df0616879150871c9a69c33f67e76cc473e85e",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "5fc572e83732cb6e970c8b988cbdcd4999399e16d263db2eb8d8548972f519d0"
+  },
+  {
+    "file": "color-dataset/reviewer_analysis/cuda_seed42_controlled_audit/seed42_env_20261110_211306/runs/cpu_torch291_control/frozen_formal_evaluation.json",
+    "before_sha256": "a73e75953be6f613a3e94baf29b9dc8a50147850fa6dd89682b0b46172c3d739",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "aeef5562af6a01e7aa87f9e05f44df71921a84a6ed506a45452dd6d966b0063a"
+  },
+  {
+    "file": "color-dataset/reviewer_analysis/cuda_seed42_controlled_audit/seed42_env_20261110_211306/runs/frozen_recheck_20261116/frozen_formal_evaluation.json",
+    "before_sha256": "a73e75953be6f613a3e94baf29b9dc8a50147850fa6dd89682b0b46172c3d739",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "aeef5562af6a01e7aa87f9e05f44df71921a84a6ed506a45452dd6d966b0063a"
+  },
+  {
+    "file": "color-dataset/reviewer_analysis/multiseed_fixedsplit/fixedsplit42_5seeds_20261110_204705_0754a0/audit_evidence.json",
+    "before_sha256": "57a5aa50a132f85c603853ab6407999fe974d42179a2f7915f747f269cf3126e",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "3584e2a392e0adc46e86b43655d474c78348da302a724eecce977cdbd5fd3d6f"
+  },
+  {
+    "file": "color-dataset/reviewer_analysis/multiseed_fixedsplit/fixedsplit42_5seeds_20261110_204754_52727d/audit_evidence.json",
+    "before_sha256": "57a5aa50a132f85c603853ab6407999fe974d42179a2f7915f747f269cf3126e",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "3584e2a392e0adc46e86b43655d474c78348da302a724eecce977cdbd5fd3d6f"
+  },
+  {
+    "file": "color-dataset/reviewer_analysis/multiseed_fixedsplit/fixedsplit42_5seeds_20261110_204754_52727d/protocol.json",
+    "before_sha256": "f263fe1a23d2db5403047766e6701079278776c6523d5dffeaecdd8b7fef466d",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "47bbca9499cdf44902752264fe0a22853c6004d4a4d55e1a783da38636769513"
+  },
+  {
+    "file": "color-dataset/reviewer_analysis/multiseed_fixedsplit/fixedsplit42_5seeds_20261110_204832_bc5039/audit_evidence.json",
+    "before_sha256": "57a5aa50a132f85c603853ab6407999fe974d42179a2f7915f747f269cf3126e",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "3584e2a392e0adc46e86b43655d474c78348da302a724eecce977cdbd5fd3d6f"
+  },
+  {
+    "file": "color-dataset/reviewer_analysis/multiseed_fixedsplit/fixedsplit42_5seeds_20261110_204832_bc5039/protocol.json",
+    "before_sha256": "443cca76e272db27786047e2887bf556241012b6bfd98e230b50a390acb7f29c",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "298ff55fe248c347b424bfb4490cc65f8d24833fe521ed0c2a9d0369f17640af"
+  },
+  {
+    "file": "revision_round_20261116/comparison/audit_evidence.json",
+    "before_sha256": "57a5aa50a132f85c603853ab6407999fe974d42179a2f7915f747f269cf3126e",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "3584e2a392e0adc46e86b43655d474c78348da302a724eecce977cdbd5fd3d6f"
+  },
+  {
+    "file": "revision_round_20261116/comparison/protocol.json",
+    "before_sha256": "34c9bbf9ccfc56c33afc3605c770facaeb6c577376562a6d6f902d5087ef323e",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "72a7c97a2850180ddd89d6b6694260ae13d34d632930aad335452fdf5ef06d2e"
+  },
+  {
+    "file": "state_holdout_20261116/integrity_after.json",
+    "before_sha256": "8ec25b126e4bbd1e799b388482d866629511a57dddc2b8fad38b361ac8a9db47",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "def4d7616cec66a21d5d652bb1af1850394aa1a3b5d56b7eb912d897da15da0a"
+  },
+  {
+    "file": "version_difference_audit_20261117/old_checkpoint_reevaluation.csv",
+    "before_sha256": "059e2fb0cd46aa8bbb7c91ad6e5370641c2297d1829f17ede4673073716b2786",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "a17687fe4671f56d26b71ee12b1f8f5e310f434d243a179ccbea1c31b4d16e6e"
+  },
+  {
+    "file": "version_difference_audit_20261117/audit/source_manifest.csv",
+    "before_sha256": "90ce9c69a19a19aa3c90cb31ef7e61ea4a0542b3d87ea4972ac5f702564501c2",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "d9e6a04639cc004ab0fc9e84d16df1520937ba377c7c67a63cb73a49ad0430f0"
+  },
+  {
+    "file": "ablation_reproducible_20261116/audit/source_manifest.csv",
+    "before_sha256": "e1f41619f95030266198e0f82955d0b00a65f3a14e337d7525b533a7d3479141",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "a17bd69c06b16b2eb10175187e53f78b64b99b1c3d3ccc8a61a21eea56a49291"
+  },
+  {
+    "file": "baseline_expanded_20261116/audit/source_manifest.csv",
+    "before_sha256": "a6afe217cc229778ea44112701d14e18a8de15eeeaad78175ff4fb3cb2489eed",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "284ad7c5989c9aed07a5812db0c493647f173ab46375411bc3f29c3660748d83"
+  },
+  {
+    "file": "color-dataset/data_analysis/cspnet_baseline_test_performance_provenance.json",
+    "before_sha256": "a87649b961db095b92856d58729af73af5b44921dd246802b89a1f319f984428",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "f45d0f4cfb27b64fd2e61f6723c1cbcfdd2703f3cb19b2b7cf375a80b52ab634"
+  },
+  {
+    "file": "color-dataset/reviewer_analysis/multiseed_fixedsplit/fixedsplit42_5seeds_20261110_204832_bc5039/DELIVERY_MANIFEST.json",
+    "before_sha256": "cb79120d4f1bc9d03f308a979fb2bdc34aeedb46bd30729c93043e451bad558d",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "1ddc1f92fadfb0515886292b110358ca72a156532282188a73561ef02548857e"
+  },
+  {
+    "file": "color-dataset/reviewer_analysis/multiseed_fixedsplit/fixedsplit42_5seeds_20261110_204832_bc5039/writing_assistant_bundle.zip",
+    "before_sha256": "786f2a575a1f93bddca8d6a582330c32de9c4d8921bda3f0d87a4b8e4a50d368",
+    "reasons": [
+      "refresh active source hash references"
+    ],
+    "replacements": 0,
+    "after_sha256": "6b2d9f52f71a5e6a90a4a20668382f70ebbae2df6f644a4d3da0fb805cb92b8a"
+  }
+]

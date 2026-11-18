@@ -1,0 +1,30 @@
+{
+  "n_combinations": 896,
+  "n_single_states": 48,
+  "raw_grid_nm": [
+    200,
+    800,
+    1
+  ],
+  "conversion_grid_nm": [
+    360,
+    780,
+    1
+  ],
+  "reflectance_min": 0.029403553552555486,
+  "reflectance_max": 0.9640043862737799,
+  "invalid_values_conversion_grid": 0,
+  "out_of_range_readings_full_200_800_grid": 2306,
+  "unperturbed_label_mean_de76_difference": 3.9249478947403957e-11,
+  "unperturbed_label_max_de76_difference": 8.15351028517223e-11,
+  "batch_basis_max_abs_lab_difference": 2.7755575615628914e-13,
+  "group_counts": {
+    "MM": 406,
+    "MN": 280,
+    "NN": 210
+  },
+  "colour_warnings": [
+    "Aligning \"D65\" illuminant shape to \"(360.0, 780.0, 1.0)\".",
+    "Aligning \"D65\" illuminant shape to \"CIE 1931 2 Degree Standard Observer\" colour matching functions shape."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "row": {
+    "run_id": "without_pigment_property",
+    "model": "cspnet",
+    "model_display": "CSP-Net",
+    "training_seed": 42,
+    "split_seed": 42,
+    "test_count": 134,
+    "data_sha256": "004909459e078b3cd6f3b6d4fe70b5d5d1a565f14e3c1974a13a1b2f00de4bcb",
+    "best_epoch": 92,
+    "trained_epochs": 172,
+    "best_val_de76_original_precision": 5.695516109466553,
+    "parameters": 128003,
+    "seconds": 48.860000000015134,
+    "checkpoint": "runs/cspnet/seed_42/best.pt",
+    "checkpoint_sha256": "15b12076af4d72e1ab02dbd4365439e80b6cfd55de7b02517e468b1b6fc3a96a",
+    "initial_rng_file_sha256": "6331364c3a5fd90448861c167617f54164ee6b18009e6613b9eb028e6e704913",
+    "checkpoint_reload_exact": true,
+    "selection_replay_verified": true,
+    "mae_Lab": 2.8645668204558725,
+    "de76_mean": 5.750069365438457,
+    "de76_median": 4.932019364602622,
+    "de76_p95": 11.926405710671755,
+    "de76_lt5_percent": 52.23880597014925,
+    "de00_mean": 4.148913125256591,
+    "de00_median": 3.4835596643073314,
+    "de00_p95": 9.176459027294001,
+    "de00_lt5_percent": 71.64179104477611
+  },
+  "validation_metrics_float64_raw_lab": {
+    "mae_Lab": 2.9410401590316746,
+    "de76_mean": 5.695515577874509,
+    "de76_median": 4.926242106241424,
+    "de76_p95": 12.903441660966623,
+    "de76_lt5_percent": 50.74626865671642,
+    "de00_mean": 4.062353740948437,
+    "de00_median": 3.298229591569725,
+    "de00_p95": 9.028158114535756,
+    "de00_lt5_percent": 72.38805970149254
+  }
+}

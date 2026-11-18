@@ -1,0 +1,5 @@
+numpy==2.2.6
+pandas==2.3.3
+scipy
+colour-science==0.4.6
+# Optional: install a PyTorch build suitable for your platform to use --verify-inference.

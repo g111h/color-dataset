@@ -1,0 +1,16 @@
+test_d65_white_and_black (__main__.TestSimplifiedKM) ... E:\桌面\python\color-dataset\.venv\lib\site-packages\colour\utilities\verbose.py:322: ColourRuntimeWarning: Aligning "D65" illuminant shape to "CIE 1931 2 Degree Standard Observer" colour matching functions shape.
+  warn(*args, **kwargs)  # noqa: B028
+E:\桌面\python\color-dataset\.venv\lib\site-packages\colour\utilities\verbose.py:322: ColourRuntimeWarning: Aligning "D65" illuminant shape to "(360.0, 780.0, 1.0)".
+  warn(*args, **kwargs)  # noqa: B028
+ok
+test_forward_inverse (__main__.TestSimplifiedKM) ... ok
+test_invalid_data_rejected (__main__.TestSimplifiedKM) ... ok
+test_self_pair (__main__.TestSimplifiedKM) ... ok
+test_symmetry (__main__.TestSimplifiedKM) ... ok
+test_valid_range_and_finiteness (__main__.TestSimplifiedKM) ... ok
+test_zero_floor_is_explicit (__main__.TestSimplifiedKM) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.011s
+
+OK

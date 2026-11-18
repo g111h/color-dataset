@@ -1,0 +1,10 @@
+{
+  "python": "3.10.9",
+  "torch": "2.13.0+cpu",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "colour": "0.4.6",
+  "threads": 6,
+  "interop_threads": 6,
+  "device": "cpu"
+}

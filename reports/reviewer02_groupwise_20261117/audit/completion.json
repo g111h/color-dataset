@@ -1,0 +1,21 @@
+{
+  "original_test_ids_preserved": true,
+  "groups_partition_test_set": true,
+  "weighted_mean_verified": true,
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 20261117,
+  "checkpoint_and_scalers_verified": true,
+  "manuscript_rounding_checks_passed": true,
+  "retained_counts": {
+    "MM": 406,
+    "MN": 280,
+    "NN": 210
+  },
+  "test_counts": {
+    "MM": 56,
+    "MN": 51,
+    "NN": 27
+  },
+  "training_calls": 0,
+  "source_files_unchanged": true
+}

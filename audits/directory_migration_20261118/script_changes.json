@@ -1,0 +1,97 @@
+[
+  {
+    "path": "experiments/formal/revision_round_20261116/run.py",
+    "before": "b60f4d93cbf51c836af58b0eb6446c7ed194e466bcd066fe759cb7759afe1aae",
+    "after": "79c6a58ec71a13797fc49527a8ccaba6b7c3a4ace02521352220d423eceb090c"
+  },
+  {
+    "path": "experiments/formal/revision_round_20261116/summarize.py",
+    "before": "b235b17317fbd68b17b542456b109647daddf669398f7b836ca00ddc7b37d2f6",
+    "after": "9dfbdbd7bb1b715e4c8694b3ad7490a8b08a25a0b96d07fb542bd093d7320d2e"
+  },
+  {
+    "path": "experiments/formal/revision_round_20261116/comparison/run_multiseed_driver.py",
+    "before": "2cdf50e6ea9940994fa4e1cd54ae86feaed0200dc0faa253a98f8903939cda84",
+    "after": "3df2d4667a746da4507e86186e272e036f207c9d3b8e2a4e60a4d4ff4000a3db"
+  },
+  {
+    "path": "experiments/holdout/state_holdout_20261116/run.py",
+    "before": "442aeed9e977cc23c785f8570d49ea5bf2f63948138d3447a99e72e4e672a382",
+    "after": "fbf49a6e20293e51b2958ec4c4b839d24867c7f92ee2fb6d9967b277642ef486"
+  },
+  {
+    "path": "experiments/physical/physical_baseline_km_20261116/run.py",
+    "before": "bc4f83298ecc01727863a88699c3a6b40cff83bd9e818f22ed187a77d6030da0",
+    "after": "d70cf5d8c8522bf823d2307f332db8bb89ecbc208307f030c5b9614ebc431f08"
+  },
+  {
+    "path": "experiments/physical/physical_baseline_km_20261116/src/km_baseline.py",
+    "before": "401982291b9b86f0fc564b839bc8581a52eae971bb2d49a6049db728934fd42e",
+    "after": "d0dfeeacf5b2a4fae7e90fa1dd86f3bcbe1fe6b5fc248b7e890dc824323e1538"
+  },
+  {
+    "path": "experiments/physical/physical_layer_km_20261116/audit_csp.py",
+    "before": "2c4ee8d725f920ba17a1c3e1dc142a0e0edf15d7466b731b801cd65241d17231",
+    "after": "bd454f56b232ad55e18f1d7021067776873ab60160e12ea7ebd7016dc74e9c37"
+  },
+  {
+    "path": "experiments/physical/physical_layer_km_20261116/build_reports.py",
+    "before": "91bf149ca3ef7d1d01e30e96c699a17b095f3daf00cc5ec47bae5053aa777cc4",
+    "after": "10c4dc717d8181db337f0251f9ccc8952e0935c12124b8dc142f18df066670db"
+  },
+  {
+    "path": "experiments/physical/physical_layer_km_20261116/protect.py",
+    "before": "164f0502cb1992cdd2645b66d6d20ddfed0bb3798f6450f1f7b4b157ada66d6f",
+    "after": "cf8fac971cfc3125630579e1de3eb8a102477cdb88e493182b9a619294d628e0"
+  },
+  {
+    "path": "experiments/sensitivity/spectral_perturbation_20261117/protect.py",
+    "before": "fde46110332b417bf8d134d34d01c93d0efeeace61a7c17fe97b2636bff2e743",
+    "after": "782c621e584e3b40822d8e30ee435534748212cbd5fae579e5a50d7c71d7cb99"
+  },
+  {
+    "path": "experiments/sensitivity/spectral_perturbation_20261117/run.py",
+    "before": "2b88f9791c52e477f4470498094f8444de78661d8733af1ea9a5fa0cd8fc785a",
+    "after": "87574c1db04d9bc9ea45c5330cb3324ff49873af79c09ed1e3b3a3fc9e262dd6"
+  },
+  {
+    "path": "reports/baseline_expanded_20261116/scripts/build_baseline_tables.py",
+    "before": "53ef737b54874626dfd497a51b242e0a6ac388460711091b7b493c9abe769520",
+    "after": "a67c1ba2ee63473d32823eb115f4cee4dc3569bbebdf9c3ea73b919a4e766389"
+  },
+  {
+    "path": "reports/baseline_expanded_20261116/scripts/protect.py",
+    "before": "23669456e287a6a0e75fe87cce404b3d84f3d1b40546cfcbad444721307a047b",
+    "after": "8d21f3430842fd064dcba1d99322f90ca1dcd9b3351ea0d7c3cc3b6a2dbd88ce"
+  },
+  {
+    "path": "reports/ablation_reproducible_20261116/verify_ablation.py",
+    "before": "1d5d937a06315dcc6a711442cdea874cf34aaba6f5e2126a6c682c92ccb56e7c",
+    "after": "5ee225581994ad142a6643038de6af8816038974df47fee7c0974e90c7bf8f8f"
+  },
+  {
+    "path": "reports/reviewer02_reconciled_20261116/build_documents.py",
+    "before": "960801aa5170c46cf37335dc54d4443065712f4cb36d0135c8df74ad11c4fc35",
+    "after": "9f9a2069ec34e27f50cffbbbcd45894ff98bf98f7630c8161902f87b645e2f5d"
+  },
+  {
+    "path": "reports/reviewer02_reconciled_20261116/reconcile.py",
+    "before": "b0becaf252cd661139194778bb6915baccfba150160264b29b4ec2a1d9ed1a12",
+    "after": "4c36056bff4546a6a923ce99af5895c66a77f1901abda40893c4cc7637994654"
+  },
+  {
+    "path": "reports/reviewer02_groupwise_20261117/scripts/evaluate_groupwise.py",
+    "before": "ae1fbeb4f1fb69a77c32c58a2cf19f167c43b07eb4b1eca59f3fde53b4310c00",
+    "after": "42d7695ab3b94a25bfbe49e07f109065991ac324cec39b30c37abf431443a443"
+  },
+  {
+    "path": "audits/version_difference_audit_20261117/audit_versions.py",
+    "before": "749dd00278f71844a952c2c61c1d394ae6f8d7dafcd7b48b8da17eaa6a1ac8e9",
+    "after": "daa55894915f312db1bed98337ce0c9faa1cadc3c34d8ce88ce8346ab5888328"
+  },
+  {
+    "path": "audits/pigment_name_normalization_20261117/normalize_names.py",
+    "before": "3289163b0f88374764b5b5a9d545df09ebdf4f4830448ae1760484e0eec0ba4a",
+    "after": "db6fb06b603c6ffeb5584d3fb12d8b991f03e9219859176a50afa3d1f9e7eaa0"
+  }
+]

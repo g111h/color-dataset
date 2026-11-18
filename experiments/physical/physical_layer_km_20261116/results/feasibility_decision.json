@@ -1,0 +1,9 @@
+{
+  "branch": "C",
+  "real_CSP_layered_predictions_performed": false,
+  "training_calibration_performed": false,
+  "test_targets_used_for_parameter_fitting": false,
+  "reason": "Independent optical-layer parameters and verified layer/substrate preparation metadata unavailable",
+  "measured_substrate_candidates": 7,
+  "verified_layer_order_records": 0
+}

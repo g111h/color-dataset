@@ -1,0 +1,19 @@
+{
+  "experiment_a_mc_per_level": 100,
+  "n_target_samples": 896,
+  "fixed_model_count": 5,
+  "training_runs": 20,
+  "training_seeds": [
+    0,
+    1,
+    2,
+    3,
+    42
+  ],
+  "smoke_excluded": true,
+  "baseline_predictions_exact": true,
+  "test_targets_unchanged": true,
+  "all_checks_passed": true,
+  "perturbed_first_two_epochs_reproduced": true,
+  "integrity_passed": true
+}

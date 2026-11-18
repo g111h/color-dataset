@@ -1,0 +1,4 @@
+﻿model,previous_seed42_mean_de76,current_seed42_mean_de76,saved_predictions_exactly_identical
+cspnet,5.7127316875586489,5.7127316875586489,True
+optical_only_symmetric_mlp,6.8198193880033315,6.8198193880033315,True
+non_symmetric_concat_mlp,5.930363096973295,5.930363096973295,True

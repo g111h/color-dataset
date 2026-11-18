@@ -1,0 +1,11 @@
+{
+  "state_isolation": true,
+  "pair_disjoint": true,
+  "symmetric_duplicates": 0,
+  "train_n": 590,
+  "val_n": 126,
+  "test_n": 180,
+  "train_states": 42,
+  "test_states": 48,
+  "test_states_seen_in_train": 42
+}

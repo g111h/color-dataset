@@ -1,0 +1,18 @@
+{
+  "revision_round_20261116": "experiments/formal/revision_round_20261116",
+  "state_holdout_20261116": "experiments/holdout/state_holdout_20261116",
+  "physical_baseline_km_20261116": "experiments/physical/physical_baseline_km_20261116",
+  "physical_layer_km_20261116": "experiments/physical/physical_layer_km_20261116",
+  "experiments/spectral_perturbation_20261117": "experiments/sensitivity/spectral_perturbation_20261117",
+  "baseline_expanded_20261116": "reports/baseline_expanded_20261116",
+  "ablation_reproducible_20261116": "reports/ablation_reproducible_20261116",
+  "reviewer02_reconciled_20261116": "reports/reviewer02_reconciled_20261116",
+  "reviewer02_groupwise_20261117": "reports/reviewer02_groupwise_20261117",
+  "version_difference_audit_20261117": "audits/version_difference_audit_20261117",
+  "pigment_name_normalization_20261117": "audits/pigment_name_normalization_20261117",
+  "color-dataset_mesh_grade_trial": "archive/reproduction/color-dataset_mesh_grade_trial",
+  "color-dataset_reproduce_520_currentcode_olddata": "archive/reproduction/color-dataset_reproduce_520_currentcode_olddata",
+  "color-dataset_reproduce_520_from_dd43bb7": "archive/reproduction/color-dataset_reproduce_520_from_dd43bb7",
+  "color-dataset_reproduce_520_gitclone": "archive/reproduction/color-dataset_reproduce_520_gitclone",
+  "color-dataset_reproduce_520_from_dd43bb7.tar": "archive/bundles/color-dataset_reproduce_520_from_dd43bb7.tar"
+}

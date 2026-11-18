@@ -1,0 +1,26 @@
+{
+  "primary_checkpoint": "color-dataset/outputs/aaa_final/best.pt",
+  "primary_checkpoint_sha256": "c34e54ba6169dfd0583436a9b9c27da510d8a51f7f40f3578de2a2ad15234494",
+  "primary_predictions": "revision_round_20261116/comparison/inputs/formal_cspnet_test_predictions.csv",
+  "primary_prediction_policy": "saved original physical Lab predictions; float64 metric recomputation",
+  "frozen_data_sha256": "004909459e078b3cd6f3b6d4fe70b5d5d1a565f14e3c1974a13a1b2f00de4bcb",
+  "old_saved_order_equals_current_manifest": false,
+  "same_test_id_set_and_targets": true,
+  "max_frozen_checkpoint_inference_component_difference": 1.9073486328125e-05,
+  "recomputed_original_checkpoint_mean_delta_E76": 5.199316732485145,
+  "original_native_float32_mean_delta_E76": 5.199316024780273,
+  "bootstrap_seed": 20261117,
+  "bootstrap_resamples": 10000,
+  "bootstrap_method": "nonparametric percentile bootstrap of test combinations within each reported subset",
+  "current_bootstrap_method": "resample unique test IDs, keeping five model errors together, then average; conditional on fixed five fitted models",
+  "new_training_calls": 0,
+  "new_model_or_split_seeds": 0,
+  "original_checkpoint_device_argument": "cuda",
+  "evaluation_runtime": {
+    "python": "3.10.9 (tags/v3.10.9:1dd9be6, Dec  6 2022, 20:01:21) [MSC v.1934 64 bit (AMD64)]",
+    "torch": "2.13.0+cpu",
+    "device": "cpu",
+    "threads": 6
+  },
+  "preparation_exclusion_reason_source": "user-provided preparation history; unavailable reference targets for excluded combinations"
+}

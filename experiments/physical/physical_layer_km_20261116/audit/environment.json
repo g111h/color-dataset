@@ -1,0 +1,19 @@
+{
+  "python": "3.10.9",
+  "executable": "E:\\桌面\\python\\color-dataset\\physical_layer_km_20261116\\.venv\\Scripts\\python.exe",
+  "prefix": "E:\\桌面\\python\\color-dataset\\physical_layer_km_20261116\\.venv",
+  "base_prefix": "E:\\python",
+  "jax_backend": "cpu",
+  "jax_x64": true,
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "jax": "0.6.2",
+    "jaxlib": "0.6.2",
+    "matplotlib": "3.10.8",
+    "colour-science": "0.4.6",
+    "openpyxl": "3.1.5",
+    "xlrd": "2.0.2"
+  }
+}

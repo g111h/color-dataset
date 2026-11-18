@@ -1,0 +1,19 @@
+{
+  "percent": 1,
+  "training_seed": 2,
+  "noise_seed_sequence": [
+    20261117,
+    2,
+    1,
+    2
+  ],
+  "train_n": 628,
+  "val_n": 134,
+  "test_n": 134,
+  "noise_fixed_during_training": true,
+  "target_scaler_fitted_to": "perturbed training targets only",
+  "raw_validation_and_test_records_unchanged": true,
+  "smoke": false,
+  "clipped_channels": 0,
+  "clipped_samples": 0
+}

@@ -1,0 +1,77 @@
+{
+  "experiment": "sample-wise multiplicative reflectance perturbation",
+  "levels_percent": [
+    0,
+    1,
+    3,
+    5
+  ],
+  "training_seeds": [
+    0,
+    1,
+    2,
+    3,
+    42
+  ],
+  "mc_replicates": 100,
+  "master_seed": 20261117,
+  "split_seed": 42,
+  "split_sizes": [
+    628,
+    134,
+    134
+  ],
+  "raw_grid_nm": [
+    200,
+    800,
+    1
+  ],
+  "colour_conversion_grid_nm": [
+    360,
+    780,
+    1
+  ],
+  "network_input_spectral_grid_nm": [
+    340,
+    780,
+    5
+  ],
+  "illuminant": "D65",
+  "observer": "CIE 1931 2 Degree Standard Observer",
+  "smooth": false,
+  "units": "decimal reflectance = raw sample reading / paired baseline reading",
+  "simulation_interval": "empirical 2.5th and 97.5th percentiles of 100 MC replicate statistics",
+  "training_statistics": "five seed means, sample SD ddof=1, paired differences; Student t 95% CI df=4",
+  "input_scaling": "unchanged training-state feature fit, verified against formal checkpoint",
+  "target_scaling": "original StandardScaler fitted only to each run training targets",
+  "training_target_policy": "one independent perturbation instance per condition and training seed, fixed throughout training",
+  "reference_labels": "original measured labels for validation and test",
+  "sources_sha256": {
+    "revision_round_20261116/comparison/inputs/archived_training_table.csv": "004909459e078b3cd6f3b6d4fe70b5d5d1a565f14e3c1974a13a1b2f00de4bcb",
+    "revision_round_20261116/comparison/split_manifest.csv": "54b45b16db1699bd7cb30e990e693e638166d56a921be35bfad7984e6fd5dbcd",
+    "revision_round_20261116/comparison/protocol.json": "72a7c97a2850180ddd89d6b6694260ae13d34d632930aad335452fdf5ef06d2e",
+    "revision_round_20261116/comparison/run_multiseed_driver.py": "2cdf50e6ea9940994fa4e1cd54ae86feaed0200dc0faa253a98f8903939cda84",
+    "revision_round_20261116/comparison/source_snapshot/archive_project/src/color_mix/data.py": "c02a11d246bc446af74ebabd323c1c286792c0b1a9bf28b25afc3a4a0f97d360",
+    "revision_round_20261116/comparison/source_snapshot/archive_project/src/color_mix/features.py": "753d4585d3a585b7dc8fcb7464ee187fd122f46b82a8aee20abad0ff0e541895",
+    "revision_round_20261116/comparison/source_snapshot/archive_project/src/color_mix/model.py": "7b32d45488d068802a218491e0ff3c23778d3ca04575fa3ae3017964bd5153d0",
+    "revision_round_20261116/comparison/source_snapshot/archive_project/src/color_mix/predict.py": "3714648d1193331f3fb468424b5cec303f963cb79ce1b90d30db6084d62bd66f",
+    "revision_round_20261116/comparison/source_snapshot/archive_project/src/color_mix/spectrum_lab.py": "f3c107a67462a47a02a00b45125561b637beda6fefc489c27b68c62be8440328",
+    "revision_round_20261116/comparison/source_snapshot/archive_project/src/color_mix/train.py": "c3d9459f9789699d690e8fe20f0488a7a5d4818072e793c18864c5d6cde1a6b9",
+    "revision_round_20261116/comparison/source_snapshot/archive_project/src/color_mix/__init__.py": "387af22db0206f420fd7912015512d751d7e008013a4cec3dabafd11f7605476",
+    "revision_round_20261116/comparison/runs/cspnet/seed_0/best.pt": "bfa12f8c01c651769c77243563933559cf02b08aaeaf262248d8f4a7339e4e1a",
+    "revision_round_20261116/comparison/runs/cspnet/seed_0/predictions_test.csv": "4a1380f6eefc9f9db51ca7e962de3b0f03b790e3b2d2c871303f64eaf64fe597",
+    "revision_round_20261116/comparison/runs/cspnet/seed_0/resolved_training_args.json": "017517717b6b83fcc86eebb1667b9bc66254422463de057175d6425c83920e8d",
+    "revision_round_20261116/comparison/runs/cspnet/seed_1/best.pt": "fbdc297aa45847c932965bb58c7b20facdccba94aa9d48cc10bc310ca8852c72",
+    "revision_round_20261116/comparison/runs/cspnet/seed_1/predictions_test.csv": "7f284e364ab2c0ac072c512f0b9f33392454bb169598d79643f6ece5fa5685bc",
+    "revision_round_20261116/comparison/runs/cspnet/seed_1/resolved_training_args.json": "fbc0807bddf94c69cf9c35b886c5e2a7666cd0e0c53fa7b723fffb066e0ff70f",
+    "revision_round_20261116/comparison/runs/cspnet/seed_2/best.pt": "bef4580091a2a72aa810117a10fcde5752fd2bf482913125573aa16927ff4610",
+    "revision_round_20261116/comparison/runs/cspnet/seed_2/predictions_test.csv": "17c533ab513cf901a7fafa1eb06266cffcc944c7b73a1076a9673658577a99ca",
+    "revision_round_20261116/comparison/runs/cspnet/seed_2/resolved_training_args.json": "8059a3e3ce376bb00cb74bdccf78ab59a8cbd153ed4edb2b65868927a3b4fdc7",
+    "revision_round_20261116/comparison/runs/cspnet/seed_3/best.pt": "874f2387e784a6d558ec10ed15c31c394e2ec5a278065319f813c32d13e2f6ef",
+    "revision_round_20261116/comparison/runs/cspnet/seed_3/predictions_test.csv": "e8ade13154c7b2e6dc9bf87c12286d48b2d6e0ed48b34c41bd74c8c0772f62fd",
+    "revision_round_20261116/comparison/runs/cspnet/seed_3/resolved_training_args.json": "62bcbdc54aebea784d67eee2faa04b0c573437fc1690494bde42fbe2f9d0e6d8",
+    "revision_round_20261116/comparison/runs/cspnet/seed_42/best.pt": "d12a264ec397d5fe34ba2313ab95dec6847df6c5973b4c4c796d6dcf2284f1c0",
+    "revision_round_20261116/comparison/runs/cspnet/seed_42/predictions_test.csv": "28867dffa1d24ae423ddda4e94fe0cfe59004616692f656226ba40692398b954",
+    "revision_round_20261116/comparison/runs/cspnet/seed_42/resolved_training_args.json": "0edb857cf7757e866346f12ce24e0476c7974f94c34346d175d1a574ec8e2fc9"
+  }
+}

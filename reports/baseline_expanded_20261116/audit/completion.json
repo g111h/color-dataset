@@ -1,0 +1,12 @@
+{
+  "all_checks_passed": true,
+  "n_models": 6,
+  "n_unique_test": 134,
+  "n_prediction_files_checked": 26,
+  "n_learning_runs": 15,
+  "n_deterministic_evaluations": 3,
+  "n_long_format_rows": 48,
+  "n_group_rows": 18,
+  "n_numeric_checks": 674,
+  "protected_files": 6425
+}

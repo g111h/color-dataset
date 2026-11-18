@@ -1,0 +1,41 @@
+\begin{table}[ht]
+\centering
+\caption{Prediction performance measured by $\Delta E_{ab}^{*}$.}
+\label{tab:expanded-baseline-cie1976}
+\small
+\begin{tabular}{lrrrr}
+\hline
+Model & Mean & Median & P95 & $<5$ (\%) \\
+\hline
+CIELAB mean & $13.63$ & $12.65$ & $27.25$ & $8.96$ \\
+Optical-only symmetric MLP & $6.67 \pm 0.11$ & $5.61 \pm 0.10$ & $14.09 \pm 0.71$ & $42.39 \pm 4.00$ \\
+Asymmetric-concatenation MLP & $5.92 \pm 0.06$ & $4.97 \pm 0.12$ & $13.38 \pm 0.35$ & $50.45 \pm 1.87$ \\
+Simplified single-constant K--M & $14.91$ & $12.81$ & $31.37$ & $14.18$ \\
+Reflectance mean & $16.26$ & $14.77$ & $32.18$ & $11.19$ \\
+CSP-Net & $5.64 \pm 0.09$ & $5.04 \pm 0.25$ & $12.09 \pm 0.40$ & $50.00 \pm 3.66$ \\
+\hline
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize Learning-based methods report the arithmetic mean $\pm$ sample SD (ddof=1) of the five per-seed statistics on one fixed 134-sample test set. Deterministic methods are evaluated once and training-seed SD is N/A. P95 uses linear interpolation. Threshold percentages use strictly <5. Percentage SD is in percentage points.\end{minipage}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Prediction performance measured by $\Delta E_{00}$.}
+\label{tab:expanded-baseline-ciede2000}
+\small
+\begin{tabular}{lrrrr}
+\hline
+Model & Mean & Median & P95 & $<5$ (\%) \\
+\hline
+CIELAB mean & $10.07$ & $9.32$ & $20.31$ & $17.16$ \\
+Optical-only symmetric MLP & $4.79 \pm 0.14$ & $4.07 \pm 0.08$ & $10.35 \pm 0.50$ & $62.84 \pm 0.97$ \\
+Asymmetric-concatenation MLP & $4.32 \pm 0.06$ & $3.60 \pm 0.11$ & $9.95 \pm 0.09$ & $70.75 \pm 2.44$ \\
+Simplified single-constant K--M & $11.26$ & $9.57$ & $25.50$ & $25.37$ \\
+Reflectance mean & $11.49$ & $10.34$ & $21.66$ & $17.91$ \\
+CSP-Net & $4.16 \pm 0.11$ & $3.65 \pm 0.18$ & $9.08 \pm 0.43$ & $69.25 \pm 1.93$ \\
+\hline
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize Learning-based methods report the arithmetic mean $\pm$ sample SD (ddof=1) of the five per-seed statistics on one fixed 134-sample test set. Deterministic methods are evaluated once and training-seed SD is N/A. P95 uses linear interpolation. Threshold percentages use strictly <5. Percentage SD is in percentage points.\end{minipage}
+\end{table}

@@ -1,0 +1,11 @@
+run_id,state_isolation,pair_disjoint,symmetric_duplicates,train_n,val_n,test_n,train_states,test_states,test_states_seen_in_train,target_scaler_train_only,input_scaler_train_states_only,fresh_initialization,held_states,seed
+held_1,True,True,0,590,126,180,42,48,42,True,True,True,"['C11-4', 'C12-2', 'C2-1', 'C3-2', 'C5-1', 'C9-3']",101
+control_1,True,True,0,590,126,180,48,47,47,True,True,True,[],101
+held_2,True,True,0,562,120,214,42,48,42,True,True,True,"['C1-3', 'C10-2', 'C11-1', 'C12-3', 'C6-1', 'C7-3']",102
+control_2,True,True,0,562,120,214,48,48,48,True,True,True,[],102
+held_3,True,True,0,562,120,214,42,48,42,True,True,True,"['C11-3', 'C12-1', 'C2-2', 'C3-4', 'C4-4', 'C8-4']",103
+control_3,True,True,0,562,120,214,48,48,48,True,True,True,[],103
+held_4,True,True,0,562,120,214,42,48,42,True,True,True,"['C1-4', 'C11-2', 'C12-4', 'C5-4', 'C6-2', 'C9-2']",104
+control_4,True,True,0,562,120,214,48,48,48,True,True,True,[],104
+held_5,True,True,0,576,123,197,42,48,42,True,True,True,"['C10-1', 'C11-4', 'C12-2', 'C2-4', 'C4-2', 'C7-2']",105
+control_5,True,True,0,576,123,197,48,48,48,True,True,True,[],105

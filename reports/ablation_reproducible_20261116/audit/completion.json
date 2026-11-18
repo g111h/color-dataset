@@ -1,0 +1,12 @@
+{
+  "checkpoints_reevaluated": 20,
+  "split_inferences": 40,
+  "all_predictions_exact": true,
+  "selection_replay_passed": true,
+  "feature_audit_passed": true,
+  "same_test_ids_and_targets": true,
+  "n_test": 134,
+  "n_seeds": 5,
+  "new_training_runs": 0,
+  "protected_files_unchanged": true
+}

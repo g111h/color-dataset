@@ -1,0 +1,17 @@
+﻿variant,scaler,component,max_abs_difference
+cspnet,target_scaler,mean,0
+cspnet,target_scaler,std,0
+cspnet,numeric_scaler,mean,0
+cspnet,numeric_scaler,std,0
+without_mesh,target_scaler,mean,0
+without_mesh,target_scaler,std,0
+without_mesh,numeric_scaler,mean,0
+without_mesh,numeric_scaler,std,0
+without_dilution,target_scaler,mean,0
+without_dilution,target_scaler,std,0
+without_dilution,numeric_scaler,mean,0
+without_dilution,numeric_scaler,std,0
+without_pigment_property,target_scaler,mean,0
+without_pigment_property,target_scaler,std,0
+without_pigment_property,numeric_scaler,mean,0
+without_pigment_property,numeric_scaler,std,0

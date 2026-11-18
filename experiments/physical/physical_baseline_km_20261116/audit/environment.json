@@ -1,0 +1,12 @@
+{
+  "python": "3.10.9",
+  "executable": "E:\\桌面\\python\\color-dataset\\.venv\\Scripts\\python.exe",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "torch": "2.13.0",
+    "colour-science": "0.4.6",
+    "matplotlib": "3.10.9"
+  }
+}

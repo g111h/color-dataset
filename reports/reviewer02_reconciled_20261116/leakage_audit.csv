@@ -1,0 +1,11 @@
+evaluation,run,state_isolation,pair_disjoint,target_scaler_train_only,input_scaler_train_states_only,selection_replay,fresh_initialization_evidence,initial_parameter_hash_available
+state_held_out,1,passed,True,True,True,True,runner invokes original trainer; constructor before optimization; no pretrained load,False
+matched_random,1,not_applicable_random_control,True,True,True,True,runner invokes original trainer; constructor before optimization; no pretrained load,False
+state_held_out,2,passed,True,True,True,True,runner invokes original trainer; constructor before optimization; no pretrained load,False
+matched_random,2,not_applicable_random_control,True,True,True,True,runner invokes original trainer; constructor before optimization; no pretrained load,False
+state_held_out,3,passed,True,True,True,True,runner invokes original trainer; constructor before optimization; no pretrained load,False
+matched_random,3,not_applicable_random_control,True,True,True,True,runner invokes original trainer; constructor before optimization; no pretrained load,False
+state_held_out,4,passed,True,True,True,True,runner invokes original trainer; constructor before optimization; no pretrained load,False
+matched_random,4,not_applicable_random_control,True,True,True,True,runner invokes original trainer; constructor before optimization; no pretrained load,False
+state_held_out,5,passed,True,True,True,True,runner invokes original trainer; constructor before optimization; no pretrained load,False
+matched_random,5,not_applicable_random_control,True,True,True,True,runner invokes original trainer; constructor before optimization; no pretrained load,False

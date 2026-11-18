@@ -1,0 +1,10 @@
+{
+  "event": "training_finished",
+  "unix_time": 1794912549.1274724,
+  "percent": 5,
+  "seed": 42,
+  "smoke": false,
+  "trained_epochs": 133,
+  "mean_de76": 5.786061663304177,
+  "seconds": 33.09399999998277
+}

@@ -1,0 +1,16 @@
+{
+  "state_isolation": true,
+  "pair_disjoint": true,
+  "symmetric_duplicates": 0,
+  "train_n": 562,
+  "val_n": 120,
+  "test_n": 214,
+  "train_states": 48,
+  "test_states": 48,
+  "test_states_seen_in_train": 48,
+  "target_scaler_train_only": true,
+  "input_scaler_train_states_only": true,
+  "fresh_initialization": true,
+  "held_states": [],
+  "seed": 102
+}

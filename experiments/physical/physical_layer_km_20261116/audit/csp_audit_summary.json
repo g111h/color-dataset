@@ -1,0 +1,29 @@
+{
+  "frozen_data_sha256": "004909459e078b3cd6f3b6d4fe70b5d5d1a565f14e3c1974a13a1b2f00de4bcb",
+  "frozen_rule_sha256": "7ced00d701d969ff7424aa8b3cd352c0418715ff438516b92cb0e94cc9327201",
+  "single_states": 48,
+  "combinations": 896,
+  "silk_candidates": 7,
+  "substrate_matching_shellwhite_backing_confirmed": false,
+  "verified_sample_layer_orders": 0,
+  "independent_K_S_records_found": false,
+  "physical_thickness_records_found": false,
+  "transmission_records_found": false,
+  "state_binder_metadata_available": true,
+  "phase1_mean_de76": 14.906632859043167,
+  "identical_self_Lab_count": 47,
+  "c5_issue": {
+    "combination_id": "C5-1+C5-1",
+    "state": "C5-1",
+    "frozen_target_vs_single_de76": 8.636255438626103,
+    "max_raw_spectral_difference_200_800": 42.934,
+    "max_corrected_spectral_difference_360_780": 0.05026363661925229,
+    "single_Lab_recomputation_de76": 3.75089694793863e-11,
+    "self_target_Lab_recomputation_de76": 5.96622104836196e-11,
+    "raw_single_paths": "color-dataset\\data_origin\\数据集——光谱原始数据\\02\\C5-1.csv",
+    "raw_combination_paths": "color-dataset\\data_origin\\数据集——光谱原始数据\\06\\C5-1+C5-1.csv",
+    "preparation_method": "Unknown",
+    "repeat_coating_or_thickness_cause": "Unverified",
+    "data_action": "Frozen labels retained"
+  }
+}

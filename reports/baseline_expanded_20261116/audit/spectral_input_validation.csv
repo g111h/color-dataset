@@ -1,0 +1,3 @@
+﻿model,n_test,same_input_states,input_data_sha256,min_nm,max_nm,step_nm,n_channels,max_saved_lab_difference
+Simplified single-constant K–M,134,True,004909459e078b3cd6f3b6d4fe70b5d5d1a565f14e3c1974a13a1b2f00de4bcb,360,780,1,421,0
+Reflectance mean,134,True,004909459e078b3cd6f3b6d4fe70b5d5d1a565f14e3c1974a13a1b2f00de4bcb,360,780,1,421,0

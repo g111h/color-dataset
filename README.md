@@ -1,5 +1,19 @@
 # 颜料 1:1 混合 Lab 预测
 
+## 五随机种子正式结果与协作入口（2026-11-18）
+
+当前可复现的五种子 CSP-Net 结果为：CIE 1976 平均色差 **5.6434 ± 0.0911**，CIEDE2000 平均色差 **4.1583 ± 0.1056**（五个种子间样本标准差）。训练种子为 **0、1、2、3、42**，划分种子固定为 **42**，训练/验证/测试为 **628/134/134**。
+
+请先阅读 [五种子协作说明](docs/FIVE_SEED_HANDOFF.md) 和 [当前目录导航](docs/PROJECT_STRUCTURE.md)。外层实验现已归入本 Git 仓库的 `experiments/`、`reports/`、`audits/`；本地复现副本位于不纳入 Git 的 `archive/`。
+
+```bash
+python -B scripts/summarize_five_seed.py --output reports/recomputed_five_seed_564
+```
+
+该命令无需外层工作区、复现副本或历史审稿目录，直接从仓库内冻结预测复算两种色差。附加 `--verify-inference` 可重载完整模型及消融 checkpoint 核对预测。输出必须为尚不存在的新目录。
+
+历史 `outputs/aaa_final/best.pt` 对应约 **5.1993** 的单次模型，继续独立保留。其重新推理可复现，不等于从头训练已经复现；同种子新旧训练结果差异尚未解释。下方原始项目使用说明保留，不能当作本次五种子实验的完整协议。
+
 这是一个用于训练颜料 1:1 混合正向模型的 PyTorch 项目。
 
 模型输入：

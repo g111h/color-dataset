@@ -1,0 +1,5 @@
+{
+  "plot_script": "data_process/18_基线对比表现结果.py",
+  "sha256": "2264da90f5dc67f7092b7c1e9e5d73417d5666b973233dd6f70907ceddd2433a",
+  "purpose": "resolve relocated baseline tables and original provenance via migration mapping"
+}

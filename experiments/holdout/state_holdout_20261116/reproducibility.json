@@ -1,0 +1,74 @@
+{
+  "source_hashes": {
+    "E:\\\u684c\u9762\\python\\color-dataset\\color-dataset\\src\\color_mix\\data.py": "c02a11d246bc446af74ebabd323c1c286792c0b1a9bf28b25afc3a4a0f97d360",
+    "E:\\\u684c\u9762\\python\\color-dataset\\color-dataset\\src\\color_mix\\features.py": "47c5b5d00068c73f0e0c3d11d2f7c28c83d8772760a9cbbba58e0f29eb9b94be",
+    "E:\\\u684c\u9762\\python\\color-dataset\\color-dataset\\src\\color_mix\\model.py": "7b32d45488d068802a218491e0ff3c23778d3ca04575fa3ae3017964bd5153d0",
+    "E:\\\u684c\u9762\\python\\color-dataset\\color-dataset\\src\\color_mix\\predict.py": "3714648d1193331f3fb468424b5cec303f963cb79ce1b90d30db6084d62bd66f",
+    "E:\\\u684c\u9762\\python\\color-dataset\\color-dataset\\src\\color_mix\\spectrum_lab.py": "f3c107a67462a47a02a00b45125561b637beda6fefc489c27b68c62be8440328",
+    "E:\\\u684c\u9762\\python\\color-dataset\\color-dataset\\src\\color_mix\\train.py": "c3d9459f9789699d690e8fe20f0488a7a5d4818072e793c18864c5d6cde1a6b9",
+    "E:\\\u684c\u9762\\python\\color-dataset\\color-dataset\\src\\color_mix\\__init__.py": "387af22db0206f420fd7912015512d751d7e008013a4cec3dabafd11f7605476"
+  },
+  "packages": {
+    "torch": "2.13.0",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "colour-science": "0.4.6",
+    "matplotlib": "3.10.9",
+    "tqdm": "4.68.4"
+  },
+  "self_pairs": 48,
+  "duplicate_pairs": 0,
+  "held_type_counts": [
+    {
+      "run_id": "held_1",
+      "unseen_type": "one_unseen",
+      "n": 168
+    },
+    {
+      "run_id": "held_1",
+      "unseen_type": "two_unseen",
+      "n": 12
+    },
+    {
+      "run_id": "held_2",
+      "unseen_type": "one_unseen",
+      "n": 196
+    },
+    {
+      "run_id": "held_2",
+      "unseen_type": "two_unseen",
+      "n": 18
+    },
+    {
+      "run_id": "held_3",
+      "unseen_type": "one_unseen",
+      "n": 196
+    },
+    {
+      "run_id": "held_3",
+      "unseen_type": "two_unseen",
+      "n": 18
+    },
+    {
+      "run_id": "held_4",
+      "unseen_type": "one_unseen",
+      "n": 196
+    },
+    {
+      "run_id": "held_4",
+      "unseen_type": "two_unseen",
+      "n": 18
+    },
+    {
+      "run_id": "held_5",
+      "unseen_type": "one_unseen",
+      "n": 182
+    },
+    {
+      "run_id": "held_5",
+      "unseen_type": "two_unseen",
+      "n": 15
+    }
+  ]
+}

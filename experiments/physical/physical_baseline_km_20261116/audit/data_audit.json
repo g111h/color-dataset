@@ -1,0 +1,48 @@
+{
+  "input_file": "revision_round_20261116\\comparison\\inputs\\archived_training_table.csv",
+  "input_sha256": "004909459e078b3cd6f3b6d4fe70b5d5d1a565f14e3c1974a13a1b2f00de4bcb",
+  "rows": 944,
+  "single_states": 48,
+  "binary_combinations": 896,
+  "raw_grid": [
+    200,
+    800,
+    1
+  ],
+  "evaluation_grid": [
+    360,
+    780,
+    1
+  ],
+  "units": "raw reflectance divided by its paired baseline reading gives decimal reflectance",
+  "integration": "original snapshot reflectance_to_lab -> sd_to_XYZ default ASTM E308 -> 1nm integration, D65/1931 2deg, XYZ/100 -> Lab",
+  "smoothing": false,
+  "extrapolation_of_input_reflectance": false,
+  "epsilon": 1e-08,
+  "input_range": [
+    0.033959400493265034,
+    0.9640043862737799
+  ],
+  "floored_input_values": 0,
+  "out_of_range_readings_all_rows_full_grid": 2491,
+  "out_of_range_single_state_readings_full_grid": 185,
+  "out_of_range_single_state_readings_used": 0,
+  "single_state_lab_de76_mean": 3.6194609994283353e-11,
+  "single_state_lab_de76_max": 6.89022540106053e-11,
+  "runtime_warnings": [
+    "Aligning \"D65\" illuminant shape to \"(360.0, 780.0, 1.0)\".",
+    "Aligning \"D65\" illuminant shape to \"CIE 1931 2 Degree Standard Observer\" colour matching functions shape."
+  ],
+  "distinct_test_sets": 1,
+  "deterministic": true,
+  "per_sample_layered_or_premixed_annotation": "unavailable; no MM/MN/NN-to-process assignment made",
+  "data_mapping_issues": 0,
+  "unit_tests_passed": 7,
+  "self_pairs_identical_to_single_Lab": 47,
+  "self_pairs_identical_to_single_spectrum": 47,
+  "source_hashes": {
+    "physical_baseline_km_20261116\\run.py": "bc4f83298ecc01727863a88699c3a6b40cff83bd9e818f22ed187a77d6030da0",
+    "physical_baseline_km_20261116\\src\\km_baseline.py": "401982291b9b86f0fc564b839bc8581a52eae971bb2d49a6049db728934fd42e",
+    "revision_round_20261116\\comparison\\source_snapshot\\archive_project\\src\\color_mix\\spectrum_lab.py": "f3c107a67462a47a02a00b45125561b637beda6fefc489c27b68c62be8440328"
+  }
+}

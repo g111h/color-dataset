@@ -1,0 +1,11 @@
+run_id,best_epoch,trained_epochs,test_predictions_complete,selection_replayed,metrics_recomputed
+held_1,100,180,True,True,True
+held_2,89,169,True,True,True
+held_3,69,149,True,True,True
+held_4,101,181,True,True,True
+held_5,134,214,True,True,True
+control_1,108,188,True,True,True
+control_2,90,170,True,True,True
+control_3,132,212,True,True,True
+control_4,93,173,True,True,True
+control_5,120,200,True,True,True

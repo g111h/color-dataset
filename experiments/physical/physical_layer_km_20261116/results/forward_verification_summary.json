@@ -1,0 +1,54 @@
+{
+  "unit_tests_passed": 14,
+  "synthetic_wavelengths": 17,
+  "upstream_case_count": 21,
+  "upstream_nonfinite_cases": [
+    {
+      "case": "large_optical_thickness",
+      "implementation": "painting_tools_upstream",
+      "synthetic": true,
+      "thickness_synthetic_units": 10000.0,
+      "finite": false,
+      "in_physical_range": false,
+      "max_abs_error_vs_stable_reference": null,
+      "within_1e_10_reference_tolerance": false,
+      "within_1e_4_reference_tolerance": false,
+      "warnings": ""
+    },
+    {
+      "case": "large_optical_thickness",
+      "implementation": "pigmento_extracted_core",
+      "synthetic": true,
+      "thickness_synthetic_units": 10000.0,
+      "finite": false,
+      "in_physical_range": false,
+      "max_abs_error_vs_stable_reference": null,
+      "within_1e_10_reference_tolerance": false,
+      "within_1e_4_reference_tolerance": false,
+      "warnings": ""
+    }
+  ],
+  "layer_order": [
+    {
+      "implementation": "stable_reference",
+      "max_order_exchange_difference": 0.14971819053755087,
+      "order_sensitive": true
+    },
+    {
+      "implementation": "painting_tools_upstream",
+      "max_order_exchange_difference": 0.14972011278380573,
+      "order_sensitive": true
+    },
+    {
+      "implementation": "pigmento_extracted_core",
+      "max_order_exchange_difference": 0.1497181905375509,
+      "order_sensitive": true
+    }
+  ],
+  "repeated_layer_matches_double_thickness_max_error": 2.220446049250313e-16,
+  "repeated_vs_single_layer_max_difference": 0.09350456807268892,
+  "scale_invariance_max_difference": 2.220446049250313e-16,
+  "nonunique_parameter_families": 4,
+  "CSP_real_sample_predictions_performed": false,
+  "feasibility_branch": "C"
+}

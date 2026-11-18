@@ -1,0 +1,132 @@
+{
+  "training_seeds": [
+    0,
+    1,
+    2,
+    3,
+    42
+  ],
+  "split_seed": 42,
+  "sizes": [
+    628,
+    134,
+    134
+  ],
+  "training_calls": 0,
+  "metric_policy": "raw physical CIELAB; per-seed metrics then mean and sample SD (ddof=1)",
+  "ci_policy": "Student t interval of five seed-level metrics (df=4), conditional on fixed split; not sample bootstrap",
+  "CIEDE2000": "colour-science, reference domain, kL=kC=kH=1",
+  "python": "3.10.9",
+  "inference_verification": [
+    {
+      "model": "cspnet",
+      "seed": 0,
+      "max_Lab_difference": 0.0
+    },
+    {
+      "model": "cspnet",
+      "seed": 1,
+      "max_Lab_difference": 0.0
+    },
+    {
+      "model": "cspnet",
+      "seed": 2,
+      "max_Lab_difference": 0.0
+    },
+    {
+      "model": "cspnet",
+      "seed": 3,
+      "max_Lab_difference": 0.0
+    },
+    {
+      "model": "cspnet",
+      "seed": 42,
+      "max_Lab_difference": 0.0
+    },
+    {
+      "model": "without_mesh",
+      "seed": 0,
+      "max_Lab_difference": 0.0
+    },
+    {
+      "model": "without_mesh",
+      "seed": 1,
+      "max_Lab_difference": 0.0
+    },
+    {
+      "model": "without_mesh",
+      "seed": 2,
+      "max_Lab_difference": 0.0
+    },
+    {
+      "model": "without_mesh",
+      "seed": 3,
+      "max_Lab_difference": 0.0
+    },
+    {
+      "model": "without_mesh",
+      "seed": 42,
+      "max_Lab_difference": 0.0
+    },
+    {
+      "model": "without_dilution",
+      "seed": 0,
+      "max_Lab_difference": 0.0
+    },
+    {
+      "model": "without_dilution",
+      "seed": 1,
+      "max_Lab_difference": 0.0
+    },
+    {
+      "model": "without_dilution",
+      "seed": 2,
+      "max_Lab_difference": 0.0
+    },
+    {
+      "model": "without_dilution",
+      "seed": 3,
+      "max_Lab_difference": 0.0
+    },
+    {
+      "model": "without_dilution",
+      "seed": 42,
+      "max_Lab_difference": 0.0
+    },
+    {
+      "model": "without_pigment_property",
+      "seed": 0,
+      "max_Lab_difference": 0.0
+    },
+    {
+      "model": "without_pigment_property",
+      "seed": 1,
+      "max_Lab_difference": 0.0
+    },
+    {
+      "model": "without_pigment_property",
+      "seed": 2,
+      "max_Lab_difference": 0.0
+    },
+    {
+      "model": "without_pigment_property",
+      "seed": 3,
+      "max_Lab_difference": 0.0
+    },
+    {
+      "model": "without_pigment_property",
+      "seed": 42,
+      "max_Lab_difference": 0.0
+    }
+  ],
+  "models": [
+    "cspnet",
+    "optical_only_symmetric_mlp",
+    "non_symmetric_concat_mlp",
+    "without_mesh",
+    "without_dilution",
+    "without_pigment_property"
+  ],
+  "reference_data_sha256": "004909459e078b3cd6f3b6d4fe70b5d5d1a565f14e3c1974a13a1b2f00de4bcb",
+  "split_manifest_sha256": "54b45b16db1699bd7cb30e990e693e638166d56a921be35bfad7984e6fd5dbcd"
+}

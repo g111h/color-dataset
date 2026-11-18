@@ -1,0 +1,10 @@
+{
+  "completed_formal_trainings": 30,
+  "smoke_excluded": true,
+  "all_metric_roundtrips_passed": true,
+  "all_selection_replays_passed": true,
+  "same_test_ids": true,
+  "n_distinct_seeds_per_configuration": 5,
+  "full_model_mean_de76": 5.643428048120251,
+  "full_model_sd_de76": 0.09107377773796035
+}

@@ -1,0 +1,26 @@
+﻿[
+    {
+        "path":  "E:\\桌面\\python\\color-dataset\\reviewer02_groupwise_20261117\\results\\current_five_seed_groupwise_metrics.csv",
+        "identical":  true
+    },
+    {
+        "path":  "E:\\桌面\\python\\color-dataset\\reviewer02_groupwise_20261117\\results\\current_five_seed_groupwise_per_seed.csv",
+        "identical":  true
+    },
+    {
+        "path":  "E:\\桌面\\python\\color-dataset\\reviewer02_groupwise_20261117\\results\\reviewer02_dataset_coverage.csv",
+        "identical":  true
+    },
+    {
+        "path":  "E:\\桌面\\python\\color-dataset\\reviewer02_groupwise_20261117\\results\\reviewer02_groupwise_metrics.csv",
+        "identical":  true
+    },
+    {
+        "path":  "E:\\桌面\\python\\color-dataset\\reviewer02_groupwise_20261117\\results\\reviewer02_groupwise_metrics_long.csv",
+        "identical":  true
+    },
+    {
+        "path":  "E:\\桌面\\python\\color-dataset\\reviewer02_groupwise_20261117\\results\\reviewer02_groupwise_test_predictions.csv",
+        "identical":  true
+    }
+]

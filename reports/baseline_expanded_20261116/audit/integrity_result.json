@@ -1,0 +1,7 @@
+{
+  "protected_file_count": 6425,
+  "changed_or_missing": [],
+  "new_files_in_existing_directories": [],
+  "excluded_directories": "hidden directories, cache, __pycache__, node_modules and new output directory",
+  "passed": true
+}

@@ -1,0 +1,7 @@
+# Technical implications for Reviewer 02
+
+Finite-thickness and ordered-layer K–M forward formulations are available in both audited repositories. Their spectral forward cores were executed on explicitly synthetic parameters and checked against an independent two-flux transfer-matrix calculation. Exchanging the upper and lower layers changed the predicted reflectance, and repeated application of a layer increased its optical thickness. Raw upstream implementations exhibited numerical limitations at extreme optical depth, which are documented separately from the stable reference implementation.
+
+For CSP-Dataset, measured single-state reflectances, preparation ratios and seven silk-substrate candidate spectra are available. Independent absorption/scattering or calibrated optical-layer parameters, thickness information, matched backing conditions and verified application order remain incomplete. Single backed reflectance does not uniquely identify these parameters. The present evidence therefore supports reporting the existing simplified K–M approximation with explicit assumptions and treating more complete layered prediction as a calibration-dependent extension. Material-group error differences alone do not establish a preparation-mechanism effect. No new finite-layer accuracy claim is made from arbitrarily assigned material parameters.
+
+This file provides technical research evidence for a future response. It does not record manuscript edits or a newly completed real-sample layered-prediction experiment.

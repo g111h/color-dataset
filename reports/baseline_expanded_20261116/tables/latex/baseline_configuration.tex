@@ -1,0 +1,21 @@
+\begin{table}[ht]
+\centering
+\caption{Baseline and CSP-Net configurations.}
+\label{tab:expanded-baseline-configuration}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.20\linewidth}p{0.28\linewidth}p{0.34\linewidth}r@{}}
+\hline
+Model & Input & Prediction strategy & Parameters \\
+\hline
+CIELAB mean & Measured single-state CIELAB & Arithmetic mean of the two CIELAB vectors & 0 \\
+Optical-only symmetric MLP & CIELAB and reflectance 340--780 nm at 5 nm (92 features per state) & Shared MLP encoder, symmetric mean/absolute-difference/product fusion, CIELAB head & 53315 \\
+Asymmetric-concatenation MLP & CIELAB, mesh, dilution, pigment property, 12 pigment-class indicators, reflectance 340--780 nm at 5 nm (107 features per state) & Ordered A/B concatenation (214 inputs), MLP CIELAB prediction & 35971 \\
+Simplified single-constant K--M & Measured single-state reflectance 360--780 nm at 1 nm (421 channels) & Fixed equal-weight K--M transform averaging, inverse transform, D65/2$^{\circ}$ CIELAB conversion & 0 \\
+Reflectance mean & Measured single-state reflectance 360--780 nm at 1 nm (421 channels) & Direct equal-weight reflectance averaging, D65/2$^{\circ}$ CIELAB conversion & 0 \\
+CSP-Net & CIELAB, mesh, dilution, pigment property, 12 pigment-class indicators, reflectance 340--780 nm at 5 nm (107 features per state) & Shared residual encoder, symmetric mean/absolute-difference/product fusion, split CIELAB heads & 128067 \\
+\hline
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize Counts indicate trainable parameters. Input dimensions are per state unless indicated.\end{minipage}
+\end{table}

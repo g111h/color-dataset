@@ -1,0 +1,10 @@
+{
+  "staged_files": 1103,
+  "existing_outputs_not_staged": true,
+  "existing_reviewer_analysis_not_staged": true,
+  "environments_caches_archive_external_not_staged": true,
+  "whitespace_check_exit_code": 2,
+  "whitespace_check_lines": 6,
+  "historical_whitespace_diagnostic_count": 4,
+  "historical_artifacts_retained_without_byte_changes": true
+}

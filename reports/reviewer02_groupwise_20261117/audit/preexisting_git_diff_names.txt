@@ -1,0 +1,8 @@
+"data_process/13_sRGB\350\211\262\347\233\270\344\270\216\345\275\251\345\272\246\345\210\206\345\270\203\346\200\273\350\247\210.py"
+outputs/aaa_ablation_drop_dilution_step5/best.pt
+outputs/aaa_ablation_drop_mesh_step5/best.pt
+outputs/aaa_ablation_drop_pigment_property_step5/best.pt
+outputs/aaa_final/best.pt
+outputs/aaa_formula_encoding/best.pt
+outputs/aaa_test/best.pt
+reviewer_analysis/color_difference_comparison/original_files_sha256.json

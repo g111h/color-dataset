@@ -1,0 +1,27 @@
+﻿model,seed,source_file,n_test,unique_ids,same_id_set,same_order,same_state_ids,max_target_difference,finite_predictions
+Optical-only symmetric MLP,0,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_0/predictions_test.csv,134,134,True,True,True,0,True
+Optical-only symmetric MLP,1,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_1/predictions_test.csv,134,134,True,True,True,0,True
+Optical-only symmetric MLP,2,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_2/predictions_test.csv,134,134,True,True,True,0,True
+Optical-only symmetric MLP,3,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_3/predictions_test.csv,134,134,True,True,True,0,True
+Optical-only symmetric MLP,42,revision_round_20261116/comparison/runs/optical_only_symmetric_mlp/seed_42/predictions_test.csv,134,134,True,True,True,0,True
+Asymmetric-concatenation MLP,0,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_0/predictions_test.csv,134,134,True,True,True,0,True
+Asymmetric-concatenation MLP,1,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_1/predictions_test.csv,134,134,True,True,True,0,True
+Asymmetric-concatenation MLP,2,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_2/predictions_test.csv,134,134,True,True,True,0,True
+Asymmetric-concatenation MLP,3,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_3/predictions_test.csv,134,134,True,True,True,0,True
+Asymmetric-concatenation MLP,42,revision_round_20261116/comparison/runs/non_symmetric_concat_mlp/seed_42/predictions_test.csv,134,134,True,True,True,0,True
+CSP-Net,0,revision_round_20261116/comparison/runs/cspnet/seed_0/predictions_test.csv,134,134,True,True,True,0,True
+CSP-Net,1,revision_round_20261116/comparison/runs/cspnet/seed_1/predictions_test.csv,134,134,True,True,True,0,True
+CSP-Net,2,revision_round_20261116/comparison/runs/cspnet/seed_2/predictions_test.csv,134,134,True,True,True,0,True
+CSP-Net,3,revision_round_20261116/comparison/runs/cspnet/seed_3/predictions_test.csv,134,134,True,True,True,0,True
+CSP-Net,42,revision_round_20261116/comparison/runs/cspnet/seed_42/predictions_test.csv,134,134,True,True,True,0,True
+CIELAB mean,N/A,revision_round_20261116/deterministic_reference/predictions_test.csv,134,134,True,True,True,0,True
+Simplified single-constant K–M,0,physical_baseline_km_20261116/runs/seed_0/predictions.csv,134,134,True,True,True,0,True
+Simplified single-constant K–M,1,physical_baseline_km_20261116/runs/seed_1/predictions.csv,134,134,True,True,True,0,True
+Simplified single-constant K–M,2,physical_baseline_km_20261116/runs/seed_2/predictions.csv,134,134,True,True,True,0,True
+Simplified single-constant K–M,3,physical_baseline_km_20261116/runs/seed_3/predictions.csv,134,134,True,True,True,0,True
+Simplified single-constant K–M,42,physical_baseline_km_20261116/runs/seed_42/predictions.csv,134,134,True,True,True,0,True
+Reflectance mean,0,physical_baseline_km_20261116/runs/seed_0/reflectance_mean_predictions.csv,134,134,True,True,True,0,True
+Reflectance mean,1,physical_baseline_km_20261116/runs/seed_1/reflectance_mean_predictions.csv,134,134,True,True,True,0,True
+Reflectance mean,2,physical_baseline_km_20261116/runs/seed_2/reflectance_mean_predictions.csv,134,134,True,True,True,0,True
+Reflectance mean,3,physical_baseline_km_20261116/runs/seed_3/reflectance_mean_predictions.csv,134,134,True,True,True,0,True
+Reflectance mean,42,physical_baseline_km_20261116/runs/seed_42/reflectance_mean_predictions.csv,134,134,True,True,True,0,True

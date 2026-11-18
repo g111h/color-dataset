@@ -1,0 +1,14 @@
+{
+  "standalone_staged_git_export_passed": true,
+  "outer_workspace_required": false,
+  "archive_required": false,
+  "frozen_data_raw_hash_preserved": true,
+  "all_30_per_seed_metrics_recomputed": true,
+  "both_colour_differences_verified": true,
+  "full_and_ablation_checkpoints_reloaded": 20,
+  "exported_result_csvs_byte_identical": true,
+  "plot_loader_sources_verified": 112,
+  "tracked_files_at_least_50_MiB": [],
+  "new_training_calls": 0,
+  "maximum_checkpoint_prediction_difference": 0.0
+}

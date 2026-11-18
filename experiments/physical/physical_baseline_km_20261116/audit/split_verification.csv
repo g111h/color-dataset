@@ -1,0 +1,16 @@
+model,seed,train_n,val_n,test_n,saved_split_match,test_ids_match,truth_matches
+cspnet,0,628,134,134,True,True,True
+optical_only_symmetric_mlp,0,628,134,134,True,True,True
+non_symmetric_concat_mlp,0,628,134,134,True,True,True
+cspnet,1,628,134,134,True,True,True
+optical_only_symmetric_mlp,1,628,134,134,True,True,True
+non_symmetric_concat_mlp,1,628,134,134,True,True,True
+cspnet,2,628,134,134,True,True,True
+optical_only_symmetric_mlp,2,628,134,134,True,True,True
+non_symmetric_concat_mlp,2,628,134,134,True,True,True
+cspnet,3,628,134,134,True,True,True
+optical_only_symmetric_mlp,3,628,134,134,True,True,True
+non_symmetric_concat_mlp,3,628,134,134,True,True,True
+cspnet,42,628,134,134,True,True,True
+optical_only_symmetric_mlp,42,628,134,134,True,True,True
+non_symmetric_concat_mlp,42,628,134,134,True,True,True

@@ -1,0 +1,14 @@
+{
+  "python": "3.10.9",
+  "executable": "E:\\桌面\\python\\color-dataset\\.venv\\Scripts\\python.exe",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "torch": "2.13.0+cpu",
+  "colour": "0.4.6",
+  "new_training_runs": 0,
+  "plot_generation_calls": 0,
+  "colour_conversion_warnings": [
+    "Aligning \"D65\" illuminant shape to \"(360.0, 780.0, 1.0)\".",
+    "Aligning \"D65\" illuminant shape to \"CIE 1931 2 Degree Standard Observer\" colour matching functions shape."
+  ]
+}

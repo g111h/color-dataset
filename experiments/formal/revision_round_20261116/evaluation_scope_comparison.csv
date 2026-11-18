@@ -1,0 +1,4 @@
+evaluation,mean_de76,sample_sd,n_runs,test_n_mean,uncertainty
+Fresh combination-level CSP-Net,5.64342804812,0.091073777738,5,134.0,"training seeds, fixed split"
+State-held-out,7.4239598081,1.08537447744,5,203.8,"partition and training seeds, overlapping tests"
+Matched-size random control,5.98383437742,0.348157724044,5,203.8,"partition and training seeds, overlapping tests"
