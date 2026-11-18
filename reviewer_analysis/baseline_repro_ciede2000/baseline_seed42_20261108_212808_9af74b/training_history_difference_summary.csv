@@ -1,0 +1,13 @@
+﻿baseline,field,changed_epochs,max_absolute_difference
+optical_only_symmetric_mlp,epoch,0,0
+optical_only_symmetric_mlp,train_loss_normalized,0,0
+optical_only_symmetric_mlp,val_loss_normalized,61,1.0008242568027015e-09
+optical_only_symmetric_mlp,val_mae_Lab,6,4.76837158203125e-07
+optical_only_symmetric_mlp,val_delta_e76_mean,9,9.5367431640625e-07
+optical_only_symmetric_mlp,lr,0,0
+non_symmetric_concat_mlp,epoch,0,0
+non_symmetric_concat_mlp,train_loss_normalized,0,0
+non_symmetric_concat_mlp,val_loss_normalized,89,1.0008242568027015e-09
+non_symmetric_concat_mlp,val_mae_Lab,6,2.384185791015625e-07
+non_symmetric_concat_mlp,val_delta_e76_mean,5,4.76837158203125e-07
+non_symmetric_concat_mlp,lr,0,0

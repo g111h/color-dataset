@@ -1,0 +1,230 @@
+{
+  "historical_runs": [
+    {
+      "checkpoint": "color-dataset_reproduce_520_currentcode_olddata/outputs/cpu_seed_sweep/seed_0/best.pt",
+      "sha256": "e798e4f6dc4ef4b4d59c675d605d40508a8ffa2b9b53267251baa1310a9acf5a",
+      "training_seed": 0,
+      "split_seed": 0,
+      "pair_hidden_dim": 128,
+      "device_argument": "cpu",
+      "best_epoch": 150
+    },
+    {
+      "checkpoint": "color-dataset_reproduce_520_currentcode_olddata/outputs/cpu_seed_sweep/seed_1/best.pt",
+      "sha256": "f60d960966c0e184756d92a0071b1966c464008bcc0b763ae191782337daaa09",
+      "training_seed": 1,
+      "split_seed": 1,
+      "pair_hidden_dim": 128,
+      "device_argument": "cpu",
+      "best_epoch": 91
+    },
+    {
+      "checkpoint": "color-dataset_reproduce_520_currentcode_olddata/outputs/cpu_seed_sweep/seed_2/best.pt",
+      "sha256": "9dd3d2d9759c8e88b02e288f17349ca2cf10bbf182b4d6ebabc29acfd2271375",
+      "training_seed": 2,
+      "split_seed": 2,
+      "pair_hidden_dim": 128,
+      "device_argument": "cpu",
+      "best_epoch": 81
+    },
+    {
+      "checkpoint": "color-dataset_reproduce_520_currentcode_olddata/outputs/cpu_seed_sweep/seed_3/best.pt",
+      "sha256": "cc630c5f74f14299c5de2c9b91c44adb88dd4c5b3734f9d4892eb79fb3dd7786",
+      "training_seed": 3,
+      "split_seed": 3,
+      "pair_hidden_dim": 128,
+      "device_argument": "cpu",
+      "best_epoch": 108
+    },
+    {
+      "checkpoint": "color-dataset_reproduce_520_currentcode_olddata/outputs/cpu_tune_pair256_seeds/seed_0/best.pt",
+      "sha256": "933fd4957d3984873b6cf6f63c0fe7f4fe1bef277d28721a5d920bde2658526a",
+      "training_seed": 0,
+      "split_seed": 0,
+      "pair_hidden_dim": 256,
+      "device_argument": "cpu",
+      "best_epoch": 140
+    },
+    {
+      "checkpoint": "color-dataset_reproduce_520_currentcode_olddata/outputs/cpu_tune_pair256_seeds/seed_1/best.pt",
+      "sha256": "53baa9fcff14dbc52955c175cdb1c1f2e9c7b84bfe40480d57363ef10d1e740f",
+      "training_seed": 1,
+      "split_seed": 1,
+      "pair_hidden_dim": 256,
+      "device_argument": "cpu",
+      "best_epoch": 94
+    },
+    {
+      "checkpoint": "color-dataset_reproduce_520_currentcode_olddata/outputs/cpu_tune_pair256_seeds/seed_2/best.pt",
+      "sha256": "c450fe1d417b8ec55e1e5014f6767c0f8ff5d09b132372dc82e79f2a3a5ed174",
+      "training_seed": 2,
+      "split_seed": 2,
+      "pair_hidden_dim": 256,
+      "device_argument": "cpu",
+      "best_epoch": 88
+    },
+    {
+      "checkpoint": "color-dataset_reproduce_520_currentcode_olddata/outputs/cpu_tune_pair256_seeds/seed_3/best.pt",
+      "sha256": "f1f063b39e52043ae759e754edcfb062b17072eda7d6787447cb9428f7d736c3",
+      "training_seed": 3,
+      "split_seed": 3,
+      "pair_hidden_dim": 256,
+      "device_argument": "cpu",
+      "best_epoch": 131
+    },
+    {
+      "checkpoint": "color-dataset_reproduce_520_currentcode_olddata/outputs/cpu_fixedsplit_pair256_seeds/seed_0/best.pt",
+      "sha256": "f242dee53762d91297bb7f73bd6cccab8865b8e2def96342def56398fe977bc7",
+      "training_seed": 0,
+      "split_seed": 42,
+      "pair_hidden_dim": 256,
+      "device_argument": "cpu",
+      "best_epoch": 74
+    },
+    {
+      "checkpoint": "color-dataset_reproduce_520_currentcode_olddata/outputs/cpu_fixedsplit_pair256_seeds/seed_1/best.pt",
+      "sha256": "6ddbf28a0aa0b88cd4cacf3229f128af5c4881e47f782a12d6169b80b91ceb78",
+      "training_seed": 1,
+      "split_seed": 42,
+      "pair_hidden_dim": 256,
+      "device_argument": "cpu",
+      "best_epoch": 52
+    },
+    {
+      "checkpoint": "color-dataset_reproduce_520_currentcode_olddata/outputs/cpu_fixedsplit_pair256_seeds/seed_2/best.pt",
+      "sha256": "195a1c8b94bfbcc614067e3672f51f1714ef98a3bc1997130b993ec149d339cb",
+      "training_seed": 2,
+      "split_seed": 42,
+      "pair_hidden_dim": 256,
+      "device_argument": "cpu",
+      "best_epoch": 71
+    },
+    {
+      "checkpoint": "color-dataset_reproduce_520_currentcode_olddata/outputs/cpu_fixedsplit_pair256_seeds/seed_3/best.pt",
+      "sha256": "58fc926d1d480d749856caee4402c25cb15aa7905e0c08a0f5e1320ff952ac87",
+      "training_seed": 3,
+      "split_seed": 42,
+      "pair_hidden_dim": 256,
+      "device_argument": "cpu",
+      "best_epoch": 91
+    }
+  ],
+  "formal_checkpoint_sha256": "c34e54ba6169dfd0583436a9b9c27da510d8a51f7f40f3578de2a2ad15234494",
+  "formal_training_args": {
+    "train_csv": "data/Lab训练总表.csv",
+    "val_csv": "data/Lab验证总表.csv",
+    "test_csv": "",
+    "lab_csv": "data/Lab训练总表.csv",
+    "extra_lab_csv": [],
+    "rules_csv": "data/编号规则.csv",
+    "extra_rules_csv": [
+      "data/测试组编号.csv"
+    ],
+    "output_dir": "outputs/aaa_final",
+    "epochs": 300,
+    "batch_size": 64,
+    "lr": 0.002,
+    "weight_decay": 0.001,
+    "val_ratio": 0.15,
+    "test_ratio": 0.15,
+    "seed": 42,
+    "split_seed": null,
+    "device": "cuda",
+    "num_workers": 0,
+    "model": "residual-symmetric",
+    "pigment_hidden_dim": 64,
+    "pigment_output_dim": 64,
+    "pair_hidden_dim": 128,
+    "residual_blocks": 2,
+    "pigment_encoder": "flat",
+    "spectrum_min": 340.0,
+    "spectrum_max": 780.0,
+    "spectrum_step": 5.0,
+    "no_spectrum": false,
+    "spectrum_feature_mode": "reflectance",
+    "drop_input_feature": [],
+    "lab_target_mode": "direct",
+    "output_mode": "lab",
+    "predict_spectrum": false,
+    "target_spectrum_min": 340.0,
+    "target_spectrum_max": 780.0,
+    "target_spectrum_step": 10.0,
+    "spectrum_loss_weight": 0.1,
+    "spectrum_smoothness_loss_weight": 0.0,
+    "lab_from_spectrum_loss_weight": 0.0,
+    "dropout": 0.02,
+    "loss_fn": "mse",
+    "huber_beta": 1.0,
+    "delta_e_loss_weight": 0.0,
+    "grad_clip": 5.0,
+    "patience": 80,
+    "min_delta": 0.0001,
+    "augment_swap": false,
+    "use_legacy_pigment_id": false
+  },
+  "formal_model_config": {
+    "model": "residual-symmetric",
+    "lab_target_mode": "direct",
+    "numeric_dim": 107,
+    "pigment_hidden_dim": 64,
+    "pigment_output_dim": 64,
+    "pair_hidden_dim": 128,
+    "dropout": 0.02,
+    "residual_blocks": 2,
+    "loss_fn": "mse",
+    "huber_beta": 1.0,
+    "delta_e_loss_weight": 0.0,
+    "drop_input_features": [],
+    "spectrum_feature_mode": "reflectance",
+    "output_dim": 3,
+    "head_type": "split",
+    "pigment_encoder_type": "flat",
+    "metadata_dim": null,
+    "spectrum_dim": 0
+  },
+  "baseline_formal_seed": {
+    "train_csv": "data/Lab训练总表.csv",
+    "val_csv": "data/Lab验证总表.csv",
+    "test_csv": "",
+    "lab_csv": "data/Lab训练总表.csv",
+    "extra_lab_csv": [],
+    "rules_csv": "data/编号规则.csv",
+    "extra_rules_csv": [
+      "data/测试组编号.csv"
+    ],
+    "spectrum_min": 340.0,
+    "spectrum_max": 780.0,
+    "spectrum_step": 5.0,
+    "spectrum_feature_mode": "reflectance",
+    "no_spectrum": false,
+    "drop_input_feature": [],
+    "val_ratio": 0.15,
+    "test_ratio": 0.15,
+    "seed": 42,
+    "split_seed": null
+  },
+  "historical_csv": {
+    "file": "color-dataset/outputs/seed_sweep_flat_lab_results.csv",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "original_linked_run_directories_present": false,
+    "full_configuration_verified": false
+  },
+  "existing_bootstrap": {
+    "source": "color-dataset/data_process/16_CSP-Net分组误差与颜料响应分析.py:33,176,199",
+    "split": "validation",
+    "resampling_seed": 20260715,
+    "iterations": 10000,
+    "unit": "samples within MM/MP/PP, single checkpoint; not training seeds"
+  }
+}

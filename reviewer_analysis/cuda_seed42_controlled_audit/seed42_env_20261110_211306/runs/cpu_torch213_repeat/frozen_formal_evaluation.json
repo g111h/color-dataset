@@ -1,0 +1,20 @@
+[
+  {
+    "split": "val",
+    "mae_Lab": 2.918372669530597,
+    "mean_de76": 5.719655164922429,
+    "mean_de00": 4.058147112258937,
+    "max_abs_lab_difference_from_formal_saved_predictions": 1.1444091796875e-05,
+    "mean_abs_lab_difference_from_formal_saved_predictions": 1.4376284471198693e-06,
+    "checkpoint_sha256": "c34e54ba6169dfd0583436a9b9c27da510d8a51f7f40f3578de2a2ad15234494"
+  },
+  {
+    "split": "test",
+    "mae_Lab": 2.6161150426525084,
+    "mean_de76": 5.199316802135453,
+    "mean_de00": 3.80926985722175,
+    "max_abs_lab_difference_from_formal_saved_predictions": 1.9073486328125e-05,
+    "mean_abs_lab_difference_from_formal_saved_predictions": 3.355652538698111e-06,
+    "checkpoint_sha256": "c34e54ba6169dfd0583436a9b9c27da510d8a51f7f40f3578de2a2ad15234494"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "original_cuda_training_replayed": false,
+  "reason": "User confirms original training was on a collaborator computer; original environment not accessible or version-locked locally",
+  "local_cuda_torch_available": false,
+  "local_gpu": "RTX 2060",
+  "new_cpu_diagnostic_trainings": 2,
+  "cpu213_history_and_final_metrics_exactly_match_previous_cpu_batch": true,
+  "initial_parameters_and_first_training_batch_match_across_cpu_builds": true,
+  "adamw_defaults_match_across_cpu_builds": true,
+  "non_torch_compared_package_files_identical": true,
+  "shared_tqdm_source": "vendor/tqdm, identical code in both diagnostic runs; version strings come from installed dist metadata",
+  "frozen_formal_checkpoint_evaluated_on_both_cpu_builds": true,
+  "protected_original_files": 779,
+  "all_original_files_unchanged": true,
+  "input_and_source_hashes_verified": true,
+  "inference": "CPU software-build sensitivity observed; original CUDA-vs-CPU training gap is not causally isolated",
+  "local_cuda_preflight": "requested CUDA explicitly; exited without training or CPU fallback"
+}

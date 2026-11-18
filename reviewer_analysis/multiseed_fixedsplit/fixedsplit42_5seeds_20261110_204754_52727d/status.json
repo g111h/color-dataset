@@ -1,0 +1,5 @@
+{
+  "status": "failed",
+  "error_type": "AssertionError",
+  "error": "\nNot equal to tolerance rtol=0, atol=1e-12\n\nMismatched elements: 4 / 9 (44.4%)\nMax absolute difference among violations: 4.574296497139585e-11\nMax relative difference among violations: 3.616343410310317e-12\n ACTUAL: array([  6.905579,  13.631213,  12.648955,  27.248898,   8.955224,\n        10.071404,   9.315608,  20.305025,  17.164179])\n DESIRED: array([  6.905579,  13.631213,  12.648955,  27.248898,   8.955224,\n        10.071404,   9.315608,  20.305025,  17.164179])"
+}

@@ -1,0 +1,5 @@
+﻿run,role,environment,best_epoch,trained_epochs,val_mean_de76,test_mean_de76,test_median_de76,test_p95_de76,precision
+old_formal,training_run,original collaborator CUDA environment; versions unknown,69,149,5.719655513763428,5.199316024780273,4.598911285400391,11.439631462097168,original trainer float32 aggregation
+previous_cpu_batch,training_run,PyTorch 2.13.0+cpu,52,132,5.854764938354492,5.712731838226318,5.064766883850098,12.636825561523438,original trainer float32 aggregation
+cpu_torch213_repeat,training_run,PyTorch 2.13.0+cpu,52,132,5.854764938354492,5.712731838226318,5.064766883850098,12.636825561523438,original trainer float32 aggregation
+cpu_torch291_control,training_run,PyTorch 2.9.1+cpu,52,132,5.8581767082214355,5.738210201263428,4.955165386199951,13.267544746398926,original trainer float32 aggregation

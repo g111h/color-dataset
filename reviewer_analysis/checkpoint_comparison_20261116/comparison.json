@@ -1,0 +1,169 @@
+{
+  "checkpoint_hashes": {
+    "old": "c34e54ba6169dfd0583436a9b9c27da510d8a51f7f40f3578de2a2ad15234494",
+    "new": "d37b4446a5132b22fd38a9311a6294449888f8b953e650ed4fc31b878515a33d"
+  },
+  "input_hashes": {
+    "archived_training_table.csv": "004909459e078b3cd6f3b6d4fe70b5d5d1a565f14e3c1974a13a1b2f00de4bcb",
+    "rules_0.csv": "7ced00d701d969ff7424aa8b3cd352c0418715ff438516b92cb0e94cc9327201",
+    "rules_1.csv": "df943d6bf19a68adf9aa5be18b19c098208c680ee03ffe22e2fc8cbdb7c6e679"
+  },
+  "args_differences": {
+    "device": [
+      "cuda",
+      "cpu"
+    ],
+    "lab_csv": [
+      "data/Lab训练总表.csv",
+      "E:\\桌面\\python\\color-dataset\\color-dataset\\reviewer_analysis\\multiseed_fixedsplit\\fixedsplit42_5seeds_20261110_204832_bc5039\\inputs\\archived_training_table.csv"
+    ],
+    "output_dir": [
+      "outputs/aaa_final",
+      "E:\\桌面\\python\\color-dataset\\color-dataset\\reviewer_analysis\\multiseed_fixedsplit\\fixedsplit42_5seeds_20261110_204832_bc5039\\runs\\cspnet\\seed_42"
+    ],
+    "split_seed": [
+      null,
+      42
+    ],
+    "train_csv": [
+      "data/Lab训练总表.csv",
+      "E:\\桌面\\python\\color-dataset\\color-dataset\\reviewer_analysis\\multiseed_fixedsplit\\fixedsplit42_5seeds_20261110_204832_bc5039\\inputs\\archived_training_table.csv"
+    ],
+    "extra_rules_csv": [
+      [
+        "data/测试组编号.csv"
+      ],
+      [
+        "E:\\桌面\\python\\color-dataset\\color-dataset\\reviewer_analysis\\multiseed_fixedsplit\\fixedsplit42_5seeds_20261110_204832_bc5039\\inputs\\rules_1.csv"
+      ]
+    ],
+    "rules_csv": [
+      "data/编号规则.csv",
+      "E:\\桌面\\python\\color-dataset\\color-dataset\\reviewer_analysis\\multiseed_fixedsplit\\fixedsplit42_5seeds_20261110_204832_bc5039\\inputs\\rules_0.csv"
+    ]
+  },
+  "model_config_differences": [],
+  "encoder_differences": [
+    ".metadata_by_code.C11-2.5.颜料配方",
+    ".metadata_by_code.C11-1.颜料配方",
+    ".metadata_by_code.C11-4.颜料配方",
+    ".metadata_by_code.C11-3.颜料配方",
+    ".metadata_by_code.C11-2.颜料配方"
+  ],
+  "target_scaler_differences": [],
+  "split_sizes": [
+    {
+      "train": 628,
+      "val": 134,
+      "test": 134
+    },
+    {
+      "train": 628,
+      "val": 134,
+      "test": 134
+    }
+  ],
+  "new_environment": {
+    "python": "3.10.9",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "executable": "E:\\桌面\\python\\color-dataset\\.venv\\Scripts\\python.exe",
+    "torch": "2.13.0+cpu",
+    "numpy": "2.2.6",
+    "colour_science": "0.4.6",
+    "device": "cpu",
+    "cuda_build": null,
+    "cuda_available": false,
+    "threads": 6,
+    "interop_threads": 6,
+    "deterministic_algorithms": false,
+    "cudnn_deterministic": false,
+    "cudnn_benchmark": false,
+    "adamw_signature": "(params: collections.abc.Iterable[torch.Tensor] | collections.abc.Iterable[dict[str, typing.Any]] | collections.abc.Iterable[tuple[str, torch.Tensor]], lr: float | torch.Tensor = 0.001, betas: tuple[float | torch.Tensor, float | torch.Tensor] = (0.9, 0.999), eps: float = 1e-08, weight_decay: float = 0.01, amsgrad: bool = False, *, maximize: bool = False, foreach: bool | None = None, capturable: bool = False, differentiable: bool = False, fused: bool | None = None) -> None"
+  },
+  "splits": {
+    "val": {
+      "n_old": 134,
+      "n_new": 134,
+      "same_id_set": true,
+      "same_order": false,
+      "max_target_difference": 0.0
+    },
+    "test": {
+      "n_old": 134,
+      "n_new": 134,
+      "same_id_set": true,
+      "same_order": false,
+      "max_target_difference": 0.0
+    }
+  },
+  "source_comparison": [
+    {
+      "file": "data.py",
+      "snapshot_sha256": "c02a11d246bc446af74ebabd323c1c286792c0b1a9bf28b25afc3a4a0f97d360",
+      "archive_sha256": "c02a11d246bc446af74ebabd323c1c286792c0b1a9bf28b25afc3a4a0f97d360",
+      "equal": true
+    },
+    {
+      "file": "features.py",
+      "snapshot_sha256": "753d4585d3a585b7dc8fcb7464ee187fd122f46b82a8aee20abad0ff0e541895",
+      "archive_sha256": "753d4585d3a585b7dc8fcb7464ee187fd122f46b82a8aee20abad0ff0e541895",
+      "equal": true
+    },
+    {
+      "file": "model.py",
+      "snapshot_sha256": "7b32d45488d068802a218491e0ff3c23778d3ca04575fa3ae3017964bd5153d0",
+      "archive_sha256": "7b32d45488d068802a218491e0ff3c23778d3ca04575fa3ae3017964bd5153d0",
+      "equal": true
+    },
+    {
+      "file": "predict.py",
+      "snapshot_sha256": "3714648d1193331f3fb468424b5cec303f963cb79ce1b90d30db6084d62bd66f",
+      "archive_sha256": "3714648d1193331f3fb468424b5cec303f963cb79ce1b90d30db6084d62bd66f",
+      "equal": true
+    },
+    {
+      "file": "spectrum_lab.py",
+      "snapshot_sha256": "f3c107a67462a47a02a00b45125561b637beda6fefc489c27b68c62be8440328",
+      "archive_sha256": "f3c107a67462a47a02a00b45125561b637beda6fefc489c27b68c62be8440328",
+      "equal": true
+    },
+    {
+      "file": "train.py",
+      "snapshot_sha256": "c3d9459f9789699d690e8fe20f0488a7a5d4818072e793c18864c5d6cde1a6b9",
+      "archive_sha256": "c3d9459f9789699d690e8fe20f0488a7a5d4818072e793c18864c5d6cde1a6b9",
+      "equal": true
+    },
+    {
+      "file": "__init__.py",
+      "snapshot_sha256": "387af22db0206f420fd7912015512d751d7e008013a4cec3dabafd11f7605476",
+      "archive_sha256": "387af22db0206f420fd7912015512d751d7e008013a4cec3dabafd11f7605476",
+      "equal": true
+    }
+  ],
+  "weights": {
+    "tensor_count": 38,
+    "same_keys": true,
+    "same_shapes": true,
+    "different_tensor_count": 38,
+    "parameter_elements": 128067
+  },
+  "old_selection": {
+    "recorded_best_epoch": 69,
+    "replayed_best_epoch": 69,
+    "recorded_best_val": 5.719655513763428,
+    "replayed_best_val": 5.719655513763428,
+    "trained_epochs": 149
+  },
+  "new_selection": {
+    "recorded_best_epoch": 52,
+    "replayed_best_epoch": 52,
+    "recorded_best_val": 5.854764938354492,
+    "replayed_best_val": 5.854764938354492,
+    "trained_epochs": 132
+  },
+  "encoded_features": {
+    "codes_with_saved_lab_and_spectrum": 48,
+    "all_identical": true,
+    "metadata_code_count": 61
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "python": "3.10.9",
+  "python_executable": "E:\\桌面\\python\\color-dataset\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "torch": "2.13.0+cpu",
+  "numpy": "2.2.6",
+  "colour_science": "0.4.6",
+  "cuda_build": null,
+  "cuda_available": false,
+  "device": "cpu",
+  "torch_threads": 6,
+  "torch_interop_threads": 6,
+  "deterministic_algorithms": false,
+  "cudnn_deterministic": false,
+  "cudnn_benchmark": false,
+  "adamw_signature": "(params: collections.abc.Iterable[torch.Tensor] | collections.abc.Iterable[dict[str, typing.Any]] | collections.abc.Iterable[tuple[str, torch.Tensor]], lr: float | torch.Tensor = 0.001, betas: tuple[float | torch.Tensor, float | torch.Tensor] = (0.9, 0.999), eps: float = 1e-08, weight_decay: float = 0.01, amsgrad: bool = False, *, maximize: bool = False, foreach: bool | None = None, capturable: bool = False, differentiable: bool = False, fused: bool | None = None) -> None",
+  "scheduler_signature": "(optimizer: 'Optimizer', mode: \"Literal['min', 'max']\" = 'min', factor: 'float' = 0.1, patience: 'int' = 10, threshold: 'float' = 0.0001, threshold_mode: \"Literal['rel', 'abs']\" = 'rel', cooldown: 'int' = 0, min_lr: 'list[float] | float' = 0, eps: 'float' = 1e-08) -> 'None'",
+  "historical_environment": "not recorded; bitwise identity is not assumed"
+}

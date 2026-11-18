@@ -1,0 +1,5 @@
+{
+  "status": "failed",
+  "error_type": "AssertionError",
+  "error": "\nArrays are not equal\n\nMismatched elements: 54 / 402 (13.4%)\nMax absolute difference among violations: 7.105427357601002e-15\nMax relative difference among violations: 5.295353655096947e-16\n ACTUAL: array([[ 34.495495,  26.05631 ,   9.769577],\n       [ 37.25579 ,  35.44678 ,  25.275473],\n       [ 58.616978,   2.973491,  41.276676],...\n DESIRED: array([[ 34.495495,  26.056311,   9.769577],\n       [ 37.255791,  35.446781,  25.275473],\n       [ 58.616978,   2.973491,  41.276676],..."
+}

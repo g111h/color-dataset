@@ -1,0 +1,150 @@
+{
+  "status": "passed",
+  "data_sha256": "004909459e078b3cd6f3b6d4fe70b5d5d1a565f14e3c1974a13a1b2f00de4bcb",
+  "split_sizes": [
+    628,
+    134,
+    134
+  ],
+  "protected_original_files": 84,
+  "all_original_files_unchanged": true,
+  "all_legacy_metrics_match_formal_exactly": true,
+  "both_full_training_histories_match_formal_exactly": false,
+  "checkpoint_selection_used_delta_e00": false,
+  "reference_cases": 34,
+  "reference_tolerance": 5e-05,
+  "reference_max_absolute_error": 4.9498977271467126e-05,
+  "validation_checks": [
+    {
+      "baseline": "cielab_arithmetic_mean",
+      "split": "val",
+      "saved_checkpoint_or_rule_matches_csv_exactly": true,
+      "both_metrics_recomputed_from_exported_lab": true,
+      "legacy_metrics_match_formal_exactly": true
+    },
+    {
+      "baseline": "cielab_arithmetic_mean",
+      "split": "test",
+      "saved_checkpoint_or_rule_matches_csv_exactly": true,
+      "both_metrics_recomputed_from_exported_lab": true,
+      "legacy_metrics_match_formal_exactly": true
+    },
+    {
+      "baseline": "optical_only_symmetric_mlp",
+      "split": "val",
+      "saved_checkpoint_or_rule_matches_csv_exactly": true,
+      "both_metrics_recomputed_from_exported_lab": true,
+      "legacy_metrics_match_formal_exactly": true
+    },
+    {
+      "baseline": "optical_only_symmetric_mlp",
+      "split": "test",
+      "saved_checkpoint_or_rule_matches_csv_exactly": true,
+      "both_metrics_recomputed_from_exported_lab": true,
+      "legacy_metrics_match_formal_exactly": true
+    },
+    {
+      "baseline": "non_symmetric_concat_mlp",
+      "split": "val",
+      "saved_checkpoint_or_rule_matches_csv_exactly": true,
+      "both_metrics_recomputed_from_exported_lab": true,
+      "legacy_metrics_match_formal_exactly": true
+    },
+    {
+      "baseline": "non_symmetric_concat_mlp",
+      "split": "test",
+      "saved_checkpoint_or_rule_matches_csv_exactly": true,
+      "both_metrics_recomputed_from_exported_lab": true,
+      "legacy_metrics_match_formal_exactly": true
+    }
+  ],
+  "training": {
+    "optical_only_symmetric_mlp": {
+      "best_epoch": 106,
+      "trained_epochs": 186,
+      "parameters": 53315,
+      "full_training_history_matches_formal_exactly": false
+    },
+    "non_symmetric_concat_mlp": {
+      "best_epoch": 128,
+      "trained_epochs": 208,
+      "parameters": 35971,
+      "full_training_history_matches_formal_exactly": false
+    }
+  },
+  "training_history_difference_summary": [
+    {
+      "baseline": "optical_only_symmetric_mlp",
+      "field": "epoch",
+      "changed_epochs": 0,
+      "max_absolute_difference": 0
+    },
+    {
+      "baseline": "optical_only_symmetric_mlp",
+      "field": "train_loss_normalized",
+      "changed_epochs": 0,
+      "max_absolute_difference": 0
+    },
+    {
+      "baseline": "optical_only_symmetric_mlp",
+      "field": "val_loss_normalized",
+      "changed_epochs": 61,
+      "max_absolute_difference": 1.0008242568027015e-09
+    },
+    {
+      "baseline": "optical_only_symmetric_mlp",
+      "field": "val_mae_Lab",
+      "changed_epochs": 6,
+      "max_absolute_difference": 4.76837158203125e-07
+    },
+    {
+      "baseline": "optical_only_symmetric_mlp",
+      "field": "val_delta_e76_mean",
+      "changed_epochs": 9,
+      "max_absolute_difference": 9.5367431640625e-07
+    },
+    {
+      "baseline": "optical_only_symmetric_mlp",
+      "field": "lr",
+      "changed_epochs": 0,
+      "max_absolute_difference": 0
+    },
+    {
+      "baseline": "non_symmetric_concat_mlp",
+      "field": "epoch",
+      "changed_epochs": 0,
+      "max_absolute_difference": 0
+    },
+    {
+      "baseline": "non_symmetric_concat_mlp",
+      "field": "train_loss_normalized",
+      "changed_epochs": 0,
+      "max_absolute_difference": 0
+    },
+    {
+      "baseline": "non_symmetric_concat_mlp",
+      "field": "val_loss_normalized",
+      "changed_epochs": 89,
+      "max_absolute_difference": 1.0008242568027015e-09
+    },
+    {
+      "baseline": "non_symmetric_concat_mlp",
+      "field": "val_mae_Lab",
+      "changed_epochs": 6,
+      "max_absolute_difference": 2.384185791015625e-07
+    },
+    {
+      "baseline": "non_symmetric_concat_mlp",
+      "field": "val_delta_e76_mean",
+      "changed_epochs": 5,
+      "max_absolute_difference": 4.76837158203125e-07
+    },
+    {
+      "baseline": "non_symmetric_concat_mlp",
+      "field": "lr",
+      "changed_epochs": 0,
+      "max_absolute_difference": 0
+    }
+  ],
+  "postprocessing_recovery": "Training completed before an Infinity JSON sentinel serialization error. Finalized and independently verified using saved checkpoints, without retraining. Infinity scheduler sentinels are explicitly serialized as strings."
+}

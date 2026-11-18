@@ -1,0 +1,52 @@
+{
+  "original_figure_bin_width_degrees": 2,
+  "bins": 180,
+  "original_figure_rule": "counts > 0; no chroma threshold; all finite-Lab rows, including 48 extra single-pigment input records outside the 896 combination manifest",
+  "saved_svg_annotations": [
+    "Hue coverage: 330° / 360° (91.7%) -->"
+  ],
+  "unused_helper_default_width_degrees": 5,
+  "unused_helper_rule": "counts >= max(2, ceil(0.004*N)); not called by main or draw_hue_histogram",
+  "unused_helper_diagnostic_results": {
+    "archived_D65_2deg": [
+      335.0,
+      93.05555555555556
+    ],
+    "current_source_A_2deg": [
+      310.0,
+      86.11111111111111
+    ]
+  },
+  "git_data_versions": [
+    {
+      "revision": "dd43bb7^",
+      "rows": 944,
+      "occupied_bins_all_rows": 165,
+      "first_sample_Lab": [
+        30.834553083560294,
+        9.800201092309752,
+        7.888211593238326
+      ]
+    },
+    {
+      "revision": "dd43bb7",
+      "rows": 944,
+      "occupied_bins_all_rows": 170,
+      "first_sample_Lab": [
+        29.5959596045,
+        8.79995863522,
+        5.65743812177
+      ]
+    },
+    {
+      "revision": "1db6ded",
+      "rows": 944,
+      "occupied_bins_all_rows": 165,
+      "first_sample_Lab": [
+        30.834553083560294,
+        9.800201092309752,
+        7.888211593238326
+      ]
+    }
+  ]
+}

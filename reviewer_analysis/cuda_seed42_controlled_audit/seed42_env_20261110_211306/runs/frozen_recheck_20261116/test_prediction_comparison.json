@@ -1,0 +1,11 @@
+{
+  "n_test": 134,
+  "same_sample_ids": true,
+  "same_sample_order": false,
+  "max_abs_target_difference": 0.0,
+  "saved_predictions_mean_de76_float64": 5.199316625950516,
+  "saved_csv_delta_e76_mean": 5.199316625274829,
+  "reinference_mean_de76": 5.199317031772347,
+  "max_abs_prediction_difference": 1.52587890625e-05,
+  "mean_abs_prediction_difference": 3.414960642952231e-06
+}

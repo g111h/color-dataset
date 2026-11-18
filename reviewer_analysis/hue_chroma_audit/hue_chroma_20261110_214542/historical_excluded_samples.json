@@ -1,0 +1,25 @@
+{
+  "git_before": "0ecc3ff^",
+  "git_after": "0ecc3ff",
+  "before_rows": 960,
+  "after_rows": 944,
+  "removed_labels": [
+    "C1-1+C11-1",
+    "C1-1+C11-2",
+    "C1-1+C11-3",
+    "C1-1+C11-4",
+    "C1-1+C12-1",
+    "C1-1+C12-2",
+    "C1-1+C12-3",
+    "C1-1+C12-4",
+    "C1-2+C11-1",
+    "C1-2+C11-2",
+    "C1-2+C11-3",
+    "C1-2+C11-4",
+    "C1-2+C12-1",
+    "C1-2+C12-2",
+    "C1-2+C12-3",
+    "C1-2+C12-4"
+  ],
+  "removed_labels_in_analysis": 0
+}

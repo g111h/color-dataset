@@ -1,0 +1,8 @@
+{
+  "status": "complete",
+  "best_epoch": 52,
+  "trained_epochs": 132,
+  "seconds": 49.57799999997951,
+  "checkpoint_sha256": "a1f86b58e5ee8d99126cc3487d29ec1dced41d93361a935e3966c6157f6fff9b",
+  "selection": "original validation mean Delta E76 and min_delta only"
+}

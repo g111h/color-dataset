@@ -1,0 +1,41 @@
+{
+  "run_id": "fixedsplit42_5seeds_20261110_204832_bc5039",
+  "model": "cspnet",
+  "training_seed": 42,
+  "split_seed": 42,
+  "data_sha256": "004909459e078b3cd6f3b6d4fe70b5d5d1a565f14e3c1974a13a1b2f00de4bcb",
+  "train_options": {
+    "epochs": 300,
+    "batch_size": 64,
+    "lr": 0.002,
+    "weight_decay": 0.001,
+    "dropout": 0.02,
+    "hidden_dim": 128,
+    "embedding_dim": 64,
+    "patience": 80,
+    "min_delta": 0.0001,
+    "grad_clip": 5.0,
+    "loss_fn": "mse",
+    "huber_beta": 1.0,
+    "lr_scheduler_patience": 20
+  },
+  "environment": {
+    "python": "3.10.9",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "executable": "E:\\桌面\\python\\color-dataset\\.venv\\Scripts\\python.exe",
+    "torch": "2.13.0+cpu",
+    "numpy": "2.2.6",
+    "colour_science": "0.4.6",
+    "device": "cpu",
+    "cuda_build": null,
+    "cuda_available": false,
+    "threads": 6,
+    "interop_threads": 6,
+    "deterministic_algorithms": false,
+    "cudnn_deterministic": false,
+    "cudnn_benchmark": false,
+    "adamw_signature": "(params: collections.abc.Iterable[torch.Tensor] | collections.abc.Iterable[dict[str, typing.Any]] | collections.abc.Iterable[tuple[str, torch.Tensor]], lr: float | torch.Tensor = 0.001, betas: tuple[float | torch.Tensor, float | torch.Tensor] = (0.9, 0.999), eps: float = 1e-08, weight_decay: float = 0.01, amsgrad: bool = False, *, maximize: bool = False, foreach: bool | None = None, capturable: bool = False, differentiable: bool = False, fused: bool | None = None) -> None"
+  },
+  "seed_policy": "reset separately for this model before initialization",
+  "old_formal_model": false
+}

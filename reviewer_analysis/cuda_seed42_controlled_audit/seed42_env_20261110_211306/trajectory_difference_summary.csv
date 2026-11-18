@@ -1,0 +1,10 @@
+﻿comparison,metric,common_epochs,different_epochs,first_different_epoch,max_absolute_difference
+repeat_vs_cpu_batch,train_mse_normalized,132,0,,0.0
+repeat_vs_cpu_batch,val_mean_de76,132,0,,0.0
+repeat_vs_cpu_batch,lr,132,0,,0.0
+torch213_vs_old_formal,train_mse_normalized,132,132,1,0.014837131473668823
+torch213_vs_old_formal,val_mean_de76,132,132,1,2.026669979095459
+torch213_vs_old_formal,lr,132,26,56,0.001
+torch291_vs_torch213,train_mse_normalized,132,132,1,0.0020253709309799653
+torch291_vs_torch213,val_mean_de76,132,132,1,0.29555749893188477
+torch291_vs_torch213,lr,132,0,,0.0

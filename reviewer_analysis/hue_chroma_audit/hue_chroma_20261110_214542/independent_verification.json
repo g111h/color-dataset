@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "method": "independent Python math.hypot/atan2 and integer-bin sets; not NumPy histogram",
+  "n": 896,
+  "results": [
+    {
+      "threshold": 0,
+      "n": 896,
+      "bins": 170,
+      "percent": 94.44444444444444
+    },
+    {
+      "threshold": 5,
+      "n": 842,
+      "bins": 165,
+      "percent": 91.66666666666666
+    },
+    {
+      "threshold": 10,
+      "n": 741,
+      "bins": 158,
+      "percent": 87.77777777777777
+    },
+    {
+      "threshold": 20,
+      "n": 493,
+      "bins": 119,
+      "percent": 66.11111111111111
+    }
+  ],
+  "mean_chroma": 25.47323800339295,
+  "median_chroma": 21.86922128298748
+}

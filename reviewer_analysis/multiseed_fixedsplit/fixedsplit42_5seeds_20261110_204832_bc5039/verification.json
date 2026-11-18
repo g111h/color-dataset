@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "completed_independent_trainings": 15,
+  "seeds_per_model": 5,
+  "fixed_split_seed": 42,
+  "split_sizes": [
+    628,
+    134,
+    134
+  ],
+  "same_test_ids_and_ground_truth": true,
+  "all_original_files_unchanged": true,
+  "protected_original_file_count": 498,
+  "changed_original_files": [],
+  "network_and_trainer_snapshots_unchanged": true,
+  "all_checkpoint_selection_replays_passed": true,
+  "all_checkpoint_reload_predictions_exact": true,
+  "exported_metric_roundtrip_verified": true,
+  "test_or_delta_e00_used_for_selection": false,
+  "per_seed_aggregation_not_pooled": true,
+  "ci_method": "Student t, seed metric unit, n=5, df=4",
+  "source_and_input_hashes_verified": true,
+  "independent_read_only_verification": "passed; see independent_verification.json and verify_completed.py",
+  "executed_driver_sha256": "2cdf50e6ea9940994fa4e1cd54ae86feaed0200dc0faa253a98f8903939cda84",
+  "event_log_note": "Original diagnostic validation_progress labels include occasional final evaluation calls. progress_with_evaluation_phase.jsonl annotates call phases without modifying the as-executed log. The wrapper now labels val/test explicitly for future runs; no training or statistic changed."
+}

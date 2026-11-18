@@ -1,0 +1,80 @@
+{
+  "optical_only_symmetric_mlp": {
+    "adamw_defaults": {
+      "lr": 0.002,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.001,
+      "amsgrad": false,
+      "maximize": false,
+      "foreach": null,
+      "capturable": false,
+      "differentiable": false,
+      "fused": null,
+      "decoupled_weight_decay": true
+    },
+    "scheduler_state_at_last_evaluation": {
+      "factor": 0.5,
+      "default_min_lr": 0,
+      "min_lrs": [
+        0
+      ],
+      "patience": 20,
+      "cooldown": 0,
+      "eps": 1e-08,
+      "last_epoch": 186,
+      "_last_lr": [
+        0.00025
+      ],
+      "mode_worse": "Infinity",
+      "mode": "min",
+      "threshold": 0.0001,
+      "threshold_mode": "rel",
+      "best": 6.495194911956787,
+      "cooldown_counter": 0,
+      "num_bad_epochs": 17
+    }
+  },
+  "non_symmetric_concat_mlp": {
+    "adamw_defaults": {
+      "lr": 0.002,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.001,
+      "amsgrad": false,
+      "maximize": false,
+      "foreach": null,
+      "capturable": false,
+      "differentiable": false,
+      "fused": null,
+      "decoupled_weight_decay": true
+    },
+    "scheduler_state_at_last_evaluation": {
+      "factor": 0.5,
+      "default_min_lr": 0,
+      "min_lrs": [
+        0
+      ],
+      "patience": 20,
+      "cooldown": 0,
+      "eps": 1e-08,
+      "last_epoch": 208,
+      "_last_lr": [
+        0.000125
+      ],
+      "mode_worse": "Infinity",
+      "mode": "min",
+      "threshold": 0.0001,
+      "threshold_mode": "rel",
+      "best": 5.50343656539917,
+      "cooldown_counter": 0,
+      "num_bad_epochs": 17
+    }
+  }
+}

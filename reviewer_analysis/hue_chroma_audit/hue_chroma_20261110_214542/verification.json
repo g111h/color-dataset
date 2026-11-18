@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "original_files_protected": 893,
+  "all_original_files_unchanged": true,
+  "raw_calculator_files_verified": 896,
+  "primary_D65_spectral_provenance_verified": true,
+  "current_A_rows_verified": true,
+  "identical_retained_ID_sets": true,
+  "original_loader_ID_selection_matches": true,
+  "histogram_and_floor_binning_match": true,
+  "predictions_used": false,
+  "RGB_used_for_statistics": false,
+  "new_figures_generated": false,
+  "training_or_data_edits": false
+}

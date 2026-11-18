@@ -1,0 +1,3 @@
+﻿version,path,sha256,rows_in_file,selected_samples,extra_single_rows_excluded,occupied_bins_all_944,occupied_bins_retained_896,occupancy_896_percent
+archived_D65_2deg,E:\桌面\python\color-dataset\color-dataset_reproduce_520_currentcode_olddata\data\Lab训练总表.csv,004909459e078b3cd6f3b6d4fe70b5d5d1a565f14e3c1974a13a1b2f00de4bcb,944,896,48,170,170,94.444444444444443
+current_source_A_2deg,E:\桌面\python\color-dataset\color-dataset\data\Lab训练总表.csv,8e3c95a5640f7fcf25b9bb535604cc9d45651d0bf8ba7c963539f5f6bb4c4071,944,896,48,165,165,91.666666666666671

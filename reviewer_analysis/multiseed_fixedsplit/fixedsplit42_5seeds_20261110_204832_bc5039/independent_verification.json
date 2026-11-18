@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "independent_runs": 15,
+  "training_seeds": [
+    0,
+    1,
+    2,
+    3,
+    42
+  ],
+  "shared_test_sample_ids": 134,
+  "verified_test_metric_values": 135,
+  "verified_mean_sd_ci_rows": 27,
+  "all_initial_torch_rng_states_match_training_seeds": true,
+  "unique_checkpoint_files": 15,
+  "protected_original_files_unchanged": 498,
+  "verification_command": "./.venv/Scripts/python.exe -B color-dataset/reviewer_analysis/multiseed_fixedsplit/verify_completed.py color-dataset\\reviewer_analysis\\multiseed_fixedsplit\\fixedsplit42_5seeds_20261110_204832_bc5039"
+}

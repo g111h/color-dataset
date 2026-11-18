@@ -1,0 +1,33 @@
+{
+  "primary_data": "color-dataset_reproduce_520_currentcode_olddata/data/Lab训练总表.csv",
+  "primary_data_sha256": "004909459e078b3cd6f3b6d4fe70b5d5d1a565f14e3c1974a13a1b2f00de4bcb",
+  "current_alternative_data": "color-dataset/data/Lab训练总表.csv",
+  "current_alternative_sha256": "8e3c95a5640f7fcf25b9bb535604cc9d45651d0bf8ba7c963539f5f6bb4c4071",
+  "retained_ID_manifest": "color-dataset/reviewer_analysis/baseline_repro_ciede2000/baseline_seed42_20261108_212808_9af74b/split_manifest.csv",
+  "ID_manifest_sha256": "54b45b16db1699bd7cb30e990e693e638166d56a921be35bfad7984e6fd5dbcd",
+  "n": 896,
+  "selection": "exact formal manifest sample IDs; matches original load_mix_records IDs",
+  "coverage_uses": "saved archived float64 Lab derived from real measured spectra; no predictions or RGB values",
+  "D65_provenance_check_max_abs_difference": 4.998668146072305e-11,
+  "source_A_provenance_check_max_abs_difference": 0.0,
+  "spectral_check": "existing reflectance_to_lab, raw/baseline*100, stored 200–800nm grid, D65/CIE1931 2deg, smooth=False; validation only",
+  "spectral_grid_nm": [
+    200.0,
+    800.0,
+    1.0
+  ],
+  "boundary_distance_min_deg_D65": 3.298968083598197e-05,
+  "boundary_distance_min_deg_A": 0.0032046726304884032,
+  "quantiles": "NumPy linear interpolation",
+  "hue_for_C_zero": "undefined and excluded",
+  "bin_intervals": "[2k,2k+2), k=0..179; hue modulo360",
+  "python": "3.10.9",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "source_files_sha256": {
+    "color-dataset/data_process/13_sRGB色相与彩度分布总览.py": "4a712a695a7241d33a2bb2570af9c374a50674c8e311d797eefacb50d4757663",
+    "color-dataset/data_process/04_训练总表.py": "a5a5922c9a7d5de408b5fdd5d3d20704020a20034dee017f0935decff9605a15",
+    "color-dataset/src/color_mix/spectrum_lab.py": "f3c107a67462a47a02a00b45125561b637beda6fefc489c27b68c62be8440328",
+    "color-dataset/src/color_mix/data.py": "c02a11d246bc446af74ebabd323c1c286792c0b1a9bf28b25afc3a4a0f97d360"
+  }
+}

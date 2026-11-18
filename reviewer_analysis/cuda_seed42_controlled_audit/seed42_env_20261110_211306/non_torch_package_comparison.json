@@ -1,0 +1,44 @@
+{
+  "numpy": {
+    "global_files": 510,
+    "venv_files": 510,
+    "all_compared_bytes_identical": true,
+    "different_files": []
+  },
+  "numpy.libs": {
+    "global_files": 2,
+    "venv_files": 2,
+    "all_compared_bytes_identical": true,
+    "different_files": []
+  },
+  "pandas": {
+    "global_files": 1459,
+    "venv_files": 1459,
+    "all_compared_bytes_identical": true,
+    "different_files": []
+  },
+  "pandas.libs": {
+    "global_files": 1,
+    "venv_files": 1,
+    "all_compared_bytes_identical": true,
+    "different_files": []
+  },
+  "colour": {
+    "global_files": 668,
+    "venv_files": 668,
+    "all_compared_bytes_identical": true,
+    "different_files": []
+  },
+  "scipy": {
+    "global_files": 1027,
+    "venv_files": 1027,
+    "all_compared_bytes_identical": true,
+    "different_files": []
+  },
+  "scipy.libs": {
+    "global_files": 1,
+    "venv_files": 1,
+    "all_compared_bytes_identical": true,
+    "different_files": []
+  }
+}

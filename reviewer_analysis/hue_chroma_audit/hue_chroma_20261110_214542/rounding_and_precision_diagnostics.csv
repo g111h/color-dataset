@@ -1,0 +1,13 @@
+﻿version,method,occupied_2deg_bins
+archived_D65_2deg,stored_float64,170
+archived_D65_2deg,float32_cast,170
+archived_D65_2deg,Lab_rounded_2dp,170
+archived_D65_2deg,hue_rounded_0dp_then_mod360,173
+archived_D65_2deg,hue_rounded_1dp_then_mod360,169
+archived_D65_2deg,hue_rounded_2dp_then_mod360,170
+current_source_A_2deg,stored_float64,165
+current_source_A_2deg,float32_cast,165
+current_source_A_2deg,Lab_rounded_2dp,165
+current_source_A_2deg,hue_rounded_0dp_then_mod360,166
+current_source_A_2deg,hue_rounded_1dp_then_mod360,164
+current_source_A_2deg,hue_rounded_2dp_then_mod360,165
