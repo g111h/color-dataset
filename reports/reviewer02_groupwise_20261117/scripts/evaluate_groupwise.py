@@ -136,6 +136,8 @@ def md(headers,rows):
 
 
 def main():
+    if (ROOT / 'audit/integrity_before.json').exists():
+        raise SystemExit('Historical report is protected. Rebuild with: python -B scripts/rebuild_report.py groupwise --output reports/recomputed_groupwise')
     for folder in ['results','audit']:
         (ROOT/folder).mkdir(parents=True,exist_ok=True)
     protect()
@@ -146,10 +148,10 @@ def main():
     protocol=read_json(FORMAL/'comparison/protocol.json')
     assert sha(data_path)==protocol['data_sha256']
     data=read_csv(data_path)
-    old_path=WORK / 'outputs/aaa_final/best.pt'
+    old_path=FORMAL / 'comparison/inputs/formal_cspnet_reference.pt'
     SOURCES.add(old_path)
     old=torch.load(old_path,map_location='cpu',weights_only=False)
-    old_metrics=read_json(old_path.parent/'metrics.json')
+    old_metrics=read_json(FORMAL / 'comparison/inputs/formal_cspnet_metrics.json')
     args=old['training_args'].copy()
     assert args['seed']==42 and args['split_seed'] is None
     args.update(lab_csv=str(data_path),train_csv=str(data_path),
@@ -367,7 +369,7 @@ def main():
     report+='## 来源与版本\n\n'
     report+='附件给出的5.20/4.60/11.44/2.62/56.72%对应历史原始checkpoint，因此指定输出文件报告该版本。当前论文采用的5.64五种子版本另存current_five_seed文件，两个版本分别保留。'
     report+='训练入口位于冻结源码src/color_mix/train.py，evaluate与predict流程使用原编码器和目标逆标准化。指标复用scripts/evaluate_baselines.py中的delta_e76及aggregate_metrics。'
-    report+='原始权重使用color-dataset/outputs/aaa_final/best.pt，历史预测使用comparison/inputs/formal_cspnet_test_predictions.csv，数据使用comparison/inputs/archived_training_table.csv。'
+    report+='原始权重使用comparison/inputs/formal_cspnet_reference.pt冻结副本，历史预测使用comparison/inputs/formal_cspnet_test_predictions.csv，数据使用comparison/inputs/archived_training_table.csv。'
     report+='原始seed=42、split_seed=None有效回退42，按无序状态对分组划分，628/134/134。本次通过原划分函数恢复并与保存清单逐项比对。\n\n'
     report+='## 数值核验\n\n'
     report+=f'48个状态分类与编号规则核对一致，896个组合的组数量与任务提供数值相符。历史预测和当前清单测试成员与目标相同，历史保存行序不同，导出保留历史顺序并按ID对应。'

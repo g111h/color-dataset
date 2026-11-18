@@ -129,7 +129,13 @@ if __name__ == '__main__':
         write(OUT / 'integrity_before.json', before)
         (OUT / 'git_before.txt').write_text(git_status(), encoding='utf-8')
     base = torch.load(MAIN / 'comparison/runs/cspnet/seed_0/best.pt', map_location='cpu', weights_only=False)
-    splits = trainer._load_record_splits(argparse.Namespace(**base['training_args']))[:3]
+    resolved = dict(base['training_args'])
+    inputs = MAIN / 'comparison/inputs'
+    resolved.update(lab_csv=str(inputs / 'archived_training_table.csv'),
+                    train_csv=str(inputs / 'archived_training_table.csv'),
+                    rules_csv=str(inputs / 'rules_0.csv'),
+                    extra_rules_csv=[str(inputs / 'rules_1.csv')])
+    splits = trainer._load_record_splits(argparse.Namespace(**resolved))[:3]
     RECORDS = {r.label: r for part in splits for r in part}
     assert len(RECORDS) == len({r.pair_key for r in RECORDS.values()}) == 896
     assert len({c for r in RECORDS.values() for c in (r.color_a, r.color_b)}) == 48

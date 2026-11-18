@@ -1,0 +1,17 @@
+[
+  {
+    "report": "baseline",
+    "numeric_results_identical": true,
+    "rows": 48
+  },
+  {
+    "report": "ablation",
+    "numeric_results_identical": true,
+    "rows": 36
+  },
+  {
+    "report": "groupwise",
+    "numeric_results_identical": true,
+    "rows": 4
+  }
+]

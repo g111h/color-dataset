@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "main_pytest",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "help_train",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "help_predict",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "help_evaluate_baselines",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "help_spectrum_to_lab",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "help_candidate_generation",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "simplified_physical_tests",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "spectral_sensitivity_tests",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "five_seed_metrics_and_20_checkpoints",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild_baseline",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild_ablation",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild_groupwise",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "formal_summary_import",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "baseline_plot_loader",
+      "exit_code": 0,
+      "passed": true
+    }
+  ],
+  "outer_workspace_required": false,
+  "archive_required_for_evaluation": false,
+  "untracked_historical_driver_required_for_evaluation": false,
+  "formal_training_repeated": false,
+  "optional_layered_physical_environment": "not part of this export test; separately verified locally with its pinned environment and upstream sources"
+}

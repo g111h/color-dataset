@@ -97,6 +97,8 @@ def load_metrics_function():
 
 
 def main():
+    if (OUT / 'audit/integrity_before.json').exists():
+        raise SystemExit('Historical report is protected. Rebuild with: python -B scripts/rebuild_report.py baseline --output reports/recomputed_baseline')
     for directory in ['tables/latex', 'audit']:
         (OUT / directory).mkdir(parents=True, exist_ok=True)
     check()

@@ -14,7 +14,15 @@ dependencies = [
   "tqdm>=4.66",
   "colour-science>=0.4.4",
   "matplotlib>=3.8",
+  "scipy>=1.10",
 ]
+
+[project.optional-dependencies]
+dev = ["pytest>=7,<10"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

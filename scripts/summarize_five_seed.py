@@ -40,6 +40,28 @@ def metrics(pred,true):
     result['de00_lt2_percent']=float(100*np.mean(de00<2))
     return result,de76,de00
 
+def align_predictions(frame,manifest,expected,targets,seed):
+    """Validate identity/targets and recover state IDs for minimal custom CSVs."""
+    required={'sample_id',*TRUE,*PRED}
+    missing=required-set(frame.columns)
+    if missing:raise ValueError(f'Missing prediction columns: {sorted(missing)}')
+    if len(frame)!=len(expected) or not frame.sample_id.is_unique or set(frame.sample_id)!=set(expected):
+        raise ValueError('Prediction sample IDs must match the fixed test manifest exactly, without duplicates.')
+    frame=frame.set_index('sample_id').loc[expected].reset_index()
+    for column,value in [('training_seed',seed),('split_seed',42),('split','test')]:
+        if column in frame and not frame[column].eq(value).all():
+            raise ValueError(f'Incorrect {column}; expected {value!r}.')
+    metadata=manifest.set_index('sample_id').loc[expected]
+    for column in ['color_a','color_b']:
+        values=metadata[column].to_numpy()
+        if column in frame and not np.array_equal(frame[column].to_numpy(),values):
+            raise ValueError(f'{column} disagrees with the fixed sample identities.')
+        frame[column]=values
+    np.testing.assert_array_equal(frame[TRUE].to_numpy(float),targets)
+    if not np.isfinite(frame[PRED].to_numpy(float)).all():
+        raise ValueError('Prediction Lab values must be finite.')
+    return frame
+
 def verify_inference(folder,frame):
     import torch
     sys.path.insert(0,str(FORMAL/'comparison/source_snapshot/archive_project/src'))
@@ -96,11 +118,7 @@ def main():
         for seed in SEEDS:
             folder=runs/f'seed_{seed}';path=folder/'predictions_test.csv'
             frame=pd.read_csv(path,encoding='utf-8-sig',float_precision='round_trip')
-            assert len(frame)==134 and frame.sample_id.is_unique and set(frame.sample_id)==set(expected)
-            frame=frame.set_index('sample_id').loc[expected].reset_index()
-            if 'training_seed' in frame:assert frame.training_seed.eq(seed).all()
-            if 'split_seed' in frame:assert frame.split_seed.eq(42).all()
-            if 'split' in frame:assert frame['split'].eq('test').all()
+            frame=align_predictions(frame,manifest,expected,targets,seed)
             true=frame[TRUE].to_numpy(float);pred=frame[PRED].to_numpy(float)
             np.testing.assert_array_equal(true,targets)
             if aligned_true is None:aligned_true=true
@@ -110,6 +128,8 @@ def main():
             for column,actual in [('de76',de76),('de00',de00)]:
                 if column in frame:np.testing.assert_allclose(frame[column],actual,rtol=0,atol=1e-10)
             checkpoint=folder/'best.pt'
+            if (not args.runs_root or args.verify_inference) and not checkpoint.is_file():
+                raise FileNotFoundError(f'Required checkpoint is missing: {checkpoint}')
             if checkpoint.exists():
                 digest=sha(checkpoint)
                 if 'checkpoint_sha256' in frame:assert frame.checkpoint_sha256.eq(digest).all()

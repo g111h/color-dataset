@@ -97,6 +97,8 @@ def markdown(headers, rows):
 
 
 def main():
+    if (ROOT / 'audit/integrity_before.json').exists():
+        raise SystemExit('Historical report is protected. Rebuild with: python -B scripts/rebuild_report.py ablation --output reports/recomputed_ablation')
     for folder in ['audit', 'tables', 'predictions', 'latex']:
         (ROOT / folder).mkdir(parents=True, exist_ok=True)
     protect()

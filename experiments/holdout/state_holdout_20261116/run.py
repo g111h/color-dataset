@@ -15,7 +15,7 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parent
 WORK = next(p for p in Path(__file__).resolve().parents if (p / 'pyproject.toml').is_file() and (p / 'src/color_mix').is_dir())
 PROJECT = WORK
-BATCH = PROJECT / 'reviewer_analysis/multiseed_fixedsplit/fixedsplit42_5seeds_20261110_204832_bc5039'
+BATCH = PROJECT / 'experiments/formal/revision_round_20261116/comparison'
 sys.path.insert(0, str(PROJECT / 'src'))
 import numpy as np
 import pandas as pd

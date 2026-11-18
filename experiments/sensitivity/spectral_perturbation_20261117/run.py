@@ -117,7 +117,11 @@ def injected_splits(splits, target_by_id):
 
 def base_args(seed=0):
     values = read_json(FORMAL / f'comparison/runs/cspnet/seed_{seed}/resolved_training_args.json')
-    values.update(seed=seed, split_seed=42, device='cpu')
+    # Saved configurations are provenance, not portable absolute input paths.
+    values.update(seed=seed, split_seed=42, device='cpu',
+                  lab_csv=str(SOURCE_CSV), train_csv=str(SOURCE_CSV),
+                  rules_csv=str(FORMAL / 'comparison/inputs/rules_0.csv'),
+                  extra_rules_csv=[str(FORMAL / 'comparison/inputs/rules_1.csv')])
     return argparse.Namespace(**values)
 
 

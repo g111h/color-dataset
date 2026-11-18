@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent
 WORK = next(p for p in Path(__file__).resolve().parents if (p / 'pyproject.toml').is_file() and (p / 'src/color_mix').is_dir())
 PROJECT = WORK
 ARCHIVE = WORK / 'archive/reproduction/color-dataset_reproduce_520_currentcode_olddata'
-OLD = PROJECT / 'reviewer_analysis/multiseed_fixedsplit/fixedsplit42_5seeds_20261110_204832_bc5039'
+OLD = ROOT / 'comparison'
 spec = importlib.util.spec_from_file_location('existing_driver', OLD / 'run_multiseed_driver.py')
 driver = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(driver)
