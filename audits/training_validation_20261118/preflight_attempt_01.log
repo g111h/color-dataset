@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Temp\csp_fresh_train_27keeb3p\scripts\train_five_seed.py", line 169, in <module>
+    if __name__=='__main__':main()
+  File "C:\Users\hp\AppData\Local\Temp\csp_fresh_train_27keeb3p\scripts\train_five_seed.py", line 61, in main
+    output.mkdir(parents=True)
+  File "E:\python\lib\pathlib.py", line 1175, in mkdir
+    self._accessor.mkdir(self, mode)
+FileExistsError: [WinError 183] ���ļ��Ѵ���ʱ���޷��������ļ���: 'C:\\Users\\hp\\AppData\\Local\\Temp\\csp_fresh_train_27keeb3p\\experiments\\new_runs\\independent_five_seed_validation'

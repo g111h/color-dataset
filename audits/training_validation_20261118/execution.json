@@ -1,0 +1,13 @@
+{
+  "command": [
+    "E:\\桌面\\python\\color-dataset\\.venv\\Scripts\\python.exe",
+    "-B",
+    "scripts/train_five_seed.py",
+    "--output",
+    "experiments/new_runs/independent_five_seed_validation"
+  ],
+  "working_directory": "C:\\Users\\hp\\AppData\\Local\\Temp\\csp_fresh_train_k6ezl_k4",
+  "git_export": "staged index",
+  "archive_present": false,
+  "untracked_reviewer_driver_present": false
+}

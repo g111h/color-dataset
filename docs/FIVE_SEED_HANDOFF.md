@@ -56,6 +56,14 @@ python -m venv .venv
 
 ## 如何更新另一位同学的 5.19 版本
 
+当前 5.64 流程已有独立训练入口，且五种子全部从头验证通过：
+
+```powershell
+python -B scripts/train_five_seed.py --output experiments/new_runs/cspnet_five_seed
+```
+
+这条命令复跑当前冻结 CPU 流程，不会自动切换成同学的原始 5.19 训练环境或源码。详细验证见 `audits/training_validation_20261118/REPORT.md`。
+
 1. 在对方自己的原始源码和训练环境中重复训练；使用上述五个训练 seed，保持划分、输入、标准化、超参数和验证选模规则固定。每个 seed 都从头初始化，不能把同一 checkpoint 重复推理五次称为五种子训练。
 2. 保留每个 seed 的实际源码版本、环境、配置、权重、验证选模记录和测试预测。不要根据测试成绩挑选 seed。不同源码/环境与本轮不一致时明确注明。
 3. 若使用同一 134 个冻结测试 ID，可将结果组织为 `seed_0/...` 至 `seed_42/...`，每个目录至少提供 `predictions_test.csv`，列为 `sample_id,true_L,true_a,true_b,pred_L,pred_a,pred_b`；可附加 `training_seed,split_seed,split`。样本 ID 与目标应对应本仓库冻结数据，不能只按行序拼接。

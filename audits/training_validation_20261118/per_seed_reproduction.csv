@@ -1,0 +1,11 @@
+﻿training_seed,split,n_samples,predictions_and_metrics_exact,max_absolute_difference,model_tensors_exact,training_history_exact,initial_rng_exact,best_epoch_new,best_epoch_reference,epochs_new,epochs_reference
+0,val,134,True,0,True,True,True,86,86,166,166
+0,test,134,True,0,True,True,True,86,86,166,166
+1,val,134,True,0,True,True,True,61,61,141,141
+1,test,134,True,0,True,True,True,61,61,141,141
+2,val,134,True,0,True,True,True,89,89,169,169
+2,test,134,True,0,True,True,True,89,89,169,169
+3,val,134,True,0,True,True,True,84,84,164,164
+3,test,134,True,0,True,True,True,84,84,164,164
+42,val,134,True,0,True,True,True,52,52,132,132
+42,test,134,True,0,True,True,True,52,52,132,132

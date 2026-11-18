@@ -1,0 +1,34 @@
+{
+  "training_pipeline_passed": true,
+  "five_complete_trainings": true,
+  "training_seeds": [
+    0,
+    1,
+    2,
+    3,
+    42
+  ],
+  "split_seed": 42,
+  "split_sizes": [
+    628,
+    134,
+    134
+  ],
+  "device": "cpu",
+  "epochs_limit": 300,
+  "early_stopping_used": true,
+  "warm_start": false,
+  "old_checkpoint_used_for_initialization": false,
+  "archive_required": false,
+  "outer_source_required": false,
+  "untracked_driver_required": false,
+  "all_histories_exact": true,
+  "all_model_tensors_exact": true,
+  "all_initial_rng_exact": true,
+  "all_validation_and_test_predictions_exact": true,
+  "all_45_test_statistics_exact": true,
+  "protected_files_unchanged": true,
+  "retained_output": "experiments/new_runs/cspnet_migration_validation_20261118",
+  "scope": "full CSP-Net five seeds; baselines and ablations were not retrained",
+  "portability_limit": "same current CPU runtime; does not establish old CUDA training equivalence or arbitrary-runtime bitwise reproducibility"
+}

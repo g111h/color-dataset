@@ -23,7 +23,25 @@ python -B scripts/rebuild_report.py groupwise --output reports/recomputed_groupw
 
 每次选择不存在的新输出目录。三项报告重建使用原评估函数，建立新的文件保护基线，输出独立文件；不训练、不覆盖历史结果、不改旧完整性清单。不要在报告保护核验期间同时修改仓库文件。
 
-历史报告目录中的直接执行入口已加提示：它们不应在原输出目录再次运行。迁移前 README 命令是历史记录，运行以这里的新入口为准。正式训练原入口仍是历史运行记录：默认拒绝覆盖完成目录，fresh 训练依赖历史输入/本地 archive，不作为同学克隆后的开箱即用训练命令。本次验证未重新训练正式模型。
+历史报告目录中的直接执行入口已加提示：它们不应在原输出目录再次运行。迁移前 README 命令是历史记录，运行以这里的新入口为准。旧正式训练脚本仍作为原实验记录保留；从头训练使用下面的新入口。
+
+## 完整 CSP-Net 五种子从头训练
+
+```powershell
+python -B scripts/train_five_seed.py --output experiments/new_runs/cspnet_five_seed
+```
+
+训练种子固定为 0、1、2、3、42，划分种子固定 42；CPU、6 个计算/interop 线程、最多 300 epochs、原早停及验证选模规则。训练数据、规则、源码均从仓库内冻结包复制到新输出。每个种子重新初始化，不读取旧模型参数作为初始权重。
+
+可先检查输入、划分和标准化：
+
+```powershell
+python -B scripts/train_five_seed.py --validate-only --output experiments/new_runs/cspnet_preflight
+```
+
+预检也建立独立目录，正式训练应选择另一个新目录。完整训练输出包含五个 checkpoint、RNG、配置、历史、验证/测试预测，以及 `per_seed_metrics.csv`、`summary_both_metrics.csv`。`experiments/new_runs/` 默认不纳入 Git。
+
+2026-11-18 已在独立 Git 导出目录从头完成五种子训练，并核对全部参数张量、初始 RNG、训练历史与验证/测试预测逐值一致。环境见 `audits/training_validation_20261118/environment.json`。该结论针对当前 CPU 运行环境；并不保证任意软硬件版本逐位相同。
 
 光谱敏感性与协调报告读取保存的训练配置时，现已将运行所需输入路径解析到仓库内冻结数据。保存 JSON 和 checkpoint 中的旧绝对路径仍保留为历史证据，不直接拿来打开文件。
 
@@ -47,4 +65,4 @@ python -B experiments/physical/physical_layer_km_20261116/tests/test_forward_mod
 
 ## 验证范围
 
-本次检查覆盖测试、模型重载、两种色差汇总、基线/消融/分组报告重建、命令行帮助和独立 Git 导出。原有可视化/资料整理脚本数量较多，未逐一重新生成所有图件。历史 checkpoint 的从头训练复现差异仍未解决，不能由此次运行检查推出新旧训练等价。
+检查覆盖测试、模型重载、两种色差汇总、基线/消融/分组报告重建、命令行帮助、独立 Git 导出，以及当前完整 CSP-Net 的五种子从头训练。基线和消融没有在此次再次训练。原有可视化/资料整理脚本未逐一重新生成。历史 5.19 CUDA 训练与当前 5.64 流程之间的差异仍未解决，不能据此推出新旧训练等价。

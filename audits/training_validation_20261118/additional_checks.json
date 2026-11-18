@@ -1,0 +1,8 @@
+{
+  "preflight_only_passed": true,
+  "preflight_training_calls": 0,
+  "existing_output_refused_without_overwrite": true,
+  "post_training_independent_inference_checkpoints": 5,
+  "post_training_max_Lab_difference": 0.0,
+  "main_tests_passed": 26
+}

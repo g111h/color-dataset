@@ -1,0 +1,54 @@
+{"event": "training_started", "elapsed_seconds": 0.18699999997625127, "model": "cspnet", "training_seed": 0}
+{"event": "validation_progress", "elapsed_seconds": 8.795999999972992, "model": "cspnet", "training_seed": 0, "epoch": 1, "validation_mean_de76": 15.535414695739746}
+{"event": "validation_progress", "elapsed_seconds": 14.89000000001397, "model": "cspnet", "training_seed": 0, "epoch": 25, "validation_mean_de76": 6.742478370666504}
+{"event": "validation_progress", "elapsed_seconds": 20.92099999997299, "model": "cspnet", "training_seed": 0, "epoch": 50, "validation_mean_de76": 5.984703063964844}
+{"event": "validation_progress", "elapsed_seconds": 26.78100000001723, "model": "cspnet", "training_seed": 0, "epoch": 75, "validation_mean_de76": 5.662013530731201}
+{"event": "validation_progress", "elapsed_seconds": 33.26500000001397, "model": "cspnet", "training_seed": 0, "epoch": 100, "validation_mean_de76": 5.618265151977539}
+{"event": "validation_progress", "elapsed_seconds": 39.23399999999674, "model": "cspnet", "training_seed": 0, "epoch": 125, "validation_mean_de76": 5.753715991973877}
+{"event": "validation_progress", "elapsed_seconds": 45.18699999997625, "model": "cspnet", "training_seed": 0, "epoch": 150, "validation_mean_de76": 5.698112964630127}
+{"event": "training_finished", "elapsed_seconds": 49.34299999999348, "model": "cspnet", "training_seed": 0, "best_epoch": 86, "trained_epochs": 166, "seconds": 49.16}
+{"event": "training_started", "elapsed_seconds": 49.78100000001723, "model": "cspnet", "training_seed": 1}
+{"event": "validation_progress", "elapsed_seconds": 51.25, "model": "cspnet", "training_seed": 1, "epoch": 1, "validation_mean_de76": 14.97586441040039}
+{"event": "validation_progress", "elapsed_seconds": 57.15600000001723, "model": "cspnet", "training_seed": 1, "epoch": 25, "validation_mean_de76": 7.05352783203125}
+{"event": "validation_progress", "elapsed_seconds": 63.20299999997951, "model": "cspnet", "training_seed": 1, "epoch": 50, "validation_mean_de76": 6.296668529510498}
+{"event": "validation_progress", "elapsed_seconds": 69.46799999999348, "model": "cspnet", "training_seed": 1, "epoch": 75, "validation_mean_de76": 5.936600208282471}
+{"event": "validation_progress", "elapsed_seconds": 75.89000000001397, "model": "cspnet", "training_seed": 1, "epoch": 100, "validation_mean_de76": 6.2045698165893555}
+{"event": "validation_progress", "elapsed_seconds": 82.17099999997299, "model": "cspnet", "training_seed": 1, "epoch": 125, "validation_mean_de76": 6.26019811630249}
+{"event": "training_finished", "elapsed_seconds": 86.68699999997625, "model": "cspnet", "training_seed": 1, "best_epoch": 61, "trained_epochs": 141, "seconds": 36.91}
+{"event": "training_started", "elapsed_seconds": 86.70299999997951, "model": "cspnet", "training_seed": 2}
+{"event": "validation_progress", "elapsed_seconds": 88.18699999997625, "model": "cspnet", "training_seed": 2, "epoch": 1, "validation_mean_de76": 13.985687255859375}
+{"event": "validation_progress", "elapsed_seconds": 93.98399999999674, "model": "cspnet", "training_seed": 2, "epoch": 25, "validation_mean_de76": 6.120770454406738}
+{"event": "validation_progress", "elapsed_seconds": 100.20299999997951, "model": "cspnet", "training_seed": 2, "epoch": 50, "validation_mean_de76": 5.921769142150879}
+{"event": "validation_progress", "elapsed_seconds": 106.54599999997299, "model": "cspnet", "training_seed": 2, "epoch": 75, "validation_mean_de76": 5.590141773223877}
+{"event": "validation_progress", "elapsed_seconds": 112.81199999997625, "model": "cspnet", "training_seed": 2, "epoch": 100, "validation_mean_de76": 6.014370441436768}
+{"event": "validation_progress", "elapsed_seconds": 119.23399999999674, "model": "cspnet", "training_seed": 2, "epoch": 125, "validation_mean_de76": 5.7840046882629395}
+{"event": "validation_progress", "elapsed_seconds": 125.375, "model": "cspnet", "training_seed": 2, "epoch": 150, "validation_mean_de76": 5.804177284240723}
+{"event": "training_finished", "elapsed_seconds": 130.31199999997625, "model": "cspnet", "training_seed": 2, "best_epoch": 89, "trained_epochs": 169, "seconds": 43.61}
+{"event": "training_started", "elapsed_seconds": 130.3279999999795, "model": "cspnet", "training_seed": 3}
+{"event": "validation_progress", "elapsed_seconds": 131.85899999999674, "model": "cspnet", "training_seed": 3, "epoch": 1, "validation_mean_de76": 14.612133979797363}
+{"event": "validation_progress", "elapsed_seconds": 137.73399999999674, "model": "cspnet", "training_seed": 3, "epoch": 25, "validation_mean_de76": 6.9111127853393555}
+{"event": "validation_progress", "elapsed_seconds": 143.8279999999795, "model": "cspnet", "training_seed": 3, "epoch": 50, "validation_mean_de76": 6.346648693084717}
+{"event": "validation_progress", "elapsed_seconds": 149.84299999999348, "model": "cspnet", "training_seed": 3, "epoch": 75, "validation_mean_de76": 6.0495452880859375}
+{"event": "validation_progress", "elapsed_seconds": 156.0, "model": "cspnet", "training_seed": 3, "epoch": 100, "validation_mean_de76": 6.2139482498168945}
+{"event": "validation_progress", "elapsed_seconds": 162.48399999999674, "model": "cspnet", "training_seed": 3, "epoch": 125, "validation_mean_de76": 6.077935695648193}
+{"event": "validation_progress", "elapsed_seconds": 169.2029999999795, "model": "cspnet", "training_seed": 3, "epoch": 150, "validation_mean_de76": 6.077957630157471}
+{"event": "training_finished", "elapsed_seconds": 172.98399999999674, "model": "cspnet", "training_seed": 3, "best_epoch": 84, "trained_epochs": 164, "seconds": 42.66}
+{"event": "training_started", "elapsed_seconds": 173.01500000001397, "model": "cspnet", "training_seed": 42}
+{"event": "validation_progress", "elapsed_seconds": 174.59299999999348, "model": "cspnet", "training_seed": 42, "epoch": 1, "validation_mean_de76": 15.134344100952148}
+{"event": "validation_progress", "elapsed_seconds": 181.48399999999674, "model": "cspnet", "training_seed": 42, "epoch": 25, "validation_mean_de76": 6.927407264709473}
+{"event": "validation_progress", "elapsed_seconds": 187.96799999999348, "model": "cspnet", "training_seed": 42, "epoch": 50, "validation_mean_de76": 6.162374019622803}
+{"event": "validation_progress", "elapsed_seconds": 194.34299999999348, "model": "cspnet", "training_seed": 42, "epoch": 75, "validation_mean_de76": 6.049429416656494}
+{"event": "validation_progress", "elapsed_seconds": 200.375, "model": "cspnet", "training_seed": 42, "epoch": 100, "validation_mean_de76": 6.15544319152832}
+{"event": "validation_progress", "elapsed_seconds": 206.420999999973, "model": "cspnet", "training_seed": 42, "epoch": 125, "validation_mean_de76": 6.271503925323486}
+{"event": "training_finished", "elapsed_seconds": 208.35899999999674, "model": "cspnet", "training_seed": 42, "best_epoch": 52, "trained_epochs": 132, "seconds": 35.34}
+{"event": "all_completed", "elapsed_seconds": 208.420999999973, "completed_trainings": 5}
+          metric      mean  sample_sd  ci95_low  ci95_high  n_seeds  n_test
+         mae_Lab  2.801853   0.052316  2.736894   2.866811        5     134
+       de76_mean  5.643428   0.091074  5.530345   5.756511        5     134
+     de76_median  5.041360   0.249189  4.731951   5.350769        5     134
+        de76_p95 12.088027   0.402126 11.588721  12.587332        5     134
+de76_lt5_percent 50.000000   3.655955 45.460532  54.539468        5     134
+       de00_mean  4.158337   0.105638  4.027170   4.289504        5     134
+     de00_median  3.645150   0.175015  3.427841   3.862459        5     134
+        de00_p95  9.076552   0.431246  8.541089   9.612015        5     134
+de00_lt5_percent 69.253731   1.931669 66.855248  71.652215        5     134

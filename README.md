@@ -14,6 +14,14 @@ python -B scripts/summarize_five_seed.py --output reports/recomputed_five_seed_5
 
 该命令无需外层工作区、复现副本或历史审稿目录，直接从仓库内冻结预测复算两种色差。附加 `--verify-inference` 可重载完整模型及消融 checkpoint 核对预测。输出必须为尚不存在的新目录。
 
+迁移后的完整 CSP-Net 五种子从头训练已在独立 Git 导出目录验证，与原正式五种子的参数、训练历史和预测逐值一致。使用当前 CPU 协议执行：
+
+```bash
+python -B scripts/train_five_seed.py --output experiments/new_runs/cspnet_five_seed
+```
+
+该入口不依赖外层归档，也不加载旧权重初始化。它只训练完整 CSP-Net 的五个种子，不重新训练基线或消融。验证记录见 [从头训练报告](audits/training_validation_20261118/REPORT.md)。
+
 历史 `outputs/aaa_final/best.pt` 对应约 **5.1993** 的单次模型，继续独立保留。其重新推理可复现，不等于从头训练已经复现；同种子新旧训练结果差异尚未解释。下方原始项目使用说明保留，不能当作本次五种子实验的完整协议。
 
 这是一个用于训练颜料 1:1 混合正向模型的 PyTorch 项目。
