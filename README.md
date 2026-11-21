@@ -1,5 +1,9 @@
 # 颜料 1:1 混合 Lab 预测
 
+## 指定五种子的 GPU baseline（2026-11-21）
+
+训练种子 **17、31、42、54、94** 的 baseline 已完成：两种学习型方法各从头训练五次，另计算三种确定性方法。与本轮 CSP-Net 使用相同 CUDA 环境及固定划分，双色差对比、五组逐次指标与预测见 [实验报告](reports/baselines_seeds_17_31_42_54_94_20261121/README.md)。训练入口为 `scripts/train_baseline_seeds.py`，具体命令见 [运行与检查说明](docs/RUNNING_AND_CHECKS.md)。
+
 ## 五随机种子正式结果与协作入口（2026-11-18）
 
 迁移后的安装、测试、报告重建入口见 [运行与检查说明](docs/RUNNING_AND_CHECKS.md)。历史报告请选择新目录重建，不直接覆盖原审计结果。

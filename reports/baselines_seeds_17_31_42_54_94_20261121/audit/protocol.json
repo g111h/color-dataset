@@ -1,0 +1,64 @@
+{
+  "training_seeds": [
+    17,
+    31,
+    42,
+    54,
+    94
+  ],
+  "split_seed": 42,
+  "split_sizes": [
+    628,
+    134,
+    134
+  ],
+  "data_sha256": "004909459e078b3cd6f3b6d4fe70b5d5d1a565f14e3c1974a13a1b2f00de4bcb",
+  "reference": "/home/jovyan/color-dataset-songela/experiments/new_runs/gpu_seeds_17_31_42_54_94_VLE7Wt",
+  "train_options": {
+    "epochs": 300,
+    "batch_size": 64,
+    "lr": 0.002,
+    "weight_decay": 0.001,
+    "dropout": 0.02,
+    "hidden_dim": 128,
+    "embedding_dim": 64,
+    "patience": 80,
+    "min_delta": 0.0001,
+    "grad_clip": 5.0,
+    "loss_fn": "mse",
+    "huber_beta": 1.0,
+    "lr_scheduler_patience": 20
+  },
+  "resolved_data_config": {
+    "train_csv": "/home/jovyan/color-dataset-songela/experiments/new_runs/baselines_seeds_17_31_42_54_94_20261121/inputs/archived_training_table.csv",
+    "val_csv": "data/Lab验证总表.csv",
+    "test_csv": "",
+    "lab_csv": "/home/jovyan/color-dataset-songela/experiments/new_runs/baselines_seeds_17_31_42_54_94_20261121/inputs/archived_training_table.csv",
+    "extra_lab_csv": [],
+    "rules_csv": "/home/jovyan/color-dataset-songela/experiments/new_runs/baselines_seeds_17_31_42_54_94_20261121/inputs/rules_0.csv",
+    "extra_rules_csv": [
+      "/home/jovyan/color-dataset-songela/experiments/new_runs/baselines_seeds_17_31_42_54_94_20261121/inputs/rules_1.csv"
+    ],
+    "spectrum_min": 340.0,
+    "spectrum_max": 780.0,
+    "spectrum_step": 5.0,
+    "spectrum_feature_mode": "reflectance",
+    "no_spectrum": false,
+    "drop_input_feature": [],
+    "val_ratio": 0.15,
+    "test_ratio": 0.15,
+    "seed": 42,
+    "split_seed": 42
+  },
+  "learned_baselines": [
+    "optical_only_symmetric_mlp",
+    "non_symmetric_concat_mlp"
+  ],
+  "planned_new_trainings": 10,
+  "deterministic_evaluations": 3,
+  "seed_policy": "reset Python, NumPy, torch CPU/CUDA before EACH model initialization",
+  "checkpoint_selection": "validation mean Delta E76 only; original early stopping and min_delta",
+  "aggregation": "per-seed statistics then mean and sample SD ddof=1; deterministic SD inapplicable",
+  "environment_matches_reference": true,
+  "script_sha256": "4905ddcf231049040f1fe3b4fa56b583f678206849b624997e4f6ed10a64ef50"
+}

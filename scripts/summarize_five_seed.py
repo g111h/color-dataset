@@ -40,15 +40,15 @@ def metrics(pred,true):
     result['de00_lt2_percent']=float(100*np.mean(de00<2))
     return result,de76,de00
 
-def align_predictions(frame,manifest,expected,targets,seed):
+def align_predictions(frame,manifest,expected,targets,seed,*,split='test'):
     """Validate identity/targets and recover state IDs for minimal custom CSVs."""
     required={'sample_id',*TRUE,*PRED}
     missing=required-set(frame.columns)
     if missing:raise ValueError(f'Missing prediction columns: {sorted(missing)}')
     if len(frame)!=len(expected) or not frame.sample_id.is_unique or set(frame.sample_id)!=set(expected):
-        raise ValueError('Prediction sample IDs must match the fixed test manifest exactly, without duplicates.')
+        raise ValueError(f'Prediction sample IDs must match the fixed {split} manifest exactly, without duplicates.')
     frame=frame.set_index('sample_id').loc[expected].reset_index()
-    for column,value in [('training_seed',seed),('split_seed',42),('split','test')]:
+    for column,value in [('training_seed',seed),('split_seed',42),('split',split)]:
         if column in frame and not frame[column].eq(value).all():
             raise ValueError(f'Incorrect {column}; expected {value!r}.')
     metadata=manifest.set_index('sample_id').loc[expected]

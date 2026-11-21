@@ -1,0 +1,15 @@
+{
+  "project_tests": {
+    "command": "python -B -m pytest -q -p no:cacheprovider",
+    "passed": 26,
+    "warnings": 23
+  },
+  "training_script": "scripts/train_baseline_seeds.py",
+  "training_script_sha256": "4905ddcf231049040f1fe3b4fa56b583f678206849b624997e4f6ed10a64ef50",
+  "independent_verifier": "experiments/new_runs/baselines_seeds_17_31_42_54_94_20261121/verify_saved_baselines.py",
+  "independent_verifier_sha256": "59c02373df47f85ad35489d0cc9a008907c67b76016c03fd54655ef60ea83a06",
+  "new_training_calls": 10,
+  "deterministic_evaluations": 3,
+  "reference_cspnet_runs": 5,
+  "aligned_test_prediction_rows": 2412
+}

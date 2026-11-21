@@ -1,0 +1,22 @@
+{
+  "training_seeds": [
+    17,
+    31,
+    42,
+    54,
+    94
+  ],
+  "new_learned_trainings": 10,
+  "deterministic_evaluations": 3,
+  "reference_cspnet_runs": 5,
+  "test_ids_and_targets_identical": true,
+  "train_only_scalers_verified": true,
+  "distinct_initial_weights": true,
+  "checkpoint_reload_exact": true,
+  "validation_selection_replayed": true,
+  "ciede2000_reference_cases": 34,
+  "per_seed_aggregation_not_pooled": true,
+  "original_sources_unchanged": true,
+  "frozen_inputs_sources_and_reference_unchanged": true,
+  "environment_matches_reference": true
+}

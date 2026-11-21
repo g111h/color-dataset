@@ -47,6 +47,23 @@ python -B scripts/train_five_seed.py --validate-only --output experiments/new_ru
 
 ## 实验测试
 
+### 指定五种子的 GPU baseline（2026-11-21）
+
+对齐 `gpu_seeds_17_31_42_54_94_VLE7Wt` 的 CUDA 环境、冻结数据和划分，训练两个学习型 baseline 各五次，并计算 CIELAB 均值、简化单常数 K–M、反射率均值：
+
+```bash
+python -B scripts/train_baseline_seeds.py \
+  --reference experiments/new_runs/gpu_seeds_17_31_42_54_94_VLE7Wt \
+  --seeds 17 31 42 54 94 \
+  --output experiments/new_runs/baselines_seeds_17_31_42_54_94_rerun
+```
+
+使用与参考实验一致的 Python 环境（本机为 `/home/jovyan/my-conda-envs/pigment-mix/bin/python`），输出目录必须尚不存在。可加 `--validate-only` 先检查环境、数据、样本 ID、训练集标准化和 CIEDE2000 参考案例；正式运行另选新目录。该入口需要本地五种子参考实验及其 `protocol.json` 所指向的冻结输入包。
+
+`per_seed_metrics.csv` 保存 10 次新训练和 3 次确定性计算，`comparison_per_seed_metrics.csv` 另含参考 CSP-Net 五次结果；`baseline_comparison.csv`、`baseline_comparison.md` 和 `summary_both_metrics.csv` 给出两种色差的均值、Median、P95、严格 <5 比例。学习型方法先逐种子统计，再汇总均值和样本 SD；确定性方法不计算训练种子 SD。权重、初始参数、RNG、训练历史和逐样本预测保存在本次输出目录。
+
+### 既有实验测试
+
 ```powershell
 python -B experiments/physical/physical_baseline_km_20261116/tests/test_km_baseline.py
 python -B experiments/sensitivity/spectral_perturbation_20261117/tests/test_perturbation.py

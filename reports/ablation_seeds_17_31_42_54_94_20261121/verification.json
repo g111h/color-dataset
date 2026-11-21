@@ -1,0 +1,12 @@
+{
+  "status": "complete",
+  "new_trainings": 15,
+  "existing_full_model_runs": 5,
+  "train_only_scalers_verified": true,
+  "validation_checkpoint_selection_replayed": true,
+  "checkpoint_inference_and_metrics_verified": true,
+  "prediction_files_verified": 40,
+  "test_samples_per_run": 134,
+  "aligned_test_prediction_rows": 2680,
+  "source_and_reference_hashes_verified": true
+}
