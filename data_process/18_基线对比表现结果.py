@@ -26,7 +26,7 @@ import paper_figure_layout as layout
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 WORKSPACE_ROOT = PROJECT_ROOT
-RESULT_DIR = PROJECT_ROOT / "reports/baseline_expanded_20261116"
+RESULT_DIR = PROJECT_ROOT / "reports/baselines_seeds_17_31_42_54_94_20261121"
 DATA_ANALYSIS_DIR = PROJECT_ROOT / "data_analysis"
 DATA_IMAGE_DIR = PROJECT_ROOT / "data_image"
 DATA_DESIGN_DIR = PROJECT_ROOT / "data_design"
@@ -78,105 +78,39 @@ def read_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def migrated_source(relative_path: str, expected_hash: str) -> Path:
-    """Resolve historical provenance without rewriting its original manifest."""
-    audit = PROJECT_ROOT / "audits/directory_migration_20261118"
-    mapping = read_json(audit / "migration_map.json")
-    normalized = relative_path.replace("\\", "/")
-    if normalized.startswith("color-dataset/"):
-        normalized = normalized[len("color-dataset/"):]
-    for old, new in sorted(mapping.items(), key=lambda item: -len(item[0])):
-        if normalized == old or normalized.startswith(old + "/"):
-            normalized = new + normalized[len(old):]
-            break
-    current = PROJECT_ROOT / normalized
-    if sha256(current) == expected_hash:
-        return current
-    changes = {row["path"]: row for row in read_json(audit / "script_changes.json")}
-    record = changes.get(normalized)
-    if record and record["before"] == expected_hash and sha256(current) == record["after"]:
-        original = audit / "original_scripts" / normalized
-        if sha256(original) == expected_hash:
-            return original
-    raise ValueError(f"Verified evaluation source changed: {current}")
-
-
 def load_verified_results() -> tuple[pd.DataFrame, dict, list[Path]]:
-    """Read the audited long-format table and verify its frozen source hashes."""
-    table_path = RESULT_DIR / "tables/baseline_comparison_all_metrics.csv"
-    manifest_path = RESULT_DIR / "audit/source_manifest.csv"
-    completion_path = RESULT_DIR / "audit/completion.json"
-    validation_path = RESULT_DIR / "audit/metrics_validation.csv"
-    alignment_path = RESULT_DIR / "audit/split_alignment.csv"
-    required = [table_path, manifest_path, completion_path, validation_path, alignment_path]
-    for path in required:
-        if not path.is_file():
-            raise FileNotFoundError(f"Required verified result is missing: {path}")
-    completion = read_json(completion_path)
-    if not (completion["all_checks_passed"] and completion["n_models"] == 6
-            and completion["n_unique_test"] == 134 and completion["n_learning_runs"] == 15):
-        raise ValueError("Expanded evaluation has incomplete verification metadata.")
-    checks = pd.read_csv(validation_path, encoding="utf-8-sig")
-    if len(checks) != completion["n_numeric_checks"] or not checks["passed"].eq(True).all():
-        raise ValueError("Expanded evaluation contains failed numerical checks.")
-    alignment = pd.read_csv(alignment_path, encoding="utf-8-sig")
-    if (len(alignment) != completion["n_prediction_files_checked"]
-            or not alignment["n_test"].eq(134).all()
-            or not alignment[["same_id_set", "same_state_ids", "finite_predictions"]].eq(True).all().all()
-            or not alignment["max_target_difference"].eq(0).all()):
-        raise ValueError("Expanded methods do not have verified matching test records.")
-    manifest = pd.read_csv(manifest_path, encoding="utf-8-sig")
-    source_hashes = dict(zip(manifest["source_file"], manifest["sha256"]))
-    for relative_path, expected_hash in source_hashes.items():
-        path = migrated_source(relative_path, expected_hash)
-        if sha256(path) != expected_hash:
-            raise ValueError(f"Verified evaluation source changed: {path}")
+    """Read the current five-seed report and verify its published hashes."""
+    manifest = RESULT_DIR / "audit/report_file_hashes.json"
+    required = [manifest]
+    for name, expected in read_json(manifest).items():
+        path = RESULT_DIR / name
+        if sha256(path) != expected:
+            raise ValueError(f"Report hash mismatch: {path}")
         required.append(path)
-    table = pd.read_csv(table_path, encoding="utf-8-sig", float_precision="round_trip")
-    if (len(table) != len(MODEL_ORDER) * len(METRIC_ORDER) * len(STATISTICS)
-            or table.duplicated(["model", "metric", "statistic"]).any()
-            or set(table["model"]) != set(MODEL_NAMES)
-            or set(table["metric"]) != {"ΔE*ab", "ΔE00"}
-            or set(table["statistic"]) != set(STATISTICS)
-            or not table["n_test"].eq(134).all()):
-        raise ValueError("Expected the complete 48-row six-method metric table.")
+    if not read_json(RESULT_DIR / "audit/independent_verification.json")["passed"]:
+        raise ValueError("Independent verification failed")
+    table = pd.read_csv(RESULT_DIR / "tables/baseline_comparison.csv", float_precision="round_trip")
+    if len(table) != 6 or set(table.model) != set(MODEL_ORDER) or not table.n_test.eq(134).all():
+        raise ValueError("Expected six models with 134 test samples")
     rows = []
     for model, display in zip(MODEL_ORDER, MODEL_NAMES):
+        item = table.loc[table.model.eq(model)].iloc[0]
         learned = model in LEARNED_MODELS
-        for metric, source_metric in zip(METRIC_ORDER, ("ΔE*ab", "ΔE00")):
-            subset = table.loc[table["model"].eq(display) & table["metric"].eq(source_metric)].set_index("statistic")
-            if (len(subset) != len(STATISTICS) or not subset["n_seeds"].eq(5 if learned else 0).all()
-                    or not subset["deterministic"].eq(not learned).all()):
-                raise ValueError(f"Incorrect seed policy for {display}/{metric}")
-            values = subset.loc[list(STATISTICS), "mean"].to_numpy(float)
-            deviations = subset.loc[list(STATISTICS), "sd"].to_numpy(float)
-            if not np.isfinite(values).all() or (values < 0).any() or values[-1] > 100:
-                raise ValueError(f"Invalid statistics for {display}/{metric}")
-            if learned:
-                if not np.isfinite(deviations).all() or (deviations < 0).any():
-                    raise ValueError(f"Missing sample SD for {display}/{metric}")
-            elif not np.isnan(deviations).all():
-                raise ValueError(f"Deterministic SD must be N/A for {display}/{metric}")
-            files = sorted({file for field in subset["source_file"] for file in field.split("|")})
-            if len(files) != (5 if learned else 1) or any(file not in source_hashes for file in files):
-                raise ValueError(f"Missing prediction provenance for {display}/{metric}")
-            rows.append({"model": model, "model_display": display, "metric": metric, "count": 134,
-                         **dict(zip(STATISTICS, values)),
-                         **{f"{key}_sd": value for key, value in zip(STATISTICS, deviations)},
-                         "n_seeds": 5 if learned else 0, "deterministic": not learned,
-                         "source_file": "|".join(files)})
-    protocol_path = PROJECT_ROOT / "experiments/formal/revision_round_20261116/comparison/protocol.json"
-    dataset_hash = read_json(protocol_path)["data_sha256"]
-    audit = {"same_test_sample_ids": True, "same_ground_truth_lab": True, "test_count": 134,
-             "training_seeds": [0, 1, 2, 3, 42], "data_sha256": dataset_hash,
-             "training_performed": False, "color_differences_recomputed": False,
-             "checkpoint_selection_changed": False, "statistics_source": str(table_path.relative_to(WORKSPACE_ROOT)),
-             "numeric_checks_passed": len(checks), "prediction_files_aligned": len(alignment),
-             "sd_definition": "sample SD, ddof=1, across five per-seed statistics on one fixed test set",
-             "deterministic_policy": "one evaluation; training-seed SD is N/A",
-             "verified_source_hashes": len(source_hashes),
-             "provenance_note": "Six methods use the formal frozen predictions and the verified expanded evaluation."}
-    return pd.DataFrame(rows), audit, list(dict.fromkeys(required))
+        if item.n_seeds != (5 if learned else 0):
+            raise ValueError(f"Incorrect seed count: {model}")
+        for metric, prefix in zip(METRIC_ORDER, ("de76", "de00")):
+            values = {key: float(item[f"{prefix}_{key}"]) for key in STATISTICS}
+            sd = {f"{key}_sd": float(item[f"{prefix}_{key}_sd"]) for key in STATISTICS}
+            if not np.isfinite(list(values.values())).all() or (learned and not np.isfinite(list(sd.values())).all()):
+                raise ValueError(f"Invalid metrics: {model}")
+            rows.append(dict(model=model, model_display=display, metric=metric, count=134,
+                             **values, **sd, n_seeds=int(item.n_seeds), deterministic=not learned,
+                             source_file=str((RESULT_DIR / "tables/baseline_comparison.csv").relative_to(PROJECT_ROOT))))
+    audit = dict(training_seeds=[17, 31, 42, 54, 94], test_count=134,
+                 result_directory=str(RESULT_DIR.relative_to(PROJECT_ROOT)),
+                 report_hashes_verified=True, training_performed=False,
+                 color_differences_recomputed=False, checkpoint_selection_performed=False)
+    return pd.DataFrame(rows), audit, required
 
 
 def make_two_by_two_figure():
@@ -393,14 +327,14 @@ def main() -> None:
         "be compared within each panel; panels with different scales should not be compared "
         "by absolute bar length. Lower values are better in (a-c); higher percentages are "
         "better in (d). Learned-model bars show the arithmetic mean of each statistic over "
-        "five training seeds (0, 1, 2, 3, 42). Deterministic methods show one evaluation. "
+        "five training seeds (17, 31, 42, 54, 94). Deterministic methods show one evaluation. "
         "Heading-row values give the two point estimates in metric order, rounded to two decimal places. "
         "Bars within each model group touch, with additional spacing between model groups. "
         "Gray bars and bold model names and values identify CSP-Net. Sample SDs are retained in the accompanying metrics CSV. The two color-difference "
         "metrics are complementary and their values are not perceptually equivalent; an "
         "equal numerical threshold does not imply equal perceptual tolerance. All six methods "
         "use the verified frozen 134-combination test set and saved results from "
-        "baseline_expanded_20261116. Variability is conditional on this fixed partition. "
+        "baselines_seeds_17_31_42_54_94_20261121. Variability is conditional on this fixed partition. "
         "Simplified single-constant K–M uses measured reflectance proxies and fixed equal weights. "
         "Reflectance mean directly averages the measured component reflectances.\n",
         encoding="utf-8")
