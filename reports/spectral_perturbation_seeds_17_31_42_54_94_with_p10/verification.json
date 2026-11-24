@@ -1,0 +1,15 @@
+{
+  "status": "complete",
+  "completed_trainings": 25,
+  "planned_trainings": 25,
+  "predictions_verified": 50,
+  "reused_trainings": 20,
+  "new_trainings": 5,
+  "same_seed_initializations_verified": true,
+  "validation_selection_verified": true,
+  "training_only_scalers_verified": true,
+  "immutable_sources_verified": true,
+  "test_predictions_independently_recomputed": 3350,
+  "baseline_comparison_max_abs_Lab": 8.783584594726562,
+  "paired_rows": 250
+}

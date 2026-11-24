@@ -1,0 +1,14 @@
+{
+  "ensemble_samples": 896,
+  "replicates_per_level": 100,
+  "frozen_xyz_basis_sha256": "cc3cec20a8bbfc257ad917102eaff058b5bbacc3fe86d9243bd34d7e9a6bd0e1",
+  "wavelength_grid_nm": [
+    360,
+    780,
+    1
+  ],
+  "unperturbed_label_max_delta_e76": 8.157917717390899e-11,
+  "direct_converter_max_abs_lab": 2.7755575615628914e-13,
+  "legacy_mc_reproduced": true,
+  "warnings": []
+}
